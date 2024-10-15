@@ -28,24 +28,25 @@ public class DeleteGradeBundleStepDefinitions {
 	  List<Map<String, String>> rows = dataTable.asMaps(); // Convert the DataTable from the Gherkin step into a list of maps for easier processing
 	  for (var row : rows) { // Loop through each row in the DataTable
 		  String level = row.get("level"); // For each row of the column "level" we extract the value in the row
-		  CoolSuppliesApplication.getCoolSupplies().addGrade(level); // Here we set the value to a new grade in our application
+		  CoolSuppliesApplication.getCoolSupplies().addGrade(level); // Add a grade with the level defined above to our application
 		  }
   }
 
   /**
    * @author Clara Stirling
    */
- @Given("the following grade bundle entities exists in the system \\(p9)") 
- public void the_following_grade_bundle_entities_exists_in_the_system_p9( 
-		 io.cucumber.datatable.DataTable dataTable) {
-	 List<Map<String, String>> rows = dataTable.asMaps(); // Convert the DataTable from the Gherkin step into a list of maps for easier processing 
-	 for (var row : rows) { // Loop through each row in the DataTable 
-		 String name = row.get("name"); // Extract the 'name' values from the current row 
-		 Grade grade = findGradeByLevel(level); // Find the corresponding Grade object based on the 'gradeLevel' 
-		 int discount = Integer.parseInt(row.get("discount")); // Parse the discount value from the 'discount' column as an integer 
-		 CoolSuppliesApplication.getCoolSupplies().addBundle(name, discount, grade); // Add a new grade bundle entity to the system using the extracted values 
-		 } 
-	 }
+  @Given("the following grade bundle entities exists in the system \\(p9)")
+  public void the_following_grade_bundle_entities_exists_in_the_system_p9(
+      io.cucumber.datatable.DataTable dataTable) {
+	  error = ""; // Set error to empty
+	  List<Map<String, String>> rows = dataTable.asMaps(); // Convert the DataTable from the Gherkin step into a list of maps for easier processing
+	  for (var row : rows) { // Loop through each row in the DataTable
+        String level = row.get("gradeLevel"); // extract value in said row from column gradeLevel
+        String name = row.get("name"); // extract value in said row from column name
+        int discount = Integer.parseInt(row.get("discount")); // extract int in said row from column discount
+		CoolSuppliesFeatureSet4Controller.addBundle(name, discount, level); // Add a bundle with the details defined above to our application
+	      }
+  }
 
   /**
    * @author Panayiotis Saropoulos
