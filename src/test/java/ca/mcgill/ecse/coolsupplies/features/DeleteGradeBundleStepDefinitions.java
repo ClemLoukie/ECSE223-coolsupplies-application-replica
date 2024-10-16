@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
-import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.GradeBundle;
 import ca.mcgill.ecse.coolsupplies.model.Grade;
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet4Controller;
@@ -40,8 +39,11 @@ public class DeleteGradeBundleStepDefinitions {
 	@Given("the following grade bundle entities exists in the system \\(p9)")
 	public void the_following_grade_bundle_entities_exists_in_the_system_p9(io.cucumber.datatable.DataTable dataTable) {
 		error = ""; // Set error to empty
-		List<Map<String, String>> rows = dataTable.asMaps(); // Convert the DataTable from the Gherkin step into a list
-																// of maps for easier processing
+
+		// Convert the DataTable from the Gherkin step into a list of maps for easier
+		// processing
+		List<Map<String, String>> rows = dataTable.asMaps();
+
 		for (var row : rows) { // Loop through each row in the DataTable
 			Grade gradeLevel = Grade.getWithLevel(row.get("gradeLevel"));
 			String name = row.get("name"); // extract value in said row from column name
@@ -66,17 +68,16 @@ public class DeleteGradeBundleStepDefinitions {
 	 */
 	@Then("the number of grade bundle entities in the system shall be {string} \\(p9)")
 	public void the_number_of_grade_bundle_entities_in_the_system_shall_be_p9(String expectedNumber) {
-		// Write code here that turns the phrase above into concrete actions
-		int expectedNumberOfBundles = Integer.parseInt(expectedNumber); // Convert the input to an int
-		int actualNumberOfBundles = CoolSuppliesApplication.getCoolSupplies().getBundles().size(); // Get the number of
-																									// bundles from the
-																									// app
+
+		// Convert the input to an int
+		int expectedNumberOfBundles = Integer.parseInt(expectedNumber);
+
+		// Get the number of bundles from the app
+		int actualNumberOfBundles = CoolSuppliesApplication.getCoolSupplies().getBundles().size();
+		// Assert whether the expectedNumberOfBundles is equal to the
+		// actualNumberOfBundles
 		assertEquals(expectedNumberOfBundles, actualNumberOfBundles,
-				"Expected " + expectedNumberOfBundles + " bundles, but found " + actualNumberOfBundles); // Assert
-																											// whether
-																											// the
-		// expectedNumberOfBundles is equal to
-		// the actualNumberOfBundles
+				"Expected " + expectedNumberOfBundles + " bundles, but found " + actualNumberOfBundles);
 	}
 
 	/**
@@ -85,20 +86,12 @@ public class DeleteGradeBundleStepDefinitions {
 	@Then("the following grade bundle entities shall exist in the system \\(p9)")
 	public void the_following_grade_bundle_entities_shall_exist_in_the_system_p9(
 			io.cucumber.datatable.DataTable dataTable) {
-		List<Map<String, String>> expectedGradeBundles = dataTable.asMaps(String.class, String.class); // Convert the
-																										// DataTable
-																										// from the
-																										// Gherkin step
-																										// into a list
-																										// of maps for
-																										// easier
-																										// processing;
+		// Convert the DataTable from the Gherkin step into a list of maps for easier
+		// processing;
+		List<Map<String, String>> expectedGradeBundles = dataTable.asMaps(String.class, String.class);
 
-		List<GradeBundle> actualGradeBundles = CoolSuppliesApplication.getCoolSupplies().getBundles(); // Retrieve the
-																										// current list
-																										// of grade
-																										// bundles from
-																										// the system
+		// Retrieve the current list of grade bundles from the system
+		List<GradeBundle> actualGradeBundles = CoolSuppliesApplication.getCoolSupplies().getBundles();
 
 		for (Map<String, String> expectedBundle : expectedGradeBundles) { // Loop through each bundle
 			String name = expectedBundle.get("name"); // Extract name, discount, and grade level of each expected bundle
@@ -106,19 +99,9 @@ public class DeleteGradeBundleStepDefinitions {
 			int discount = Integer.parseInt(expectedBundle.get("discount"));
 			String gradeLevel = expectedBundle.get("gradeLevel");
 
+			// Check whether a grade bundle with such properties exists in the system
 			boolean exists = actualGradeBundles.stream().anyMatch(bundle -> bundle.getName().equals(name)
-					&& bundle.getDiscount() == discount && bundle.getGrade().getLevel().equals(gradeLevel)); // Check
-																												// whether
-																												// a
-																												// grade
-																												// bundle
-																												// with
-																												// such
-																												// properties
-																												// exists
-																												// in
-																												// the
-																												// system
+					&& bundle.getDiscount() == discount && bundle.getGrade().getLevel().equals(gradeLevel));
 
 			assertTrue(exists, "Expected grade bundle entity with name '" + name + "', discount '" + discount
 					+ "', and grade level '" + gradeLevel + "' does not exist in the system."); // Assert whether the
@@ -132,13 +115,9 @@ public class DeleteGradeBundleStepDefinitions {
 	 */
 	@Then("the error {string} shall be raised \\(p9)")
 	public void the_error_shall_be_raised_p9(String string) {
-		assertTrue(error.contains(string), "Expected error: '" + string + "', but got: '" + error + "'."); // assert
-																											// whether
-																											// the error
-																											// variable
-																											// contains
-																											// the given
-																											// string
+
+		// assert whether the error variable contains the given string
+		assertTrue(error.contains(string), "Expected error: '" + string + "', but got: '" + error + "'.");
 	}
 
 	/** Calls controller and sets error and counter. */
