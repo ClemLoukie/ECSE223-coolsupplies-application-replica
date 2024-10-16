@@ -114,7 +114,8 @@ public class CoolSuppliesFeatureSet4Controller {
 
     GradeBundle bundle = findBundleByName(name);
     if (bundle == null) {
-        throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
+        //throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
+        return null;
     }
     return new TOGradeBundle(bundle.getName(), bundle.getDiscount(), bundle.getGrade().getLevel());
   }
