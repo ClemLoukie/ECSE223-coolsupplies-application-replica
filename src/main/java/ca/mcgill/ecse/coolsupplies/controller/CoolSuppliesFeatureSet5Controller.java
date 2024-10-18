@@ -31,7 +31,6 @@ public class CoolSuppliesFeatureSet5Controller {
 
     try {
 
-      CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
       GradeBundle gradeBundle = findBundleByName(bundleName);
       if (gradeBundle == null) {
         return "The grade bundle does not exist.";
@@ -51,10 +50,7 @@ public class CoolSuppliesFeatureSet5Controller {
         return "The level must be Mandatory, Recommended, or Optional.";
       }
 
-      BundleItem bundleItemToAdd = new BundleItem(quantity, purchaseLevel, coolSupplies, gradeBundle, item);
-      gradeBundle.addBundleItem(bundleItemToAdd);
-      item.addBundleItem(bundleItemToAdd);
-      coolSupplies.addBundleItem(bundleItemToAdd);
+      new BundleItem(quantity, purchaseLevel, CoolSuppliesApplication.getCoolSupplies(), gradeBundle, item);
 
     } catch (Exception e) {
       return e.getMessage();
