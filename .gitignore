@@ -11,4 +11,6 @@ bin
 
 */**/__pycache__
 
-**/*.class
+**/*.class.DS_Store
+src/**/.DS_Store
+.DS_Store
