@@ -7,11 +7,10 @@ import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Parent;
 
-// How to return errors
-
 public class CoolSuppliesFeatureSet1Controller {
 
 	public static String updateAdmin(String password) {
+		
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
 		coolSupplies.getAdmin().setPassword(password);
 		return "";
@@ -23,12 +22,16 @@ public class CoolSuppliesFeatureSet1Controller {
 		// Email exists - only unique variable
 		Parent user = findParentByEmail(email);
 		if (user != null) {
-			throw new IllegalArgumentException("Error: A Parent with the same email already exists");
+			return "Error: A Parent with the same email already exists";
 		}
 
 		// Empty arguments for email or password
-		if (password == null || password.trim().isEmpty() || email == null || email.trim().isEmpty()) {
-			throw new IllegalArgumentException("Error: Password and Email cannot be empty"); // do we need to seperate?
+		if (password == null || password.trim().isEmpty()) {
+			return "Error: Password cannot be empty";
+		}
+		
+		if (email == null || email.trim().isEmpty()) {
+			return "Error: Email cannot be empty"; 
 		}
 
 		// Add parent to coolsupplies list of parents
@@ -42,11 +45,11 @@ public class CoolSuppliesFeatureSet1Controller {
 		// Input check
 		Parent parentUser = findParentByEmail(email);
 		if (parentUser == null) { // Check if parent exists with said email
-			throw new IllegalArgumentException("Error: Parent with the specified email does not exist.");
+			return "Error: Parent with the specified email does not exist.";
 		}
 
 		if (newPassword == null || newPassword.trim().isEmpty()) { // Check id password is existent
-			throw new IllegalArgumentException("Error: Password cannot be empty");
+			return "Error: Password cannot be empty";
 		}
 
 		parentUser.setPassword(newPassword);
@@ -61,7 +64,7 @@ public class CoolSuppliesFeatureSet1Controller {
 		// Input check
 		Parent parentUser = findParentByEmail(email);
 		if (parentUser == null) { // for every method check if argument maps to existing variable
-			throw new IllegalArgumentException("Error: Parent with the specified email does not exist.");
+			return "The parent does not exist.";
 		}
 		coolSupplies.removeParent(parentUser);
 		return "";
