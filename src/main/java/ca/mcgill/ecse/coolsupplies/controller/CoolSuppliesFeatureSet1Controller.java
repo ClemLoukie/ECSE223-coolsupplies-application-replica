@@ -131,7 +131,7 @@ public class CoolSuppliesFeatureSet1Controller {
 	public static String updateParent(String email, String newPassword, String newName, int newPhoneNumber) {
 
 		Parent parentUser = findParentByEmail(email);
-		// Check if parent exists with said email
+		// Check if parent does not exist with said email
 		if (parentUser == null) {
 			return "The parent does not exist.";
 		}
