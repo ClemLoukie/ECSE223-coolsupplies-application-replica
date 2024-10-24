@@ -5,6 +5,7 @@ import java.util.List;
 
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
+import ca.mcgill.ecse.coolsupplies.model.Order;
 import ca.mcgill.ecse.coolsupplies.model.Parent;
 import ca.mcgill.ecse.coolsupplies.model.Student;
 
@@ -168,19 +169,26 @@ public class CoolSuppliesFeatureSet1Controller {
 	 *         empty string if the parent was successfully deleted.
 	 */
 	public static String deleteParent(String email) {
-		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
+		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve system
 
 		Parent parentUser = findParentByEmail(email);
 		// Check if parent does not exist with said email
 		if (parentUser == null) {
 			return "The parent does not exist.";
 		}
+
 		for (Student child : parentUser.getStudents()) {
 			child.setParent(null); // Remove the link between parent and each child
 		}
 
-		// Remove parent from the coolsupplies application
-		coolSupplies.removeParent(parentUser);
+		for (Order purchase : parentUser.getOrders()) {
+			purchase.setParent(null); // Remove the link between parent and its orders. The orders parent will now be
+										// set to null. We have decided to not delete the order as it is still
+										// associated with a student.
+		}
+
+		coolSupplies.removeParent(parentUser); // Remove parent from the coolsupplies system
+		parentUser.delete();
 
 		return "";
 	}
@@ -211,7 +219,7 @@ public class CoolSuppliesFeatureSet1Controller {
 	public static List<TOParent> getParents() {
 
 		List<TOParent> parentList = new ArrayList<>();
-		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Gets the app
+		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve system
 		for (Parent parentUser : coolSupplies.getParents()) {
 			// add TOParent object to list with same email, password, name, phonenumber
 			parentList.add(new TOParent(parentUser.getEmail(), parentUser.getPassword(), parentUser.getName(),
