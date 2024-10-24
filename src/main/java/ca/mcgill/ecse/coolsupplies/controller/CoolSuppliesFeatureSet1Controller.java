@@ -176,20 +176,9 @@ public class CoolSuppliesFeatureSet1Controller {
 		if (parentUser == null) {
 			return "The parent does not exist.";
 		}
-
-		for (Student child : parentUser.getStudents()) {
-			child.setParent(null); // Remove the link between parent and each child
-		}
-
-		for (Order purchase : parentUser.getOrders()) {
-			purchase.setParent(null); // Remove the link between parent and its orders. The orders parent will now be
-										// set to null. We have decided to not delete the order as it is still
-										// associated with a student.
-		}
-
-		coolSupplies.removeParent(parentUser); // Remove parent from the coolsupplies system
+		
 		parentUser.delete();
-
+		
 		return "";
 	}
 
