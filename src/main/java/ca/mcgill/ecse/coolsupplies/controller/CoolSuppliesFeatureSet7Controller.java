@@ -13,22 +13,24 @@ public class CoolSuppliesFeatureSet7Controller {
 
   public static String addGrade(String level) {
 	    
-	    if (level == null || level.trim().isEmpty()) {
-	        //throw new IllegalArgumentException("Error: Grade level cannot be empty");
-	        return "Error: Grade level cannot be empty";
+	    //Checking that given grade level is not empty
+	  	if (level == null || level.trim().isEmpty()) {
+	        return "The level must not be empty.";
 	    }
 
 	    try {
-	        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-	        for (Grade existingGrade : coolSupplies.getGrades()) {
-	            if (existingGrade.getLevel().equals(level)) {
-	                //throw new IllegalArgumentException("Error: A grade with the same level already exists");
-	                return "Error: A grade with the same level already exists";
-	            }
+	        
+	        //Checking if the grade level does not already exist
+	    	Grade newGrade = findGradeByLevel(level);
+	        if (newGrade != null) {
+	        	return "The level must be unique.";
 	        }
-
-	        Grade newGrade = new Grade(level, coolSupplies);
+	        
+	        //Creating new grade
+	        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+	        newGrade = new Grade(level, coolSupplies);
 	        coolSupplies.addGrade(newGrade);
+	    
 	    } catch (RuntimeException e) {
 	        return e.getMessage();
 	    }
@@ -36,18 +38,25 @@ public class CoolSuppliesFeatureSet7Controller {
   }
 
   public static String updateGrade(String level, String newLevel) {
-	    if (newLevel == null || newLevel.trim().isEmpty()) {
-	        // throw new IllegalArgumentException("Error: New grade level cannot be empty");
-	        return "Error: New grade level cannot be empty";
+	    
+	  	//Checking that given grade level is not empty
+	  	if (newLevel == null || newLevel.trim().isEmpty()) {
+	        return "The level must not be empty.";
 	    }
 	    
 	    try {
-	        Grade grade = findGradeByLevel(level);
+	    	//Checking if the grade level does not exist
+	    	Grade grade = findGradeByLevel(level);
 	        if (grade == null) {
-	            // throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
-	            return "Error: Grade with the specified level does not exist";
+	            return "The grade does not exist.";
 	        }
-
+	        
+	        //Checking if the new grade level does not already exist
+	        Grade newGrade = findGradeByLevel(newLevel);
+	        if (newGrade != null) {
+	        	return "The level must be unique.";
+	        }
+	        
 	        grade.setLevel(newLevel);
 	    } catch (RuntimeException e) {
 	        return e.getMessage();
@@ -56,13 +65,16 @@ public class CoolSuppliesFeatureSet7Controller {
   }
 
   public static String deleteGrade(String level) {
-	  Grade grade = findGradeByLevel(level);
-	    if (grade == null) {
-	        // throw new IllegalArgumentException("Error: Grade with the specified level does not exist.");
+	  
+	    //Checking if the grade level does not exist
+	  	Grade grade = findGradeByLevel(level);  
+	  	if (grade == null) {
 	        return "The grade does not exist.";
 	    }
 
 	    try {
+	    
+	    // Unlinking the grade front other classes (Bundle and students)
 	    GradeBundle bundle = grade.getBundle();
 	    if (bundle != null) {
 	        bundle.setGrade(null);
@@ -84,9 +96,9 @@ public class CoolSuppliesFeatureSet7Controller {
   
 
   public static TOGrade getGrade(String level) {
+	  
 	  Grade grade = findGradeByLevel(level);
 	    if (grade == null) {
-	        //throw new IllegalArgumentException("Error: Grade with the specified level does not exist.");
 	        return null;
 	    }
 	    return new TOGrade(grade.getLevel());
@@ -107,6 +119,7 @@ public class CoolSuppliesFeatureSet7Controller {
 
 //____________________________________Helper Functions____________________________________
 
+// Find a grade using the level of the grade
 private static Grade findGradeByLevel(String gradeLevel) {
     CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
     for (Grade grade : coolSupplies.getGrades()) {
