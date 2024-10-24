@@ -12,6 +12,16 @@ public class CoolSuppliesFeatureSet1Controller {
 	public static String updateAdmin(String password) {
 		
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
+		
+		if (password.length()<4){
+			return "Password must be at least four characters long.";
+		}
+		
+		if (!correctPassword(password)) {
+			return "Password must contain a special character out of !#$, an upper case character, and a lower case character";
+		}
+
+		
 		coolSupplies.getAdmin().setPassword(password);
 		return "";
 	}
@@ -22,22 +32,42 @@ public class CoolSuppliesFeatureSet1Controller {
 		// Email exists - only unique variable
 		Parent user = findParentByEmail(email);
 		if (user != null) {
-			return "Error: A Parent with the same email already exists";
+			return "The email must be unique.";
 		}
 
 		// Empty arguments for email or password
 		if (password == null || password.trim().isEmpty()) {
-			return "Error: Password cannot be empty";
+			return "The password must not be empty.";
 		}
 		
 		if (email == null || email.trim().isEmpty()) {
-			return "Error: Email cannot be empty"; 
+			return "The email must not be empty."; 
+		}
+		
+		if (name == null || name.trim().isEmpty()) {
+			return "The name must not be empty."; 
+		}
+		
+		if (String.valueOf(phoneNumber).length() != 7) {
+			return "The phone number must be seven digits."; 
+		}
+		
+		if (email.equals("admin@cool.ca")) {
+			return "The email must not be admin@cool.ca"; 
+		}
+				
+		if (email.indexOf(' ') != -1) {
+			return "The email must not contain spaces."; 
+		}
+		
+		if (!email.contains("@gmail.com") || email.length() == 10) {
+			return "The email must be well-formed."; 
 		}
 
 		// Add parent to coolsupplies list of parents
 		Parent newParent = new Parent(email, password, name, phoneNumber, coolSupplies);
 		coolSupplies.addParent(newParent);
-		return ""; // what do we return?
+		return "";
 	}
 
 	public static String updateParent(String email, String newPassword, String newName, int newPhoneNumber) {
@@ -45,11 +75,19 @@ public class CoolSuppliesFeatureSet1Controller {
 		// Input check
 		Parent parentUser = findParentByEmail(email);
 		if (parentUser == null) { // Check if parent exists with said email
-			return "Error: Parent with the specified email does not exist.";
+			return "The parent does not exist.";
+		}
+		
+		if (newName == null || newName.trim().isEmpty()) {
+			return "The name must not be empty."; 
 		}
 
 		if (newPassword == null || newPassword.trim().isEmpty()) { // Check id password is existent
-			return "Error: Password cannot be empty";
+			return "The password must not be empty.";
+		}
+		
+		if (String.valueOf(newPhoneNumber).length() != 7) {
+			return "The phone number must be seven digits."; 
 		}
 
 		parentUser.setPassword(newPassword);
@@ -73,7 +111,8 @@ public class CoolSuppliesFeatureSet1Controller {
 	public static TOParent getParent(String email) {
 		Parent parentUser = findParentByEmail(email);
 		if (parentUser == null) {
-			throw new IllegalArgumentException("Error: Parent with the specified email does not exist.");
+			//throw new IllegalArgumentException("Error: Parent with the specified email does not exist."); //?
+			return null;
 		}
 		return new TOParent(parentUser.getEmail(), parentUser.getPassword(), parentUser.getName(),
 				parentUser.getPhoneNumber());
@@ -103,5 +142,21 @@ public class CoolSuppliesFeatureSet1Controller {
 		}
 		return null;
 	}
-
+	
+	private static boolean correctPassword(String password) {
+		boolean lowerCase = false;
+		boolean capital = false;
+		
+		for (int i = 0; i < password.length(); i++) {
+			char elt = password.charAt(i);
+            if (Character.isUpperCase(elt)) {
+            	capital = true; // Exit the loop once a lower case letter is found
+            }else {
+            	if (Character.isLowerCase(elt)) {
+            		lowerCase = true;
+            	}
+            }
+		}
+		return lowerCase && capital && password.contains("!") && password.contains("#") && password.contains("$");
+		}
 }
