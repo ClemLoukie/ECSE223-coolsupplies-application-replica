@@ -245,17 +245,18 @@ public class CoolSuppliesFeatureSet1Controller {
 	private static boolean correctPassword(String password) {
 		boolean lowerCase = false;
 		boolean capital = false;
+		boolean specialChar = false;
 
 		for (int i = 0; i < password.length(); i++) { // For each character in password
 			char elt = password.charAt(i);
 			if (Character.isUpperCase(elt)) { // If character is upper case
 				capital = true;
-			} else {
-				if (Character.isLowerCase(elt)) { // If character is lower case
+			} else if (Character.isLowerCase(elt)) { // If character is lower case
 					lowerCase = true;
-				}
-			}
+			} else if (elt == '!' || elt == '#' || elt == '$') { // If character is one of (!, #, or $)
+	            specialChar = true;
+	        }
 		}
-		return lowerCase && capital && password.contains("!") && password.contains("#") && password.contains("$");
+		return lowerCase && capital && specialChar;
 	}
 }
