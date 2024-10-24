@@ -41,7 +41,7 @@ public class CoolSuppliesFeatureSet1Controller {
 
 		// Check if password length respects criteria
 		if (!correctPassword(password)) {
-			return "Password must contain a special character out of !#$, an upper case character, and a lower case character";
+			return "Password must contain a special character out of !#$, an upper case character, and a lower case character.";
 		}
 
 		// Set updated password
