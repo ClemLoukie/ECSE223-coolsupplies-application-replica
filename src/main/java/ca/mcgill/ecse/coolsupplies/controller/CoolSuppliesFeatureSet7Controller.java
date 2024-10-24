@@ -84,6 +84,10 @@ public class CoolSuppliesFeatureSet7Controller {
 	    for (Student student: students) {
 	    	student.setGrade(null);
 	    	}
+		    
+	    // Remove grade from the coolsupplies application
+	    CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
+	    coolSupplies.removeGrade(grade);
 	    
 	    grade.delete();
 
