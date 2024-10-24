@@ -39,11 +39,15 @@ public class CoolSuppliesFeatureSet4Controller {
         }
 
         Grade grade = findGradeByLevel(gradeLevel);
+
+        
         if (grade == null) {
             //throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
             return "Error: Grade with the specified level does not exist";
         }
-
+        if (grade.getBundle() != null) {
+            return "Error: Grade level is already linked to another bundle";
+        }
         GradeBundle newBundle = new GradeBundle(name, discount, coolSupplies, grade);
         grade.setBundle(newBundle);
         coolSupplies.addBundle(newBundle);
