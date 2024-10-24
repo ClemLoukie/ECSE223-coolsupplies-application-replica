@@ -13,6 +13,8 @@ import ca.mcgill.ecse.coolsupplies.model.Student;
  * system. Specifically, this class implements the following features: adding,
  * updating, and deleting parents, updating admin passwords, and retrieving a
  * list of all parents in the system.
+ * 
+ * @author Clementine Ruiz
  */
 public class CoolSuppliesFeatureSet1Controller {
 
