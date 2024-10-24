@@ -14,7 +14,6 @@ import ca.mcgill.ecse.coolsupplies.model.Student;
  * updating, and deleting parents, updating admin passwords, and retrieving a
  * list of all parents in the system.
  */
-
 public class CoolSuppliesFeatureSet1Controller {
 
 	/**
@@ -28,19 +27,21 @@ public class CoolSuppliesFeatureSet1Controller {
 	 *         Returns a string indicating which parameter constraint was not
 	 *         respected if not.
 	 */
-
 	public static String updateAdmin(String password) {
 
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
 
+		// Check if password length is not >=4
 		if (password.length() < 4) {
 			return "Password must be at least four characters long.";
 		}
 
+		// Check if password length respects criteria
 		if (!correctPassword(password)) {
 			return "Password must contain a special character out of !#$, an upper case character, and a lower case character";
 		}
 
+		// Set updated password
 		coolSupplies.getAdmin().setPassword(password);
 		return "";
 	}
@@ -59,41 +60,46 @@ public class CoolSuppliesFeatureSet1Controller {
 	 *         a string indicating which parameter constraint was not respected if
 	 *         not.
 	 */
-
 	public static String addParent(String email, String password, String name, int phoneNumber) {
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
 
+		// Check if email is the admin email
 		if (email.equals("admin@cool.ca")) {
 			return "The email must not be admin@cool.ca.";
 		}
 
-		// Email exists - only unique variable
+		// Check if email exists
 		Parent user = findParentByEmail(email);
 		if (user != null) {
 			return "The email must be unique.";
 		}
 
-		// Empty arguments for email or password
+		// Check if there is an empty argument for password
 		if (password == null || password.trim().isEmpty()) {
 			return "The password must not be empty.";
 		}
 
+		// Check if there is an empty argument for email
 		if (email == null || email.trim().isEmpty()) {
 			return "The email must not be empty.";
 		}
 
+		// Check if there is an empty argument for name
 		if (name == null || name.trim().isEmpty()) {
 			return "The name must not be empty.";
 		}
 
+		// Check if phone number does not have exactly 7 digits
 		if (String.valueOf(phoneNumber).length() != 7) {
 			return "The phone number must be seven digits.";
 		}
 
+		// Check if email contains spaces
 		if (email.indexOf(' ') != -1) {
 			return "The email must not contain spaces.";
 		}
 
+		// Check if email is properly formated
 		if (!email.contains("@gmail.com") || email.length() == 10) {
 			return "The email must be well-formed.";
 		}
@@ -120,27 +126,30 @@ public class CoolSuppliesFeatureSet1Controller {
 	 *         Returns a string indicating which parameter constraint was not
 	 *         respected if not.
 	 */
-
 	public static String updateParent(String email, String newPassword, String newName, int newPhoneNumber) {
 
-		// Input check
 		Parent parentUser = findParentByEmail(email);
-		if (parentUser == null) { // Check if parent exists with said email
+		// Check if parent exists with said email
+		if (parentUser == null) {
 			return "The parent does not exist.";
 		}
 
+		// Check if there is an empty argument for name
 		if (newName == null || newName.trim().isEmpty()) {
 			return "The name must not be empty.";
 		}
 
-		if (newPassword == null || newPassword.trim().isEmpty()) { // Check id password is existent
+		// Check if there is an empty argument for password
+		if (newPassword == null || newPassword.trim().isEmpty()) {
 			return "The password must not be empty.";
 		}
 
+		// Check if phone number does not have exactly 7 digits
 		if (String.valueOf(newPhoneNumber).length() != 7) {
 			return "The phone number must be seven digits.";
 		}
 
+		// Update parents attributes
 		parentUser.setPassword(newPassword);
 		parentUser.setName(newName);
 		parentUser.setPhoneNumber(newPhoneNumber);
@@ -159,14 +168,16 @@ public class CoolSuppliesFeatureSet1Controller {
 	public static String deleteParent(String email) {
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
 
-		// Input check
 		Parent parentUser = findParentByEmail(email);
-		if (parentUser == null) { // Check if argument maps to existing variable
+		// Check if parent does not exist with said email
+		if (parentUser == null) {
 			return "The parent does not exist.";
 		}
 		for (Student child : parentUser.getStudents()) {
-			child.setParent(null);
+			child.setParent(null); // Remove the link between parent and each child
 		}
+
+		// Remove parent from the coolsupplies application
 		coolSupplies.removeParent(parentUser);
 
 		return "";
@@ -180,6 +191,8 @@ public class CoolSuppliesFeatureSet1Controller {
 	 *         parent does not exist.
 	 */
 	public static TOParent getParent(String email) {
+
+		// Check if parent does not exist with said email
 		Parent parentUser = findParentByEmail(email);
 		if (parentUser == null) {
 			return null;
@@ -198,7 +211,7 @@ public class CoolSuppliesFeatureSet1Controller {
 		List<TOParent> parentList = new ArrayList<>();
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Gets the app
 		for (Parent parentUser : coolSupplies.getParents()) {
-			// email, password, name, phonenumber
+			// add TOParent object to list with same email, password, name, phonenumber
 			parentList.add(new TOParent(parentUser.getEmail(), parentUser.getPassword(), parentUser.getName(),
 					parentUser.getPhoneNumber()));
 		}
@@ -215,8 +228,8 @@ public class CoolSuppliesFeatureSet1Controller {
 	 */
 	private static Parent findParentByEmail(String email) {
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-		for (Parent parentUser : coolSupplies.getParents()) {
-			if (parentUser.getEmail().equals(email)) {
+		for (Parent parentUser : coolSupplies.getParents()) { // For each parent in the coolsupplies system
+			if (parentUser.getEmail().equals(email)) { // If parent is found
 				return parentUser;
 			}
 		}
@@ -234,12 +247,12 @@ public class CoolSuppliesFeatureSet1Controller {
 		boolean lowerCase = false;
 		boolean capital = false;
 
-		for (int i = 0; i < password.length(); i++) {
+		for (int i = 0; i < password.length(); i++) { // For each character in password
 			char elt = password.charAt(i);
-			if (Character.isUpperCase(elt)) {
+			if (Character.isUpperCase(elt)) { // If character is upper case
 				capital = true;
 			} else {
-				if (Character.isLowerCase(elt)) {
+				if (Character.isLowerCase(elt)) { // If character is lower case
 					lowerCase = true;
 				}
 			}
