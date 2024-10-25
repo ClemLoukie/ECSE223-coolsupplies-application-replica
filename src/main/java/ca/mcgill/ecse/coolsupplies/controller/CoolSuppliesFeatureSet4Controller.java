@@ -21,6 +21,9 @@ public class CoolSuppliesFeatureSet4Controller {
         //throw new IllegalArgumentException("Error: Discount cannot be negative");
         return "Error: Discount cannot be negative";
     }
+    if (discount >= 100) {
+        return "Error: Discount cannot exceed 100%";
+    }
     if (gradeLevel == null || gradeLevel.trim().isEmpty()) {
         //throw new IllegalArgumentException("Error: Grade level cannot be empty");
         return "Error: Grade level cannot be empty";
@@ -36,11 +39,15 @@ public class CoolSuppliesFeatureSet4Controller {
         }
 
         Grade grade = findGradeByLevel(gradeLevel);
+
+        
         if (grade == null) {
             //throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
             return "Error: Grade with the specified level does not exist";
         }
-
+        if (grade.getBundle() != null) {
+            return "Error: Grade level is already linked to another bundle";
+        }
         GradeBundle newBundle = new GradeBundle(name, discount, coolSupplies, grade);
         grade.setBundle(newBundle);
         coolSupplies.addBundle(newBundle);
@@ -91,7 +98,7 @@ public class CoolSuppliesFeatureSet4Controller {
     GradeBundle bundle = findBundleByName(name);
     if (bundle == null) {
         // throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
-        return "Error: Bundle with the specified name does not exist.";
+        return "The grade bundle does not exist.";
     }
 
     try {
@@ -111,7 +118,8 @@ public class CoolSuppliesFeatureSet4Controller {
 
     GradeBundle bundle = findBundleByName(name);
     if (bundle == null) {
-        throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
+        //throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
+        return null;
     }
     return new TOGradeBundle(bundle.getName(), bundle.getDiscount(), bundle.getGrade().getLevel());
   }
