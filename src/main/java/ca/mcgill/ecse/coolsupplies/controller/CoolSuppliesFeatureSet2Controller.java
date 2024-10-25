@@ -1,28 +1,129 @@
 package ca.mcgill.ecse.coolsupplies.controller;
 
+import java.util.ArrayList;
 import java.util.List;
+import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
+import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
+import ca.mcgill.ecse.coolsupplies.model.Grade;
+
+import ca.mcgill.ecse.coolsupplies.model.Student;
 
 public class CoolSuppliesFeatureSet2Controller {
 
-  public static String addStudent(String name, String gradeLevel) {
-    throw new UnsupportedOperationException("Not implemented yet.");
-  }
+    public static String addStudent(String name, String gradeLevel) {
+        if (name == null || name.trim().isEmpty()) {
+            return "The name must not be empty.";
+        }
+        if (gradeLevel == null || gradeLevel.trim().isEmpty()) {
+            return "The grade does not exist.";
+        }
+      
+    try {
+        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+        for (Student existingStudent : coolSupplies.getStudents()) {
+            if (existingStudent.getName().equals(name)) {
+                return "The name must be unique.";
+            }
+        }
+        Grade grade = findGradeByLevel(gradeLevel);
+        if (grade == null) {
+            return "The grade does not exist.";
+        }
 
-  public static String updateStudent(String name, String newName, String newGradeLevel) {
-    throw new UnsupportedOperationException("Not implemented yet.");
-  }
+        
+            Student newStudent = new Student(name, coolSupplies, grade);
+            coolSupplies.addStudent(newStudent);
+        } catch (RuntimeException e) {
+            return e.getMessage();
+        }
+        return "";
+    }
 
-  public static String deleteStudent(String name) {
-    throw new UnsupportedOperationException("Not implemented yet.");
-  }
+    public static String updateStudent(String name, String newName, String newGradeLevel) {
+        if (newName == null || newName.trim().isEmpty()) {
+            return "The name must not be empty.";
+        }
+        if (newGradeLevel == null || newGradeLevel.trim().isEmpty()) {
+            return "The grade must not be empty";
+        }
+      
+      try {
+        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+        Student student = findStudentByName(name);
+        if (student == null) {
+            return "The student does not exist.";
+        }
+        Grade grade = findGradeByLevel(newGradeLevel);
+        if (grade == null) {
+            return "The grade does not exist.";
+        }
+        
+        Student newStudent = findStudentByName(newName);
+        if (newStudent != null) {
+        	return "The name must be unique.";
+        }
+        
+            student.setName(newName);
+            student.setGrade(grade);
+        } catch (RuntimeException e) {
+            return e.getMessage();
+        }
 
-  public static TOStudent getStudent(String name) {
-    throw new UnsupportedOperationException("Not implemented yet.");
-  }
+        return "";
+    }
 
-  // returns all students
-  public static List<TOStudent> getStudents() {
-    throw new UnsupportedOperationException("Not implemented yet.");
-  }
+    public static String deleteStudent(String name) {
+        Student student = findStudentByName(name);
+        if (student == null) {
+            return "The student does not exist.";
+        }
 
+        try {
+            student.delete();
+  
+        } catch (RuntimeException e) {
+            return e.getMessage();
+        }
+
+        return "";
+    }
+
+    public static TOStudent getStudent(String name) {
+        Student student = findStudentByName(name);
+        if (student == null) {
+            return null;
+        }
+
+        return new TOStudent(student.getName(), student.getGrade().getLevel());
+    }
+
+    public static List<TOStudent> getStudents() {
+        List<TOStudent> studentList = new ArrayList<>();
+        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+        for (Student student : coolSupplies.getStudents()) {
+            studentList.add(new TOStudent(student.getName(), student.getGrade().getLevel()));
+        }
+        return studentList;
+    }
+
+    // ____________________________________Helper Function____________________________________
+
+    private static Student findStudentByName(String name) {
+        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+        for (Student student : coolSupplies.getStudents()) {
+            if (student.getName().equals(name)) {
+                return student;
+            }
+        }
+        return null;
+    }
+    private static Grade findGradeByLevel(String gradeLevel) {
+            CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+            for (Grade grade : coolSupplies.getGrades()) {
+                if (grade.getLevel().equals(gradeLevel)) {
+                    return grade;
+                }
+            }
+            return null;
+    }
 }
