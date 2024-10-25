@@ -56,7 +56,7 @@ public class CoolSuppliesFeatureSet2Controller {
         Grade grade = findGradeByLevel(gradeLevel);
         if (grade == null) {
             return "Error: Grade with the specified level does not exist";
-
+        }
         
             student.setName(newName);
             student.setGradeLevel(newGradeLevel);
@@ -113,4 +113,12 @@ public class CoolSuppliesFeatureSet2Controller {
         }
         return null;
     }
+    private static Grade findGradeByLevel(String gradeLevel) {
+            CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+            for (Grade grade : coolSupplies.getGrades()) {
+                if (grade.getLevel().equals(gradeLevel)) {
+                    return grade;
+                }
+            }
+            return null;
 }
