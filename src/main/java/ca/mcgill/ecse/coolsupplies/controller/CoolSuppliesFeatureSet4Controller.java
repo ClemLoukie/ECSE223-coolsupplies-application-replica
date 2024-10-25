@@ -39,7 +39,6 @@ public class CoolSuppliesFeatureSet4Controller {
         }
 
         Grade grade = findGradeByLevel(gradeLevel);
-
         
         if (grade == null) {
             //throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
@@ -74,7 +73,7 @@ public class CoolSuppliesFeatureSet4Controller {
         // throw new IllegalArgumentException("Error: New grade level cannot be empty");
         return "Error: New grade level cannot be empty";
     }
-    
+
     try {
         GradeBundle bundle = findBundleByName(name);
         if (bundle == null) {
@@ -83,6 +82,10 @@ public class CoolSuppliesFeatureSet4Controller {
         }
 
         Grade newGrade = findGradeByLevel(newGradeLevel);
+
+        if (newGrade.getBundle() != null) {
+            return "A bundle already exists for the grade.";
+        }
         if (newGrade == null) {
             // throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
             return "The grade does not exist.";
@@ -161,3 +164,4 @@ public class CoolSuppliesFeatureSet4Controller {
         return null;
     }
 }
+
