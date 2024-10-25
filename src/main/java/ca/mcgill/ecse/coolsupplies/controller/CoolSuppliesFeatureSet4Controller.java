@@ -15,14 +15,14 @@ public class CoolSuppliesFeatureSet4Controller {
 
     if (name == null || name.trim().isEmpty()) {
         //throw new IllegalArgumentException("Error: Bundle name cannot be empty");
-        return "Error: Bundle name cannot be empty";
+        return "The name must not be empty.";
     }
     if (discount < 0) {
         //throw new IllegalArgumentException("Error: Discount cannot be negative");
-        return "Error: Discount cannot be negative";
+        return "The discount must be greater than or equal to 0 and less than or equal to 100.";
     }
     if (discount >= 100) {
-        return "Error: Discount cannot exceed 100%";
+        return "The discount must be greater than or equal to 0 and less than or equal to 100.";
     }
     if (gradeLevel == null || gradeLevel.trim().isEmpty()) {
         //throw new IllegalArgumentException("Error: Grade level cannot be empty");
@@ -43,7 +43,7 @@ public class CoolSuppliesFeatureSet4Controller {
         
         if (grade == null) {
             //throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
-            return "Error: Grade with the specified level does not exist";
+            return "The grade does not exist.";
         }
         if (grade.getBundle() != null) {
             return "Error: Grade level is already linked to another bundle";
@@ -61,11 +61,14 @@ public class CoolSuppliesFeatureSet4Controller {
 
     if (newName == null || newName.trim().isEmpty()) {
       // throw new IllegalArgumentException("Error: New bundle name cannot be empty");
-      return "Error: New bundle name cannot be empty";
+      return "The name must not be empty.";
     }
     if (newDiscount < 0) {
         // throw new IllegalArgumentException("Error: Discount cannot be negative");
-        return "Error: Discount cannot be negative";
+        return "The discount must be greater than or equal to 0 and less than or equal to 100.";
+    }
+    if (newDiscount >= 100) {
+        return "The discount must be greater than or equal to 0 and less than or equal to 100.";
     }
     if (newGradeLevel == null || newGradeLevel.trim().isEmpty()) {
         // throw new IllegalArgumentException("Error: New grade level cannot be empty");
@@ -76,13 +79,13 @@ public class CoolSuppliesFeatureSet4Controller {
         GradeBundle bundle = findBundleByName(name);
         if (bundle == null) {
             // throw new IllegalArgumentException("Error: Bundle with the specified name does not exist");
-            return "Error: Bundle with the specified name does not exist";
+            return "The bundle does not exist.";
         }
 
         Grade newGrade = findGradeByLevel(newGradeLevel);
         if (newGrade == null) {
             // throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
-            return "Error: Grade with the specified level does not exist";
+            return "The grade does not exist.";
         }
 
         bundle.setName(newName);
@@ -94,12 +97,12 @@ public class CoolSuppliesFeatureSet4Controller {
     return "";
   }
 
-  
+
   public static String deleteBundle(String name) {
     GradeBundle bundle = findBundleByName(name);
     if (bundle == null) {
         // throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
-        return "The grade bundle does not exist.";
+        return "The bundle does not exist.";
     }
 
     try {
