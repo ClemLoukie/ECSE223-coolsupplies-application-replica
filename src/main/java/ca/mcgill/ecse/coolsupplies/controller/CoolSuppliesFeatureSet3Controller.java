@@ -11,17 +11,17 @@ public class CoolSuppliesFeatureSet3Controller {
   public static String addItem(String name, int price) {
 
     if (name == null || name.trim().isEmpty()) {
-      return "The item name cannot be empty.";
+      return "The name must not be empty.";
     }
     if (price < 0) {
-      return "The item price cannot be negative.";
+      return "The price must be greater than or equal to 0.";
     }
 
     CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
 
     for (Item existingItem : coolSupplies.getItems()) {
       if (existingItem.getName().equals(name)) {
-        return "An item with the same name already exists.";
+        return "The name must be unique.";
       }
     }
 
@@ -32,21 +32,26 @@ public class CoolSuppliesFeatureSet3Controller {
       return e.getMessage();
     }
 
-    return "Item added successfully.";
+    return "";
   }
 
   public static String updateItem(String name, String newName, int newPrice) {
 
     if (newName == null || newName.trim().isEmpty()) {
-      return "The new item name cannot be empty.";
+      return "The name must not be empty.";
     }
     if (newPrice < 0) {
-      return "The new item price cannot be negative.";
+      return "The price must be greater than or equal to 0.";
     }
 
     Item item = findItemByName(name);
     if (item == null) {
-      return "The item with the specified name does not exist.";
+      return "The item does not exist.";
+    }
+    
+    Item existingItemWithNewName = findItemByName(newName);
+    if (existingItemWithNewName != null && !existingItemWithNewName.equals(item)) {
+        return "The name must be unique.";
     }
 
     try {
@@ -56,14 +61,14 @@ public class CoolSuppliesFeatureSet3Controller {
       return e.getMessage();
     }
 
-    return "Item updated successfully.";
+    return "";
   }
 
   public static String deleteItem(String name) {
 
     Item item = findItemByName(name);
     if (item == null) {
-      return "The item with the specified name does not exist.";
+      return "The item does not exist.";
     }
 
     try {
@@ -72,7 +77,7 @@ public class CoolSuppliesFeatureSet3Controller {
       return e.getMessage();
     }
 
-    return "Item deleted successfully.";
+    return "";
   }
 
   public static TOItem getItem(String name) {
@@ -116,4 +121,3 @@ public class CoolSuppliesFeatureSet3Controller {
   }
 
 }
-
