@@ -8,111 +8,120 @@ import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Grade;
 import ca.mcgill.ecse.coolsupplies.model.GradeBundle;
 
-
 public class CoolSuppliesFeatureSet4Controller {
 
   public static String addBundle(String name, int discount, String gradeLevel) {
 
     if (name == null || name.trim().isEmpty()) {
-        //throw new IllegalArgumentException("Error: Bundle name cannot be empty");
-        return "The name must not be empty.";
+      // throw new IllegalArgumentException("Error: Bundle name cannot be empty");
+      return "The name must not be empty.";
     }
     if (discount < 0) {
-        //throw new IllegalArgumentException("Error: Discount cannot be negative");
-        return "The discount must be greater than or equal to 0 and less than or equal to 100.";
+      // throw new IllegalArgumentException("Error: Discount cannot be negative");
+      return "The discount must be greater than or equal to 0 and less than or equal to 100.";
     }
     if (discount >= 100) {
-        return "The discount must be greater than or equal to 0 and less than or equal to 100.";
+      return "The discount must be greater than or equal to 0 and less than or equal to 100.";
     }
     if (gradeLevel == null || gradeLevel.trim().isEmpty()) {
-        //throw new IllegalArgumentException("Error: Grade level cannot be empty");
-        return "Error: Grade level cannot be empty";
+      // throw new IllegalArgumentException("Error: Grade level cannot be empty");
+      return "Error: Grade level cannot be empty";
     }
 
     try {
-        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-        for (GradeBundle existingBundle : coolSupplies.getBundles()) {
-            if (existingBundle.getName().equals(name)) {
-                //throw new IllegalArgumentException("Error: A bundle with the same name already exists");
-                return "Error: A bundle with the same name already exists";
-            }
+      CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+      for (GradeBundle existingBundle : coolSupplies.getBundles()) {
+        if (existingBundle.getName().equals(name)) {
+          // throw new IllegalArgumentException("Error: A bundle with the same name
+          // already exists");
+          return "The name must be unique.";
         }
+      }
 
-        Grade grade = findGradeByLevel(gradeLevel);
-        
-        if (grade == null) {
-            //throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
-            return "The grade does not exist.";
-        }
-        if (grade.getBundle() != null) {
-            return "Error: Grade level is already linked to another bundle";
-        }
-        GradeBundle newBundle = new GradeBundle(name, discount, coolSupplies, grade);
-        grade.setBundle(newBundle);
-        coolSupplies.addBundle(newBundle);
+      Grade grade = findGradeByLevel(gradeLevel);
+
+      if (grade == null) {
+        // throw new IllegalArgumentException("Error: Grade with the specified level
+        // does not exist");
+        return "The grade does not exist.";
+      }
+      if (grade.getBundle() != null) {
+        return "A bundle already exists for the grade.";
+      }
+      GradeBundle newBundle = new GradeBundle(name, discount, coolSupplies, grade);
+      grade.setBundle(newBundle);
+      coolSupplies.addBundle(newBundle);
     } catch (RuntimeException e) {
-        return e.getMessage();
+      return e.getMessage();
     }
     return "";
   }
+
   public static String updateBundle(String name, String newName, int newDiscount, String newGradeLevel) {
 
     if (newName == null || newName.trim().isEmpty()) {
-        return "The name must not be empty.";
+      // throw new IllegalArgumentException("Error: New bundle name cannot be empty");
+      return "The name must not be empty.";
     }
-    if (newDiscount < 0 || newDiscount > 100) {
-        return "The discount must be greater than or equal to 0 and less than or equal to 100.";
+    if (newDiscount < 0) {
+      // throw new IllegalArgumentException("Error: Discount cannot be negative");
+      return "The discount must be greater than or equal to 0 and less than or equal to 100.";
+    }
+    if (newDiscount >= 100) {
+      return "The discount must be greater than or equal to 0 and less than or equal to 100.";
     }
     if (newGradeLevel == null || newGradeLevel.trim().isEmpty()) {
-        return "Error: New grade level cannot be empty";
+      // throw new IllegalArgumentException("Error: New grade level cannot be empty");
+      return "Error: New grade level cannot be empty";
     }
 
     try {
-        // Check if the bundle exists with the provided name
-        GradeBundle bundle = findBundleByName(name);
-        if (bundle == null) {
-            return "The bundle does not exist.";
-        }
 
-        // Attempt to find the grade by level
-        Grade newGrade = findGradeByLevel(newGradeLevel);
-        
-        // If the grade does not exist, return the appropriate message
-        if (newGrade == null) {
-            return "The grade does not exist.";
-        }
+      GradeBundle bundle = findBundleByName(name);
+      if (bundle == null) {
+        return "The bundle does not exist.";
+      }
 
-        // If a different bundle is already associated with the grade, return an error
-        if (newGrade.getBundle() != null && !newGrade.getBundle().getName().equals(name)) {
-            return "A bundle already exists for the grade.";
-        }
+      GradeBundle existingBundleWithNewName = findBundleByName(newName);
+      if (existingBundleWithNewName != null && !existingBundleWithNewName.equals(bundle)) {
+          return "The name must be unique.";
+      }
+      
+      Grade newGrade = findGradeByLevel(newGradeLevel);
+      if (newGrade == null) {
+        return "The grade does not exist.";
+      }
 
-        // Update the bundle with the new details
-        bundle.setName(newName);
-        bundle.setDiscount(newDiscount);
-        newGrade.setBundle(bundle);
+      if (newGrade.getBundle() != null && !newGrade.getBundle().equals(bundle)) {
+        return "A bundle already exists for the grade.";
+      }
+
+      bundle.setName(newName);
+      bundle.setDiscount(newDiscount);
+      newGrade.setBundle(bundle);
     } catch (RuntimeException e) {
-        return e.getMessage();
+      return e.getMessage();
     }
     return "";
-}
+  }
 
   public static String deleteBundle(String name) {
     GradeBundle bundle = findBundleByName(name);
     if (bundle == null) {
-        // throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
-        return "The bundle does not exist.";
+      // throw new IllegalArgumentException("Error: Bundle with the specified name
+      // does not exist.");
+      return "The grade bundle does not exist.";
     }
 
     try {
-    Grade grade = bundle.getGrade();
-    if (grade != null) {
+      Grade grade = bundle.getGrade();
+      if (grade != null) {
         grade.setBundle(null);
         bundle.delete();
-    }
+      }
 
     } catch (RuntimeException e) {
-        return e.getMessage();
+      return e.getMessage();
     }
     return "";
   }
@@ -121,8 +130,9 @@ public class CoolSuppliesFeatureSet4Controller {
 
     GradeBundle bundle = findBundleByName(name);
     if (bundle == null) {
-        //throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
-        return null;
+      // throw new IllegalArgumentException("Error: Bundle with the specified name
+      // does not exist.");
+      return null;
     }
     return new TOGradeBundle(bundle.getName(), bundle.getDiscount(), bundle.getGrade().getLevel());
   }
@@ -132,31 +142,30 @@ public class CoolSuppliesFeatureSet4Controller {
     List<TOGradeBundle> bundleList = new ArrayList<>();
     CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
     for (GradeBundle bundle : coolSupplies.getBundles()) {
-        bundleList.add(new TOGradeBundle(bundle.getName(), bundle.getDiscount(), bundle.getGrade().getLevel()));
+      bundleList.add(new TOGradeBundle(bundle.getName(), bundle.getDiscount(), bundle.getGrade().getLevel()));
     }
     return bundleList;
   }
 
-  
 // ____________________________________Helper Functions____________________________________
 
-    private static Grade findGradeByLevel(String gradeLevel) {
-        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-        for (Grade grade : coolSupplies.getGrades()) {
-            if (grade.getLevel().equals(gradeLevel)) {
-                return grade;
-            }
-        }
-        return null;
+  private static Grade findGradeByLevel(String gradeLevel) {
+    CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+    for (Grade grade : coolSupplies.getGrades()) {
+      if (grade.getLevel().equals(gradeLevel)) {
+        return grade;
+      }
     }
+    return null;
+  }
 
-    private static GradeBundle findBundleByName(String name) {
-        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-        for (GradeBundle bundle : coolSupplies.getBundles()) {
-            if (bundle.getName().equals(name)) {
-                return bundle;
-            }
-        }
-        return null;
+  private static GradeBundle findBundleByName(String name) {
+    CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+    for (GradeBundle bundle : coolSupplies.getBundles()) {
+      if (bundle.getName().equals(name)) {
+        return bundle;
+      }
     }
+    return null;
+  }
 }
