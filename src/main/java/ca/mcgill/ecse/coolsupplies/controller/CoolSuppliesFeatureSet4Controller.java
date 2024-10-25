@@ -34,7 +34,7 @@ public class CoolSuppliesFeatureSet4Controller {
         for (GradeBundle existingBundle : coolSupplies.getBundles()) {
             if (existingBundle.getName().equals(name)) {
                 //throw new IllegalArgumentException("Error: A bundle with the same name already exists");
-                return "Error: A bundle with the same name already exists";
+                return "The name must be unique.";
             }
         }
 
@@ -45,7 +45,7 @@ public class CoolSuppliesFeatureSet4Controller {
             return "The grade does not exist.";
         }
         if (grade.getBundle() != null) {
-            return "Error: Grade level is already linked to another bundle";
+            return "A bundle already exists for the grade.";
         }
         GradeBundle newBundle = new GradeBundle(name, discount, coolSupplies, grade);
         grade.setBundle(newBundle);
@@ -105,7 +105,7 @@ public class CoolSuppliesFeatureSet4Controller {
     GradeBundle bundle = findBundleByName(name);
     if (bundle == null) {
         // throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
-        return "The bundle does not exist.";
+        return "The grade bundle does not exist.";
     }
 
     try {
