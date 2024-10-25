@@ -55,42 +55,42 @@ public class CoolSuppliesFeatureSet4Controller {
     }
     return "";
   }
-
   public static String updateBundle(String name, String newName, int newDiscount, String newGradeLevel) {
 
     if (newName == null || newName.trim().isEmpty()) {
-      // throw new IllegalArgumentException("Error: New bundle name cannot be empty");
-      return "The name must not be empty.";
+        return "The name must not be empty.";
     }
-    if (newDiscount < 0) {
-        // throw new IllegalArgumentException("Error: Discount cannot be negative");
-        return "The discount must be greater than or equal to 0 and less than or equal to 100.";
-    }
-    if (newDiscount >= 100) {
+    if (newDiscount < 0 || newDiscount > 100) {
         return "The discount must be greater than or equal to 0 and less than or equal to 100.";
     }
     if (newGradeLevel == null || newGradeLevel.trim().isEmpty()) {
-        // throw new IllegalArgumentException("Error: New grade level cannot be empty");
         return "Error: New grade level cannot be empty";
     }
 
+
     try {
+        // Check if the bundle exists with the provided name
         GradeBundle bundle = findBundleByName(name);
         if (bundle == null) {
-            // throw new IllegalArgumentException("Error: Bundle with the specified name does not exist");
             return "The bundle does not exist.";
         }
 
+        // Attempt to find the grade by level
         Grade newGrade = findGradeByLevel(newGradeLevel);
 
         if (newGrade.getBundle() != null) {
             return "A bundle already exists for the grade.";
         }
         if (newGrade == null) {
-            // throw new IllegalArgumentException("Error: Grade with the specified level does not exist");
             return "The grade does not exist.";
         }
 
+        // If a different bundle is already associated with the grade, return an error
+        if (newGrade.getBundle() != null && !newGrade.getBundle().getName().equals(name)) {
+            return "A bundle already exists for the grade.";
+        }
+
+        // Update the bundle with the new details
         bundle.setName(newName);
         bundle.setDiscount(newDiscount);
         newGrade.setBundle(bundle);
@@ -98,8 +98,7 @@ public class CoolSuppliesFeatureSet4Controller {
         return e.getMessage();
     }
     return "";
-  }
-
+}
 
   public static String deleteBundle(String name) {
     GradeBundle bundle = findBundleByName(name);
