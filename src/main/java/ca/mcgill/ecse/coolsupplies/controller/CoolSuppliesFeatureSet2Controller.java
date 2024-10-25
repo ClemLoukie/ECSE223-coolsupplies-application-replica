@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
+import ca.mcgill.ecse.coolsupplies.model.Grade;
+
 import ca.mcgill.ecse.coolsupplies.model.Student;
 
 public class CoolSuppliesFeatureSet2Controller {
@@ -22,6 +24,7 @@ public class CoolSuppliesFeatureSet2Controller {
             if (existingStudent.getName().equals(name)) {
                 return "Error: A student with the same name already exists";
             }
+        }
         Grade grade = findGradeByLevel(gradeLevel);
         if (grade == null) {
             return "Error: Grade with the specified level does not exist";
