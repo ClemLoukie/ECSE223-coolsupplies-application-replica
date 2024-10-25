@@ -34,7 +34,7 @@ public class CoolSuppliesFeatureSet4Controller {
         for (GradeBundle existingBundle : coolSupplies.getBundles()) {
             if (existingBundle.getName().equals(name)) {
                 //throw new IllegalArgumentException("Error: A bundle with the same name already exists");
-                return "The name must be unique.";
+                return "Error: A bundle with the same name already exists";
             }
         }
 
@@ -45,7 +45,7 @@ public class CoolSuppliesFeatureSet4Controller {
             return "The grade does not exist.";
         }
         if (grade.getBundle() != null) {
-            return "A bundle already exists for the grade.";
+            return "Error: Grade level is already linked to another bundle";
         }
         GradeBundle newBundle = new GradeBundle(name, discount, coolSupplies, grade);
         grade.setBundle(newBundle);
@@ -67,7 +67,6 @@ public class CoolSuppliesFeatureSet4Controller {
         return "Error: New grade level cannot be empty";
     }
 
-
     try {
         // Check if the bundle exists with the provided name
         GradeBundle bundle = findBundleByName(name);
@@ -77,10 +76,8 @@ public class CoolSuppliesFeatureSet4Controller {
 
         // Attempt to find the grade by level
         Grade newGrade = findGradeByLevel(newGradeLevel);
-
-        if (newGrade.getBundle() != null) {
-            return "A bundle already exists for the grade.";
-        }
+        
+        // If the grade does not exist, return the appropriate message
         if (newGrade == null) {
             return "The grade does not exist.";
         }
@@ -104,7 +101,7 @@ public class CoolSuppliesFeatureSet4Controller {
     GradeBundle bundle = findBundleByName(name);
     if (bundle == null) {
         // throw new IllegalArgumentException("Error: Bundle with the specified name does not exist.");
-        return "The grade bundle does not exist.";
+        return "The bundle does not exist.";
     }
 
     try {
@@ -163,4 +160,3 @@ public class CoolSuppliesFeatureSet4Controller {
         return null;
     }
 }
-
