@@ -86,7 +86,7 @@ public class CoolSuppliesFeatureSet7Controller {
 	    	}
 	    
 	    CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
-	    coolSupplies.removeGrade(parentUser);
+	    coolSupplies.removeGrade(grade);
 	    grade.delete();
 
 	    } catch (RuntimeException e) {

@@ -1,99 +1,101 @@
 package ca.mcgill.ecse.coolsupplies.features;
+import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
+import ca.mcgill.ecse.coolsupplies.controller.*;
+import ca.mcgill.ecse.coolsupplies.model.*;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+
+import java.util.List;
+import java.util.Map;
+
+
+
 public class OrderStepDefinitions {
+  private CoolSupplies coolSupplies;
+
   @Given("the following parent entities exist in the system")
   public void the_following_parent_entities_exist_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
-    // Write code here that turns the phrase above into concrete actions
-    // For automatic transformation, change DataTable to one of
-    // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-    // Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-    // Double, Byte, Short, Long, BigInteger or BigDecimal.
-    //
-    // For other transformations you can register a DataTableType.
-    throw new io.cucumber.java.PendingException();
+          io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String>> parents = dataTable.asMaps(String.class, String.class);
+    for (Map<String, String> parent : parents) {
+      String name = parent.get("name");
+      int phoneNumber = Integer.parseInt(parent.get("phoneNumber"));
+      String email = parent.get("email");
+      String password = parent.get("password");
+      coolSupplies.addParent(email, password, name, phoneNumber);
+    }
   }
 
   @Given("the following grade entities exist in the system")
   public void the_following_grade_entities_exist_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
-    // Write code here that turns the phrase above into concrete actions
-    // For automatic transformation, change DataTable to one of
-    // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-    // Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-    // Double, Byte, Short, Long, BigInteger or BigDecimal.
-    //
-    // For other transformations you can register a DataTableType.
-    throw new io.cucumber.java.PendingException();
+          io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String >> grades = dataTable.asMaps(String.class, String.class);
+    for (Map<String, String > grade : grades) {
+      String level = grade.get("level");
+      coolSupplies.addGrade(level);
+    }
   }
 
   @Given("the following student entities exist in the system")
   public void the_following_student_entities_exist_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
-    // Write code here that turns the phrase above into concrete actions
-    // For automatic transformation, change DataTable to one of
-    // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-    // Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-    // Double, Byte, Short, Long, BigInteger or BigDecimal.
-    //
-    // For other transformations you can register a DataTableType.
-    throw new io.cucumber.java.PendingException();
+          io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String>> students = dataTable.asMaps(String.class, String.class);
+    for (Map<String, String> student : students) {
+      String name = student.get("name");
+      String gradeLevel = student.get("gradeLevel");
+      Grade grade = Grade.getWithLevel(gradeLevel);
+      coolSupplies.addStudent(name, grade);
+    }
   }
 
   @Given("the following student entities exist for a parent in the system")
   public void the_following_student_entities_exist_for_a_parent_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
-    // Write code here that turns the phrase above into concrete actions
-    // For automatic transformation, change DataTable to one of
-    // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-    // Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-    // Double, Byte, Short, Long, BigInteger or BigDecimal.
-    //
-    // For other transformations you can register a DataTableType.
-    throw new io.cucumber.java.PendingException();
+          io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String>> students = dataTable.asMaps(String.class, String.class);
+    for (Map<String, String> student : students) {
+      String name = student.get("name");
+      String parentEmail = student.get("parentEmail");
+      CoolSuppliesFeatureSet6Controller.addStudentToParent(name, parentEmail);
+    }
   }
 
   @Given("the following item entities exist in the system")
   public void the_following_item_entities_exist_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
-    // Write code here that turns the phrase above into concrete actions
-    // For automatic transformation, change DataTable to one of
-    // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-    // Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-    // Double, Byte, Short, Long, BigInteger or BigDecimal.
-    //
-    // For other transformations you can register a DataTableType.
-    throw new io.cucumber.java.PendingException();
+          io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String>> items = dataTable.asMaps(String.class, String.class);
+    for (Map<String, String> item : items) {
+      String name = item.get("name");
+      int price = Integer.parseInt(item.get("price"));
+      CoolSuppliesFeatureSet3Controller.addItem(name, price);
+    }
   }
 
   @Given("the following grade bundle entities exist in the system")
   public void the_following_grade_bundle_entities_exist_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
-    // Write code here that turns the phrase above into concrete actions
-    // For automatic transformation, change DataTable to one of
-    // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-    // Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-    // Double, Byte, Short, Long, BigInteger or BigDecimal.
-    //
-    // For other transformations you can register a DataTableType.
-    throw new io.cucumber.java.PendingException();
+          io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String>> gradesBundles = dataTable.asMaps(String.class, String.class);
+    for (Map<String, String> gradesBundle : gradesBundles) {
+      String name = gradesBundle.get("name");
+      String gradeLevel = gradesBundle.get("gradeLevel");
+      int discount = Integer.parseInt(gradesBundle.get("discount"));
+      CoolSuppliesFeatureSet4Controller.addBundle(name, discount, gradeLevel);
+    }
   }
 
   @Given("the following bundle item entities exist in the system")
   public void the_following_bundle_item_entities_exist_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
-    // Write code here that turns the phrase above into concrete actions
-    // For automatic transformation, change DataTable to one of
-    // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-    // Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-    // Double, Byte, Short, Long, BigInteger or BigDecimal.
-    //
-    // For other transformations you can register a DataTableType.
-    throw new io.cucumber.java.PendingException();
+          io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String>> bundlesItems = dataTable.asMaps(String.class, String.class);
+    for (Map<String, String> bundlesItem : bundlesItems) {
+      int quantity = Integer.parseInt(bundlesItem.get("quantity"));
+      String gradeBundleName = bundlesItem.get("gradeBundleName");
+      String itemName = bundlesItem.get("itemName");
+      String level = bundlesItem.get("level");
+      CoolSuppliesFeatureSet5Controller.addBundleItem(quantity, level, itemName, gradeBundleName);
+    }
   }
 
   @Given("the following order entities exist in the system")
