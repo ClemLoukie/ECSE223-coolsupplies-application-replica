@@ -1,0 +1,32 @@
+namespace ca.mcgill.ecse.coolsupplies.model;
+
+class Order {
+
+  Status {
+
+    Started {
+      payForOrder() / {setAuthorizationCode()}-> Paid;
+      startSchoolYear() -> Penalized;
+      cancelOrder()  / {removeOrder()}  -> Final;
+
+    }
+
+    Paid {
+      startSchoolYear()-> Prepared;
+      cancelOrder() [!schoolYearStarted] / {removeOrder()} -> Final;
+    }
+
+    Penalized {
+      payOrderWithPenalty()  / {setAuthorizationCode() && setPenalityAuthorizationCode()}-> Paid;
+
+    }
+
+    Prepared {
+      pickupOrder() -> PickedUp;
+    }
+
+    PickedUp {}
+
+  }
+    
+}
