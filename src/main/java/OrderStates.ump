@@ -5,19 +5,16 @@ class Order {
   Status {
 
     Started {
-      payForOrder() / {setAuthorizationCode()}-> Paid;
+      payForOrder() -> Paid;
       startSchoolYear() -> Penalized;
-      cancelOrder()  / {removeOrder()}  -> Final;
-
     }
 
     Paid {
       startSchoolYear()-> Prepared;
-      cancelOrder() [!schoolYearStarted] / {removeOrder()} -> Final;
     }
 
     Penalized {
-      payOrderWithPenalty()  / {setAuthorizationCode() && setPenalityAuthorizationCode()}-> Paid;
+      payOrderWithPenalty()-> Paid;
 
     }
 

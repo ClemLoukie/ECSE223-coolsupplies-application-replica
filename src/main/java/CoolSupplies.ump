@@ -1,5 +1,8 @@
 namespace ca.mcgill.ecse.coolsupplies.model;
 
+use OrderStates.ump
+// use OrderPersistence.ump
+
 class CoolSupplies {
   depend ca.mcgill.ecse.coolsupplies.model.BundleItem.PurchaseLevel;
   1 <@>- 0..1 SchoolAdmin admin;

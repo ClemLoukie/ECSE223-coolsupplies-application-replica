@@ -11,6 +11,9 @@ import ca.mcgill.ecse.coolsupplies.model.Student;
 public class CoolSuppliesFeatureOrderController {
     public static String updateOrder(int orderNumber, PurchaseLevel purchaseLevel, String studentName) {
         Order order = Order.getWithNumber(orderNumber);
+        if (order.getStatus() != Order.Status.Started) {
+            return "The order cannot be updated since it is not in the started state";
+        }
         Student student = Student.getWithName(studentName);
         if (order==null) {
             return "Order not found";
@@ -30,9 +33,7 @@ public class CoolSuppliesFeatureOrderController {
     public static String updateQuantityOfItemInOrder() {
         return null;
     }
-    public static String deleteItemFromOrder() {
-        return null;
-    }
+    public static String deleteItemFromOrder() {return null;}
     public static String payForOrder() {
         return null;
     }
