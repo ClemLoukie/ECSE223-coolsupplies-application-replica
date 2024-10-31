@@ -16,6 +16,9 @@ import java.util.Map;
 public class OrderStepDefinitions {
   private CoolSupplies coolSupplies;
 
+  /**
+   * @author Maxime Courchesne
+   */
   @Given("the following parent entities exist in the system")
   public void the_following_parent_entities_exist_in_the_system(
           io.cucumber.datatable.DataTable dataTable) {
@@ -29,6 +32,9 @@ public class OrderStepDefinitions {
     }
   }
 
+  /**
+   * @author Maxime Courchesne
+   */
   @Given("the following grade entities exist in the system")
   public void the_following_grade_entities_exist_in_the_system(
           io.cucumber.datatable.DataTable dataTable) {
@@ -39,6 +45,9 @@ public class OrderStepDefinitions {
     }
   }
 
+  /**
+   * @author Maxime Courchesne
+   */
   @Given("the following student entities exist in the system")
   public void the_following_student_entities_exist_in_the_system(
           io.cucumber.datatable.DataTable dataTable) {
@@ -51,6 +60,9 @@ public class OrderStepDefinitions {
     }
   }
 
+  /**
+   * @author Maxime Courchesne
+   */
   @Given("the following student entities exist for a parent in the system")
   public void the_following_student_entities_exist_for_a_parent_in_the_system(
           io.cucumber.datatable.DataTable dataTable) {
@@ -62,6 +74,9 @@ public class OrderStepDefinitions {
     }
   }
 
+  /**
+   * @author Maxime Courchesne
+   */
   @Given("the following item entities exist in the system")
   public void the_following_item_entities_exist_in_the_system(
           io.cucumber.datatable.DataTable dataTable) {
@@ -73,6 +88,9 @@ public class OrderStepDefinitions {
     }
   }
 
+  /**
+   * @author Maxime Courchesne
+   */
   @Given("the following grade bundle entities exist in the system")
   public void the_following_grade_bundle_entities_exist_in_the_system(
           io.cucumber.datatable.DataTable dataTable) {
@@ -85,6 +103,9 @@ public class OrderStepDefinitions {
     }
   }
 
+  /**
+   * @author Maxime Courchesne
+   */
   @Given("the following bundle item entities exist in the system")
   public void the_following_bundle_item_entities_exist_in_the_system(
           io.cucumber.datatable.DataTable dataTable) {
