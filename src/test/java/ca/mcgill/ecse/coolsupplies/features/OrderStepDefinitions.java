@@ -2,7 +2,7 @@ package ca.mcgill.ecse.coolsupplies.features;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.controller.*;
 import ca.mcgill.ecse.coolsupplies.model.*;
-
+import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -12,9 +12,8 @@ import java.util.List;
 import java.util.Map;
 
 
-
 public class OrderStepDefinitions {
-  private CoolSupplies coolSupplies;
+  private CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
 
   /**
    * @author Maxime Courchesne
