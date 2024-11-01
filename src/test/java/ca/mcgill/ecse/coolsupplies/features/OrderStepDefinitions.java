@@ -202,7 +202,7 @@ public class OrderStepDefinitions {
   @When("the parent attempts to pay for the order {string} with authorization code {string}")
   public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String orderNumber, String authorizationCode) {
     // Call the controller's pay method and check if it succeeds
-    String payed = CoolSuppliesFeatureSet6Controller.payForOrder(Integer.parseInt(orderNumber), authorizationCode);
+    String payed = CoolSuppliesFeatureOrderController.payForOrder(Integer.parseInt(orderNumber), authorizationCode);
 
   }
 
@@ -217,7 +217,7 @@ public class OrderStepDefinitions {
   public void the_parent_attempts_to_pay_penalty_for_the_order_with_penalty_authorization_code_and_authorization_code(
           String orderNumber, String penaltyAuthCode, String authCode) {
     // Call the controller's pay penalty method
-    String result = CoolSuppliesFeatureOrderController.payPenaltyForOrder(Integer.parseInt(orderNumber), penaltyAuthCode, authCode);
+    String result = CoolSuppliesFeatureOrderController.payOrderWithPenalty(Integer.parseInt(orderNumber), penaltyAuthCode, authCode);
   }
 
   @When("the student attempts to pickup the order {string}")
