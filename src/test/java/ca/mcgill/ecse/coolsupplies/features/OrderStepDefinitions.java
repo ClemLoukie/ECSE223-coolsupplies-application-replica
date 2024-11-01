@@ -3,6 +3,14 @@ package ca.mcgill.ecse.coolsupplies.features;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet6Controller;
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureOrderController;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 public class OrderStepDefinitions {
   @Given("the following parent entities exist in the system")
@@ -65,7 +73,7 @@ public class OrderStepDefinitions {
     // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
     // Map[K, List[V]]. E,K,V must be a String, Integer, Float,
     // Double, Byte, Short, Long, BigInteger or BigDecimal.
-    //a
+    //
     // For other transformations you can register a DataTableType.
     throw new io.cucumber.java.PendingException();
   }
@@ -170,35 +178,39 @@ public class OrderStepDefinitions {
   }
 
   @When("the parent attempts to pay for the order {string} with authorization code {string}")
-  public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String string,
-      String string2) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+  public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String orderNumber, String authorizationCode) {
+    // Call the controller's pay method and check if it succeeds
+    String payed = CoolSuppliesFeatureSet6Controller.payForOrder(Integer.parseInt(orderNumber), authorizationCode);
+
   }
 
   @When("the admin attempts to start a school year for the order {string}")
-  public void the_admin_attempts_to_start_a_school_year_for_the_order(String string) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+  public void the_admin_attempts_to_start_a_school_year_for_the_order(String orderNumber) {
+    // Call the start school year method for the specific order
+    String result = CoolSuppliesFeatureOrderController.startSchoolYear(Integer.parseInt(orderNumber));
+
   }
 
   @When("the parent attempts to pay penalty for the order {string} with penalty authorization code {string} and authorization code {string}")
   public void the_parent_attempts_to_pay_penalty_for_the_order_with_penalty_authorization_code_and_authorization_code(
-      String string, String string2, String string3) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+          String orderNumber, String penaltyAuthCode, String authCode) {
+    // Call the controller's pay penalty method
+    String result = CoolSuppliesFeatureOrderController.payPenaltyForOrder(Integer.parseInt(orderNumber), penaltyAuthCode, authCode);
   }
 
   @When("the student attempts to pickup the order {string}")
-  public void the_student_attempts_to_pickup_the_order(String string) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+  public void the_student_attempts_to_pickup_the_order(String orderNumber) {
+    /// Call the controller's pickup method
+    String result = CoolSuppliesFeatureOrderController.pickupOrder(Integer.parseInt(orderNumber));
   }
 
   @When("the school admin attempts to get from the system all orders")
   public void the_school_admin_attempts_to_get_from_the_system_all_orders() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    // Retrieve all orders from the system
+    List<Order> orders = CoolSuppliesFeatureOrderController.viewOrders();
+
+    // Store orders in the context for the 'Then' verification steps
+    ScenarioContext.set("allOrders", orders);
   }
 
   @Then("the order {string} shall contain penalty authorization code {string}")
