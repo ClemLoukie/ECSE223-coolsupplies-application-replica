@@ -14,8 +14,7 @@ class Order {
     }
 
     Penalized {
-      payOrderWithPenalty()-> Paid;
-
+      payPenalty()-> Started;
     }
 
     Prepared {
@@ -23,7 +22,6 @@ class Order {
     }
 
     PickedUp {}
-
   }
     
 }
