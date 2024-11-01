@@ -1,12 +1,13 @@
 /*PLEASE DO NOT EDIT THIS CODE*/
-/*This code was generated using the UMPLE 1.34.0.7242.6b8819789 modeling language!*/
+/*This code was generated using the UMPLE 1.35.0.7523.c616a4dce modeling language!*/
 
 package ca.mcgill.ecse.coolsupplies.model;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem.PurchaseLevel;
 import java.util.*;
 import java.sql.Date;
 
-// line 39 "../../../../../CoolSupplies.ump"
+// line 3 "../../../../../OrderStates.ump"
+// line 42 "../../../../../CoolSupplies.ump"
 public class Order
 {
 
@@ -26,6 +27,10 @@ public class Order
   private PurchaseLevel level;
   private String authorizationCode;
   private String penaltyAuthorizationCode;
+
+  //Order State Machines
+  public enum Status { Started, Paid, Penalized, Prepared, PickedUp }
+  private Status status;
 
   //Order Associations
   private Parent parent;
@@ -63,6 +68,7 @@ public class Order
       throw new RuntimeException("Unable to create order due to coolSupplies. See https://manual.umple.org?RE002ViolationofAssociationMultiplicity.html");
     }
     orderItems = new ArrayList<OrderItem>();
+    setStatus(Status.Started);
   }
 
   //------------------------
@@ -153,6 +159,98 @@ public class Order
   public String getPenaltyAuthorizationCode()
   {
     return penaltyAuthorizationCode;
+  }
+
+  public String getStatusFullName()
+  {
+    String answer = status.toString();
+    return answer;
+  }
+
+  public Status getStatus()
+  {
+    return status;
+  }
+
+  public boolean payForOrder()
+  {
+    boolean wasEventProcessed = false;
+    
+    Status aStatus = status;
+    switch (aStatus)
+    {
+      case Started:
+        setStatus(Status.Paid);
+        wasEventProcessed = true;
+        break;
+      default:
+        // Other states do respond to this event
+    }
+
+    return wasEventProcessed;
+  }
+
+  public boolean startSchoolYear()
+  {
+    boolean wasEventProcessed = false;
+    
+    Status aStatus = status;
+    switch (aStatus)
+    {
+      case Started:
+        setStatus(Status.Penalized);
+        wasEventProcessed = true;
+        break;
+      case Paid:
+        setStatus(Status.Prepared);
+        wasEventProcessed = true;
+        break;
+      default:
+        // Other states do respond to this event
+    }
+
+    return wasEventProcessed;
+  }
+
+  public boolean payOrderWithPenalty()
+  {
+    boolean wasEventProcessed = false;
+    
+    Status aStatus = status;
+    switch (aStatus)
+    {
+      case Penalized:
+        setStatus(Status.Paid);
+        wasEventProcessed = true;
+        break;
+      default:
+        // Other states do respond to this event
+    }
+
+    return wasEventProcessed;
+  }
+
+  public boolean pickupOrder()
+  {
+    boolean wasEventProcessed = false;
+    
+    Status aStatus = status;
+    switch (aStatus)
+    {
+      case Prepared:
+        setStatus(Status.PickedUp);
+        wasEventProcessed = true;
+        break;
+      default:
+        // Other states do respond to this event
+    }
+
+    return wasEventProcessed;
+  }
+
+  private void setStatus(Status aStatus)
+  {
+    status = aStatus;
   }
   /* Code from template association_GetOne */
   public Parent getParent()
