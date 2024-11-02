@@ -56,6 +56,21 @@ public class CoolSuppliesFeatureOrderController {
   }
 
   /**
+   * This method starts a school year for an order in the CoolSupplies system. If
+   * the school year is successfully started, the state of the order is changed
+   * depending on its current state. If the current state is "Started", the state
+   * is changed to "Penalized". If the current state is "Paid", the state is
+   * changed to "Prepared".
+   * 
+   * @param orderNumber The number of the order to start the school year for. The
+   *                    order must exist in the system and have the status of
+   *                    "Started" or "Paid".
+   * 
+   * @return A message indicating the success or failure of starting the school
+   *         year. Returns an empty string if the school year was started
+   *         successfully. Otherwise, returns a string indicating which parameter
+   *         constraint was not respected.
+   * 
    * @author Logan Ma
    */
   public static String startSchoolYear(int orderNumber) {
