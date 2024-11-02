@@ -11,19 +11,22 @@ import ca.mcgill.ecse.coolsupplies.model.Student;
 public class CoolSuppliesFeatureOrderController {
     public static String updateOrder(int orderNumber, PurchaseLevel purchaseLevel, String studentName) {
         Order order = Order.getWithNumber(orderNumber);
+        if (order == null) {
+            return "Order " + orderNumber + " does not exist";
+        }
         if (order.getStatus() != Order.Status.Started) {
-            return "The order cannot be updated since it is not in the started state";
+            return "Cannot update a " + order.getStatus().name().toLowerCase() + " order";
         }
         Student student = Student.getWithName(studentName);
-        if (order==null) {
-            return "Order not found";
+        if (student == null) {
+            return "Student " + studentName + " does not exist";
         }
-        if (student==null) {
-            return "Student not found";
+        if (!student.getParent().equals(order.getParent())) {
+            return "Student " + studentName + " is not a child of the parent " + order.getParent().getEmail() + ".";
         }
-
-        order.setLevel(purchaseLevel);
-        order.setStudent(student);
+        if (purchaseLevel == null) {
+            return "Purchase level " + purchaseLevel + " does not exist.";
+        }
         return "";
     }
 
