@@ -14,7 +14,7 @@ class Order {
     }
 
     Penalized {
-      payOrderWithPenalty()-> Paid;
+      payOrderWithPenalty()-> Prepared;
 
     }
 
