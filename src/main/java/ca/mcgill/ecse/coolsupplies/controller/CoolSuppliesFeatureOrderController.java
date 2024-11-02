@@ -28,6 +28,7 @@ public class CoolSuppliesFeatureOrderController {
         if (purchaseLevel == null) {
             return "Purchase level " + purchaseLevel + " does not exist.";
         }
+
         return "";
     }
 
