@@ -1,4 +1,5 @@
 package ca.mcgill.ecse.coolsupplies.features;
+
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.controller.*;
 import ca.mcgill.ecse.coolsupplies.model.*;
@@ -7,12 +8,10 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 import java.util.Map;
-
-import org.junit.Assert;
-
 
 public class OrderStepDefinitions {
   private CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
@@ -21,8 +20,7 @@ public class OrderStepDefinitions {
    * @author Maxime Courchesne
    */
   @Given("the following parent entities exist in the system")
-  public void the_following_parent_entities_exist_in_the_system(
-          io.cucumber.datatable.DataTable dataTable) {
+  public void the_following_parent_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
     List<Map<String, String>> parents = dataTable.asMaps(String.class, String.class);
     for (Map<String, String> parent : parents) {
       String name = parent.get("name");
@@ -37,10 +35,9 @@ public class OrderStepDefinitions {
    * @author Maxime Courchesne
    */
   @Given("the following grade entities exist in the system")
-  public void the_following_grade_entities_exist_in_the_system(
-          io.cucumber.datatable.DataTable dataTable) {
-    List<Map<String, String >> grades = dataTable.asMaps(String.class, String.class);
-    for (Map<String, String > grade : grades) {
+  public void the_following_grade_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String>> grades = dataTable.asMaps(String.class, String.class);
+    for (Map<String, String> grade : grades) {
       String level = grade.get("level");
       coolSupplies.addGrade(level);
     }
@@ -50,8 +47,7 @@ public class OrderStepDefinitions {
    * @author Maxime Courchesne
    */
   @Given("the following student entities exist in the system")
-  public void the_following_student_entities_exist_in_the_system(
-          io.cucumber.datatable.DataTable dataTable) {
+  public void the_following_student_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
     List<Map<String, String>> students = dataTable.asMaps(String.class, String.class);
     for (Map<String, String> student : students) {
       String name = student.get("name");
@@ -66,7 +62,7 @@ public class OrderStepDefinitions {
    */
   @Given("the following student entities exist for a parent in the system")
   public void the_following_student_entities_exist_for_a_parent_in_the_system(
-          io.cucumber.datatable.DataTable dataTable) {
+      io.cucumber.datatable.DataTable dataTable) {
     List<Map<String, String>> students = dataTable.asMaps(String.class, String.class);
     for (Map<String, String> student : students) {
       String name = student.get("name");
@@ -79,8 +75,7 @@ public class OrderStepDefinitions {
    * @author Maxime Courchesne
    */
   @Given("the following item entities exist in the system")
-  public void the_following_item_entities_exist_in_the_system(
-          io.cucumber.datatable.DataTable dataTable) {
+  public void the_following_item_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
     List<Map<String, String>> items = dataTable.asMaps(String.class, String.class);
     for (Map<String, String> item : items) {
       String name = item.get("name");
@@ -93,8 +88,7 @@ public class OrderStepDefinitions {
    * @author Maxime Courchesne
    */
   @Given("the following grade bundle entities exist in the system")
-  public void the_following_grade_bundle_entities_exist_in_the_system(
-          io.cucumber.datatable.DataTable dataTable) {
+  public void the_following_grade_bundle_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
     List<Map<String, String>> gradesBundles = dataTable.asMaps(String.class, String.class);
     for (Map<String, String> gradesBundle : gradesBundles) {
       String name = gradesBundle.get("name");
@@ -108,8 +102,7 @@ public class OrderStepDefinitions {
    * @author Maxime Courchesne
    */
   @Given("the following bundle item entities exist in the system")
-  public void the_following_bundle_item_entities_exist_in_the_system(
-          io.cucumber.datatable.DataTable dataTable) {
+  public void the_following_bundle_item_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
     List<Map<String, String>> bundlesItems = dataTable.asMaps(String.class, String.class);
     for (Map<String, String> bundlesItem : bundlesItems) {
       int quantity = Integer.parseInt(bundlesItem.get("quantity"));
@@ -121,8 +114,7 @@ public class OrderStepDefinitions {
   }
 
   @Given("the following order entities exist in the system")
-  public void the_following_order_entities_exist_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
+  public void the_following_order_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
     // Write code here that turns the phrase above into concrete actions
     // For automatic transformation, change DataTable to one of
     // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
@@ -134,8 +126,7 @@ public class OrderStepDefinitions {
   }
 
   @Given("the following order item entities exist in the system")
-  public void the_following_order_item_entities_exist_in_the_system(
-      io.cucumber.datatable.DataTable dataTable) {
+  public void the_following_order_item_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
     // Write code here that turns the phrase above into concrete actions
     // For automatic transformation, change DataTable to one of
     // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
@@ -153,22 +144,22 @@ public class OrderStepDefinitions {
   }
 
   @When("the parent attempts to update an order with number {string} to purchase level {string} and student with name {string}")
-  public void the_parent_attempts_to_update_an_order_with_number_to_purchase_level_and_student_with_name(
-      String string, String string2, String string3) {
+  public void the_parent_attempts_to_update_an_order_with_number_to_purchase_level_and_student_with_name(String string,
+      String string2, String string3) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
   }
 
   @When("the parent attempts to add an item {string} with quantity {string} to the order {string}")
-  public void the_parent_attempts_to_add_an_item_with_quantity_to_the_order(String string,
-      String string2, String string3) {
+  public void the_parent_attempts_to_add_an_item_with_quantity_to_the_order(String string, String string2,
+      String string3) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
   }
 
   @When("the parent attempts to update an item {string} with quantity {string} in the order {string}")
-  public void the_parent_attempts_to_update_an_item_with_quantity_in_the_order(String string,
-      String string2, String string3) {
+  public void the_parent_attempts_to_update_an_item_with_quantity_in_the_order(String string, String string2,
+      String string3) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
   }
@@ -185,8 +176,6 @@ public class OrderStepDefinitions {
     throw new io.cucumber.java.PendingException();
   }
 
-
-
   @When("the parent attempts to cancel the order {string}")
   public void the_parent_attempts_to_cancel_the_order(String string) {
     // Write code here that turns the phrase above into concrete actions
@@ -194,8 +183,7 @@ public class OrderStepDefinitions {
   }
 
   @When("the parent attempts to pay for the order {string} with authorization code {string}")
-  public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String string,
-      String string2) {
+  public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
   }
@@ -247,15 +235,13 @@ public class OrderStepDefinitions {
    * @author Remy Laurendeau
    */
   @Then("the order {string} shall not contain penalty authorization code {string}")
-  public void the_order_shall_not_contain_penalty_authorization_code(String string,
-      String string2) {
+  public void the_order_shall_not_contain_penalty_authorization_code(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
 	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
 	  Assert.assertNotNull(order);
 	  Assert.assertNotEquals(order.getPenaltyAuthorizationCode(), string2);
   }
-
-
+  
   /**
    * @author Remy Laurendeau
    */
@@ -332,51 +318,107 @@ public class OrderStepDefinitions {
 	  Assert.assertFalse(itemFound);
   }
 
-
-
+  /**
+   * @author Logan Ma
+   */
   @Then("the number of order items in the system shall be {string}")
   public void the_number_of_order_items_in_the_system_shall_be(String string) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    int expectedCount = Integer.parseInt(string);
+    int actualCount = coolSupplies.getOrderItems().size();
+
+    assertEquals(expectedCount, actualCount, "Expected " + expectedCount + " order items, but found " + actualCount);
   }
 
+  /**
+   * @author Logan Ma
+   */
   @Then("the order {string} shall contain {string} items")
   public void the_order_shall_contain_items(String string, String string2) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    int orderNumber = Integer.parseInt(string);
+    int expectedItemCount = Integer.parseInt(string2);
+
+    Order order = Order.getWithNumber(orderNumber);
+    assertNotNull(order, "Order with number " + orderNumber + " should exist.");
+    
+    int actualItemCount = order.numberOfOrderItems();
+
+    assertEquals(expectedItemCount, actualItemCount, "Order " + orderNumber + " should contain " + expectedItemCount + " items.");
   }
 
+  /**
+   * @author Logan Ma
+   */
   @Then("the order {string} shall not contain {string} with quantity {string}")
-  public void the_order_shall_not_contain_with_quantity(String string, String string2,
-      String string3) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+  public void the_order_shall_not_contain_with_quantity(String string, String string2, String string3) {
+    int orderNumber = Integer.parseInt(string);
+    String itemName = string2;
+    int expectedQuantity = Integer.parseInt(string3);
+
+    Order order = Order.getWithNumber(orderNumber);
+    assertNotNull(order, "Order with number " + orderNumber + " should exist.");
+
+    boolean itemFound = false;
+    for (OrderItem orderItem : order.getOrderItems()) {
+      if (orderItem.getItem().getName().equals(itemName) && orderItem.getQuantity() == expectedQuantity) {
+        itemFound = true;
+        break;
+      }
+    }
+
+    assertFalse(itemFound, "Order " + orderNumber + " should not contain " + itemName + " with quantity " + expectedQuantity);
   }
 
-
+  /**
+   * @author Logan Ma
+   */
   @Then("the order {string} shall contain {string} with quantity {string}")
   public void the_order_shall_contain_with_quantity(String string, String string2, String string3) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    int orderNumber = Integer.parseInt(string);
+    String itemName = string2;
+    int expectedQuantity = Integer.parseInt(string3);
+
+    Order order = Order.getWithNumber(orderNumber);
+    assertNotNull(order, "Order with number " + orderNumber + " should exist.");
+
+    boolean itemFound = false;
+    for (OrderItem orderItem : order.getOrderItems()) {
+      if (orderItem.getItem().getName().equals(itemName) && orderItem.getQuantity() == expectedQuantity) {
+        itemFound = true;
+        break;
+      }
+    }
+
+    assertTrue(itemFound, "Order " + orderNumber + " should contain " + itemName + " with quantity " + expectedQuantity);
   }
 
-
+  /**
+   * @author Logan Ma
+   */
   @Then("the order {string} shall be marked as {string}")
   public void the_order_shall_be_marked_as(String string, String string2) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    int orderNumber = Integer.parseInt(string);
+
+    Order order = Order.getWithNumber(orderNumber);
+    assertNotNull(order, "Order with number " + orderNumber + " should exist.");
+
+    String actualStatus = order.getStatusFullName();
+
+    assertEquals(string2, actualStatus, "Order " + orderNumber + " should be marked as " + string2 + ", but was " + actualStatus);
   }
 
-
+  /**
+   * @author Logan Ma
+   */
   @Then("the number of orders in the system shall be {string}")
   public void the_number_of_orders_in_the_system_shall_be(String string) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    int expectedCount = Integer.parseInt(string);
+    int actualCount = coolSupplies.getOrders().size();
+
+    assertEquals(expectedCount, actualCount, "Expected " + expectedCount + " orders, but found " + actualCount);
   }
 
   @Then("the order {string} shall contain level {string} and student {string}")
-  public void the_order_shall_contain_level_and_student(String string, String string2,
-      String string3) {
+  public void the_order_shall_contain_level_and_student(String string, String string2, String string3) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
   }
@@ -394,8 +436,7 @@ public class OrderStepDefinitions {
   }
 
   @Then("the following order entities shall be presented")
-  public void the_following_order_entities_shall_be_presented(
-      io.cucumber.datatable.DataTable dataTable) {
+  public void the_following_order_entities_shall_be_presented(io.cucumber.datatable.DataTable dataTable) {
     // Write code here that turns the phrase above into concrete actions
     // For automatic transformation, change DataTable to one of
     // E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
