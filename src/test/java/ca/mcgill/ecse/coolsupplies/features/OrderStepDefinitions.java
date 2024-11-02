@@ -150,45 +150,75 @@ public class OrderStepDefinitions {
     throw new io.cucumber.java.PendingException();
   }
 
+  /**
+   * @author Ian Moore
+   */
   @When("the parent attempts to update an order with number {string} to purchase level {string} and student with name {string}")
   public void the_parent_attempts_to_update_an_order_with_number_to_purchase_level_and_student_with_name(
       String string, String string2, String string3) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    int orderNumber = Integer.parseInt(string);
+    BundleItem.PurchaseLevel purchaseLevel = BundleItem.PurchaseLevel.valueOf(string2);
+    String studentName = string3;
+
+    CoolSuppliesFeatureOrderController.updateOrder(orderNumber, purchaseLevel, studentName);
   }
 
+  /**
+   * @author Ian Moore
+   */
   @When("the parent attempts to add an item {string} with quantity {string} to the order {string}")
   public void the_parent_attempts_to_add_an_item_with_quantity_to_the_order(String string,
       String string2, String string3) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    InventoryItem item = Item.getWithName(string);
+    int quantity = Integer.parseInt(string2);
+    int orderNumber = Integer.parseInt(string3);
+
+    CoolSuppliesFeatureOrderController.addItemToOrder(item, quantity, orderNumber);
   }
 
+  /**
+   * @author Ian Moore
+   */
   @When("the parent attempts to update an item {string} with quantity {string} in the order {string}")
   public void the_parent_attempts_to_update_an_item_with_quantity_in_the_order(String string,
       String string2, String string3) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    InventoryItem item = Item.getWithName(string);
+    int quantity = Integer.parseInt(string2);
+    int orderNumber = Integer.parseInt(string3);
+
+    CoolSuppliesFeatureOrderController.updateQuantityOfItemInOrder(item, quantity, orderNumber);
   }
 
+  /**
+   * @author Ian Moore
+   */
   @When("the parent attempts to delete an item {string} from the order {string}")
   public void the_parent_attempts_to_delete_an_item_from_the_order(String string, String string2) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    InventoryItem item = Item.getWithName(string);
+    int orderNumber = Integer.parseInt(string2);
+
+    CoolSuppliesFeatureOrderController.deleteItemFromOrder(item, orderNumber);
   }
 
+  /**
+   * @author Ian Moore
+   */
   @When("the parent attempts to get from the system the order with number {string}")
   public void the_parent_attempts_to_get_from_the_system_the_order_with_number(String string) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    int orderNumber = Integer.parseInt(string);
+
+    CoolSuppliesFeatureOrderController.viewOrder(orderNumber);
   }
 
 
-
+  /**
+   * @author Ian Moore
+   */
   @When("the parent attempts to cancel the order {string}")
   public void the_parent_attempts_to_cancel_the_order(String string) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    int orderNumber = Integer.parseInt(string);
+
+    CoolSuppliesFeatureOrderController.cancelOrder(orderNumber);
   }
 
   @When("the parent attempts to pay for the order {string} with authorization code {string}")
