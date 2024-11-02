@@ -40,3 +40,28 @@ class TOGrade {
    String level;
 }
 
+class TOOrder
+{
+  immutable;
+  String parentName;
+  String studentName;
+  String status;
+  Integer orderNumber;
+  String date;
+  String level;
+  String authorizationCode;
+  String penaltyAuthorizationCode;
+  Integer totalPrice;
+  
+}
+
+class TOOrderItems
+{
+  immutable;
+  String quantity;
+  String itemName;
+  String gradeBundleName;
+  String price;
+  String discount;
+}
+
