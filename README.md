@@ -1,10 +1,9 @@
-# :triangular_ruler::books: ECSE223 CoolSupplies Project: Team N
+# :triangular_ruler::books: ECSE223 CoolSupplies Project: Team 9
 
-_(Edit this file as needed, then remove this sentence)._
 
 ## Project Overview
 
-_Provide a one-sentence overview of your project here._
+P9's implementation of the CoolSupplies app for ECSE 223 (Model-Based Programming)
 
 For more information about the CoolSupplies application, please consult the [wiki](../../wiki).
 
@@ -12,9 +11,10 @@ For more information about the CoolSupplies application, please consult the [wik
 
 | Name          | GitHub username |
 | ------------- | --------------- |
-| Team Member A | ...             |
-| Team Member B | ...             |
-| Team Member C | ...             |
-| Team Member D | ...             |
-| Team Member E | ...             |
-| Team Member F | ...             |
+| Maxime Courchesne | MaximeCourchesne |
+| Clementine Ruiz | ClemLoukie |
+| Ian Moore | im-ian-m |
+| Remy Laurendeau | BajaRemy |
+| Panayiotis Saropoulos | Spathi24 |
+| Logan Ma | lma73 |
+| Clara Stirling | clara-coding |
