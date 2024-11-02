@@ -157,7 +157,7 @@ public class OrderStepDefinitions {
   public void the_parent_attempts_to_update_an_order_with_number_to_purchase_level_and_student_with_name(
       String string, String string2, String string3) {
     int orderNumber = Integer.parseInt(string);
-    BundleItem.PurchaseLevel purchaseLevel = BundleItem.PurchaseLevel.valueOf(string2);
+    String purchaseLevel = string2;
     String studentName = string3;
 
     CoolSuppliesFeatureOrderController.updateOrder(orderNumber, purchaseLevel, studentName);
@@ -169,7 +169,7 @@ public class OrderStepDefinitions {
   @When("the parent attempts to add an item {string} with quantity {string} to the order {string}")
   public void the_parent_attempts_to_add_an_item_with_quantity_to_the_order(String string,
       String string2, String string3) {
-    InventoryItem item = Item.getWithName(string);
+    String item = string;
     int quantity = Integer.parseInt(string2);
     int orderNumber = Integer.parseInt(string3);
 
@@ -182,7 +182,7 @@ public class OrderStepDefinitions {
   @When("the parent attempts to update an item {string} with quantity {string} in the order {string}")
   public void the_parent_attempts_to_update_an_item_with_quantity_in_the_order(String string,
       String string2, String string3) {
-    InventoryItem item = Item.getWithName(string);
+    String item = string;
     int quantity = Integer.parseInt(string2);
     int orderNumber = Integer.parseInt(string3);
 
@@ -194,7 +194,7 @@ public class OrderStepDefinitions {
    */
   @When("the parent attempts to delete an item {string} from the order {string}")
   public void the_parent_attempts_to_delete_an_item_from_the_order(String string, String string2) {
-    InventoryItem item = Item.getWithName(string);
+    String item = string;
     int orderNumber = Integer.parseInt(string2);
 
     CoolSuppliesFeatureOrderController.deleteItemFromOrder(item, orderNumber);
