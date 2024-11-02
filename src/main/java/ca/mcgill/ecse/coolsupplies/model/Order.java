@@ -220,7 +220,7 @@ public class Order
     switch (aStatus)
     {
       case Penalized:
-        setStatus(Status.Paid);
+        setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       default:
