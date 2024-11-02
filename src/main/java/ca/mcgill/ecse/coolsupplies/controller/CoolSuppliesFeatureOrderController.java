@@ -15,185 +15,229 @@ import ca.mcgill.ecse.coolsupplies.model.Order;
 import ca.mcgill.ecse.coolsupplies.model.OrderItem;
 import ca.mcgill.ecse.coolsupplies.model.Student;
 
-
 public class CoolSuppliesFeatureOrderController {
-    public static String updateOrder() {
-        return null;
-    }
+	public static String updateOrder() {
+		return null;
+	}
 
-    public static String addItemToOrder() {
-        return null;
-    }
-    public static String updateQuantityOfItemInOrder() {
-        return null;
-    }
-    public static String deleteItemFromOrder() {return null;}
-    
-    
-    
-    public static String payForOrder(int orderNumber) {
-    	
-    	return null;
-    }
-    
-    /**
-     * @author Remy Laurendeau
-     */
-    public static String payPenaltyForOrder(int orderNumber, String code, String authCode) {
+	public static String addItemToOrder() {
+		return null;
+	}
+
+	public static String updateQuantityOfItemInOrder() {
+		return null;
+	}
+
+	public static String deleteItemFromOrder() {
+		return null;
+	}
+
+	public static String payForOrder(int orderNumber) {
+
+		return null;
+	}
+
+	/**
+	 * This method allows the user to pay for an order with a penalty. If the
+	 * payment is successful, it will then change the sate of the order to prepared.
+	 *
+	 * @param orderNumber The number of the order that will be payed. The order must
+	 *                    exist
+	 * @param code        The penalty authorisation code for the payment. The code
+	 *                    must be the same as the one of the penalty or the order
+	 *                    will not be payed.
+	 * @param authCode    The authorisation number of the order. The code must be
+	 *                    the same as the one of the order or it will not be payed.
+	 * @return A message indicating the success or failure of the payment. 
+	 * 		   Returns an empty string if the penalty order was successfully payed.
+	 *         Otherwise, returns a string indicating which parameter constraint was
+	 *         not respected.
+	 *
+	 * @author Remy Laurendeau
+	 */
+	public static String payPenaltyForOrder(int orderNumber, String code, String authCode) {
 		Order order = Order.getWithNumber(orderNumber);
-    	
-    	if (order == null){
-            return "Order " + orderNumber + " does not exist";
-        }
-    	
-    	Order.Status orderStatus = order.getStatus();
-    	if (orderStatus != Order.Status.Penalized) {
-            return "Cannot pay for a " + orderStatus + " order";
-        }
-    	
-    	String orderCode = order.getPenaltyAuthorizationCode();
-    	String orderAuthCode = order.getAuthorizationCode();
-    	
-    	if (code != orderCode) {
-    		return "Penalty authorization code is invalid";
-    	}
-    	
-    	if (authCode != orderAuthCode) {
-    		return "Authorization code is invalid";
-    	}
-    	
-    	order.payOrderWithPenalty();
-        return null;
-    }
-    
-    
-    
-    
-    
-    
-    public static String cancelOrder() {
-        return null;
-    }
-    
-    
-    public static String viewOrder() {
-    	return null;	
-    }
-    
-    
-    
-    
-    
-    /**
-     * @author Remy Laurendeau
-     */
-    public static List<TOOrder> viewOrders() {
-    	
-    	List<TOOrder> orderList = new ArrayList<>();
-    	List<TOOrderItems> orderItemsListNoDiscount = new ArrayList<>(); // Creating a first list to create TOOrderItem without the discount as we will not know yet if
-    																	// more than 1 item form one bundle appear more than once (and therefore a discount needs to be applied)
-    	List<TOOrderItems> orderItemsList = new ArrayList<>();
-    	
-    	List<String> gradeBundleNames = new ArrayList<>(); // This is to keep track of the bundle names of the items in the order (we use it to then know how many items of a bundle appear
-  	  	CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-  	  	
-  	  	
-  	  	// Iterating through all orders
-  	  	for (Order order : coolSupplies.getOrders()) {
-  	  		
-  	  		double totalOrderPrice = 0;
-  	  		
-  	  		// First loop through the orderItems, well get all the info needed except discount that we will calculate in the second loop
-  	  		for (OrderItem orderItem: order.getOrderItems()) {
-  	  			int quantity = orderItem.getQuantity();
-  	  			String itemName = orderItem.getItem().getName();
-  	  			
-  	  			GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName); // Getting grade bundle of item using the quantity and item name
-  	  			String gradeBundleName = null; 
-  	  			if (gradeBundle != null) {
-  	  				gradeBundleName = gradeBundle.getName();
-  	  				gradeBundleNames.add(gradeBundleName); // Adding bundle name to the list (if there are more than 1 item from that Bundle in the order, there will be
-  	  													   // multiple occurrences of that bundle name in the list)
-  	  			} 
-  	  			
-  	  			Item item = getItemByName(itemName);
-  	  			orderItemsListNoDiscount.add(new TOOrderItems(Integer.toString(orderItem.getQuantity()), orderItem.getItem().getName(), gradeBundleName, Integer.toString(item.getPrice()), null));
-  	  		}
-  	  		
-  	  		
-  	  		// Second loop, checking if orderItem bundle appears more than once to set the discount
-  	  		for (TOOrderItems orderItem: orderItemsListNoDiscount) {
-  	  			int itemPrice = Integer.valueOf(orderItem.getPrice());
-  	  			
-  	  			if (Collections.frequency(gradeBundleNames, orderItem.getGradeBundleName()) > 1) { // Checking if bundle name of item appears more than 1 in the list (we will apply a discount then)
-  	  				int quantity = Integer.valueOf(orderItem.getQuantity());
-  	  				String itemName = orderItem.getItemName();
-  	  				GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName);
-  	  				int discount = gradeBundle.getDiscount();
-  	  				double itemDiscount = itemPrice * discount/(-100);
-  	  				
-  	  				totalOrderPrice += itemPrice + itemDiscount; //Calculating total order price too with the discount
-  	  				
-  	  				orderItemsList.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(), orderItem.getGradeBundleName(), orderItem.getPrice(), Double.toString(itemDiscount)));
-  	  			}
-  	  			else {
-  	  				totalOrderPrice += itemPrice;
-  	  				orderItemsList.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(), orderItem.getGradeBundleName(), orderItem.getPrice(), null));
-  	  			}
-  	  				
-  	  		}
-  	 
-  	  		orderList.add(new TOOrder(order.getParent().getEmail(), order.getStudent().getName(), order.getStatusFullName(), order.getNumber(), order.getDate().toString(), order.getLevel().name(), order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), totalOrderPrice, orderItemsList));
-  	  	
-  	  	}
-  	  	
-  	  	return orderList;
-    
-    }
-    
-    
-    
-    
-    
-    
-    public static String startSchoolYear() {
-        return null;
-    }
 
+		// Checking if order does not exist
+		if (order == null) {
+			return "Order " + orderNumber + " does not exist";
+		}
 
+		// Checking order is in the right status
+		Order.Status orderStatus = order.getStatus();
+		if (orderStatus != Order.Status.Penalized) {
+			return "Cannot pay for a " + orderStatus + " order";
+		}
 
+		String orderCode = order.getPenaltyAuthorizationCode();
+		String orderAuthCode = order.getAuthorizationCode();
 
+		// Checking that the penalty and order codes are right
+		if (code != orderCode) {
+			return "Penalty authorization code is invalid";
+		}
 
+		if (authCode != orderAuthCode) {
+			return "Authorization code is invalid";
+		}
 
+		// Paying for the order
+		order.payOrderWithPenalty();
+		return null;
+	}
+
+	public static String cancelOrder() {
+		return null;
+	}
+
+	public static String viewOrder() {
+		return null;
+	}
+
+	/**
+	 * This method allows the view to get all the orders, items in each order and
+	 * their respective information.
+	 *
+	 * @return A list of Order Transfer objects with all the necessary information
+	 *         for the view. Returns a list of all order in a appropriate format for
+	 *         the view with all the information needed
+	 *
+	 * @author Remy Laurendeau
+	 */
+	public static List<TOOrder> viewOrders() {
+
+		List<TOOrder> orderList = new ArrayList<>();
+		List<TOOrderItems> orderItemsListNoDiscount = new ArrayList<>(); // Creating a first list to create TOOrderItem
+																			// without the discount as we will not know
+																			// yet if
+																			// more than 1 item form one bundle appear
+																			// more than once (and therefore a discount
+																			// needs to be applied)
+		List<TOOrderItems> orderItemsList = new ArrayList<>();
+
+		List<String> gradeBundleNames = new ArrayList<>(); // This is to keep track of the bundle names of the items in
+															// the order (we use it to then know how many items of a
+															// bundle appear
+		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+
+		// Iterating through all orders
+		for (Order order : coolSupplies.getOrders()) {
+
+			double totalOrderPrice = 0;
+
+			// First loop through the orderItems, well get all the info needed except
+			// discount that we will calculate in the second loop
+			for (OrderItem orderItem : order.getOrderItems()) {
+				int quantity = orderItem.getQuantity();
+				String itemName = orderItem.getItem().getName();
+
+				GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName); // Getting grade bundle of item
+																						// using the quantity and item
+																						// name
+				String gradeBundleName = null;
+				if (gradeBundle != null) {
+					gradeBundleName = gradeBundle.getName();
+					gradeBundleNames.add(gradeBundleName); // Adding bundle name to the list (if there are more than 1
+															// item from that Bundle in the order, there will be
+															// multiple occurrences of that bundle name in the list)
+				}
+
+				Item item = getItemByName(itemName);
+				orderItemsListNoDiscount.add(new TOOrderItems(Integer.toString(orderItem.getQuantity()),
+						orderItem.getItem().getName(), gradeBundleName, Integer.toString(item.getPrice()), null));
+			}
+
+			// Second loop, checking if orderItem bundle appears more than once to set the
+			// discount
+			for (TOOrderItems orderItem : orderItemsListNoDiscount) {
+				int itemPrice = Integer.valueOf(orderItem.getPrice());
+
+				if (Collections.frequency(gradeBundleNames, orderItem.getGradeBundleName()) > 1) { // Checking if bundle
+																									// name of item
+																									// appears more than
+																									// 1 in the list (we
+																									// will apply a
+																									// discount then)
+					int quantity = Integer.valueOf(orderItem.getQuantity());
+					String itemName = orderItem.getItemName();
+					GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName);
+					int discount = gradeBundle.getDiscount();
+					double itemDiscount = itemPrice * discount / (-100);
+
+					totalOrderPrice += itemPrice + itemDiscount; // Calculating total order price with the discount
+
+					orderItemsList.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
+							orderItem.getGradeBundleName(), orderItem.getPrice(), Double.toString(itemDiscount)));
+				} else {
+					totalOrderPrice += itemPrice; // Calculating total order price too without the discount
+					// Adding the
+					orderItemsList.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
+							orderItem.getGradeBundleName(), orderItem.getPrice(), null));
+				}
+
+			}
+			
+			// Adding final TOOrder objects to the final list 
+			orderList.add(new TOOrder(order.getParent().getEmail(), order.getStudent().getName(),
+					order.getStatusFullName(), order.getNumber(), order.getDate().toString(), order.getLevel().name(),
+					order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), totalOrderPrice,
+					orderItemsList));
+
+		}
+
+		return orderList;
+
+	}
+
+	public static String startSchoolYear() {
+		return null;
+	}
 
 //____________________________________Helper Functions____________________________________
 
-private static GradeBundle getGradeBundleWithItem(int quantity, String itemName) {
-    CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-    for (GradeBundle bundle : coolSupplies.getBundles()) {
-      for (BundleItem item: bundle.getBundleItems()) {
-    	  if (item.getQuantity() == quantity && item.getItem().getName().equals(itemName)) {
-    		  return bundle;
-    	  }
-      }
-    }
-    return null;
-}
+	/**
+	 * This helper method finds a grade bundle in the system by a specified item with a quantity.
+	 * 
+	 * @param quantity 	The quantity of the item in the order.
+	 * @param itemName 	The name of the item for which we are looking for the bundle.
+	 * 
+	 * @return The grade bundle that contains the item with the same quantity
+	 * 		   Returns the bundle that contains the item with the same quantity.
+	 *         Otherwise, returns null as no bundle contains the item with the same quantity.
+	 *         
+	 * @author Remy Laurendeau
+	 */
+	private static GradeBundle getGradeBundleWithItem(int quantity, String itemName) {
+		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+		for (GradeBundle bundle : coolSupplies.getBundles()) {
+			for (BundleItem item : bundle.getBundleItems()) {
+				if (item.getQuantity() == quantity && item.getItem().getName().equals(itemName)) {
+					return bundle;
+				}
+			}
+		}
+		return null;
+	}
 
-private static Item getItemByName(String itemName) {
-    CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-    for (Item item : coolSupplies.getItems()) {
-      if (item.getName().equals(itemName)) {
-    	  return item;
-      }
-    }
-    return null;
-}
-
-
-
-
-
-
+	/**
+	 * This helper method finds an item in the system by their name.
+	 * 
+	 * @param itemName 	The name of the searched item.
+	 * 
+	 * @return The item with the specified name
+	 * 		   Returns the item with the specified name.
+	 *         Otherwise, returns null as no item has that name.
+	 *         
+	 * @author Remy Laurendeau
+	 */
+	private static Item getItemByName(String itemName) {
+		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+		for (Item item : coolSupplies.getItems()) {
+			if (item.getName().equals(itemName)) {
+				return item;
+			}
+		}
+		return null;
+	}
 
 }
