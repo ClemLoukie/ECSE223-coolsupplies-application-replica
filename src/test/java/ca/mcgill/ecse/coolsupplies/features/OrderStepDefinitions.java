@@ -7,6 +7,14 @@ import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet6Controller;
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureOrderController;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -181,43 +189,58 @@ public class OrderStepDefinitions {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
   }
-
+  /**
+   * @author Clara Stirling
+   */
   @When("the parent attempts to pay for the order {string} with authorization code {string}")
-  public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String string, String string2) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-  }
+  public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String orderNumber, String authorizationCode) {
+    // Call the controller's pay method and check if it succeeds
+    String payed = CoolSuppliesFeatureOrderController.payForOrder(Integer.parseInt(orderNumber), authorizationCode);
 
+  }
+  /**
+   * @author Clara Stirling
+   */
   @When("the admin attempts to start a school year for the order {string}")
-  public void the_admin_attempts_to_start_a_school_year_for_the_order(String string) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-  }
+  public void the_admin_attempts_to_start_a_school_year_for_the_order(String orderNumber) {
+    // Call the start school year method for the specific order
+    String result = CoolSuppliesFeatureOrderController.startSchoolYear(Integer.parseInt(orderNumber));
 
+  }
+  /**
+   * @author Clara Stirling
+   */
   @When("the parent attempts to pay penalty for the order {string} with penalty authorization code {string} and authorization code {string}")
   public void the_parent_attempts_to_pay_penalty_for_the_order_with_penalty_authorization_code_and_authorization_code(
-      String string, String string2, String string3) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+          String orderNumber, String penaltyAuthCode, String authCode) {
+    // Call the controller's pay penalty method
+    String result = CoolSuppliesFeatureOrderController.payOrderWithPenalty(Integer.parseInt(orderNumber), penaltyAuthCode, authCode);
   }
-
+  /**
+   * @author Clara Stirling
+   */
   @When("the student attempts to pickup the order {string}")
-  public void the_student_attempts_to_pickup_the_order(String string) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+  public void the_student_attempts_to_pickup_the_order(String orderNumber) {
+    /// Call the controller's pickup method
+    String result = CoolSuppliesFeatureOrderController.pickupOrder(Integer.parseInt(orderNumber));
   }
-
+  /**
+   * @author Clara Stirling
+   */
   @When("the school admin attempts to get from the system all orders")
   public void the_school_admin_attempts_to_get_from_the_system_all_orders() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    // Retrieve all orders from the system
+    List<Order> orders = CoolSuppliesFeatureOrderController.viewOrders();
+
+    // Store orders in the context for the 'Then' verification steps
+    ScenarioContext.set("allOrders", orders);
   }
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
   /**
    * @author Remy Laurendeau
    */
@@ -225,10 +248,10 @@ public class OrderStepDefinitions {
   public void the_order_shall_contain_penalty_authorization_code(String string, String string2) {
     // Write code here that turns the phrase above into concrete action
 	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
-	  
+
 	  Assert.assertNotNull(order);
 	  Assert.assertEquals(order.getPenaltyAuthorizationCode(), string2);
-	 
+
   }
 
   /**
@@ -241,19 +264,19 @@ public class OrderStepDefinitions {
 	  Assert.assertNotNull(order);
 	  Assert.assertNotEquals(order.getPenaltyAuthorizationCode(), string2);
   }
-  
+
   /**
    * @author Remy Laurendeau
    */
   @Then("the order {string} shall not contain authorization code {string}")
   public void the_order_shall_not_contain_authorization_code(String string, String string2) {
 	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
-	  
+
 	  Assert.assertNotNull(order);
 	  Assert.assertNotEquals(order.getAuthorizationCode(), string2);
   }
 
-  
+
   /**
    * @author Remy Laurendeau
    */
@@ -271,12 +294,12 @@ public class OrderStepDefinitions {
   public void the_order_shall_contain_authorization_code(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
 	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
-	  
+
 	  Assert.assertNotNull(order);
 	  Assert.assertEquals(order.getPenaltyAuthorizationCode(), string2);
   }
 
-  
+
   /**
    * @author Remy Laurendeau
    */
@@ -284,9 +307,9 @@ public class OrderStepDefinitions {
   public void the_order_shall_contain_item(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
 	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
-	  
+
 	  Assert.assertNotNull(order);
-	  
+
 	  boolean itemFound = false;
 	  for (OrderItem orderItem: order.getOrderItems()) {
 		  if (orderItem.getItem().getName().equals(string2)) {
@@ -294,7 +317,7 @@ public class OrderStepDefinitions {
 			  break;
 		  }
 	  }
-	  
+
 	  Assert.assertTrue(itemFound);
   }
 
@@ -304,9 +327,9 @@ public class OrderStepDefinitions {
   @Then("the order {string} shall not contain {string}")
   public void the_order_shall_not_contain(String string, String string2) {
 	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
-	  
+
 	  Assert.assertNotNull(order);
-	  
+
 	  boolean itemFound = false;
 	  for (OrderItem orderItem: order.getOrderItems()) {
 		  if (orderItem.getItem().getName().equals(string2)) {
@@ -314,7 +337,7 @@ public class OrderStepDefinitions {
 			  break;
 		  }
 	  }
-	  
+
 	  Assert.assertFalse(itemFound);
   }
 
@@ -339,7 +362,7 @@ public class OrderStepDefinitions {
 
     Order order = Order.getWithNumber(orderNumber);
     assertNotNull(order, "Order with number " + orderNumber + " should exist.");
-    
+
     int actualItemCount = order.numberOfOrderItems();
 
     assertEquals(expectedItemCount, actualItemCount, "Order " + orderNumber + " should contain " + expectedItemCount + " items.");

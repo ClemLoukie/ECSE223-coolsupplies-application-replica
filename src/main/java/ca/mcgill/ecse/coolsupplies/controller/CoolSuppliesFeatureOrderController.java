@@ -14,6 +14,14 @@ import ca.mcgill.ecse.coolsupplies.model.BundleItem.PurchaseLevel;
 import ca.mcgill.ecse.coolsupplies.model.Order;
 import ca.mcgill.ecse.coolsupplies.model.OrderItem;
 import ca.mcgill.ecse.coolsupplies.model.Student;
+import ca.mcgill.ecse.coolsupplies.model.Item;
+import ca.mcgill.ecse.coolsupplies.model.InventoryItem;
+import ca.mcgill.ecse.coolsupplies.model.OrderItem;
+import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
+import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
+
+import static ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication.getCoolSupplies;
+
 
 
 
@@ -43,7 +51,88 @@ public class CoolSuppliesFeatureOrderController {
 
         return "";
     }
+    /**
+     * @author Clara Stirling
+     */
+    public static String addItemToOrder(int orderNumber, String itemName, int quantity) {
+        // Find the order
+        Order order = Order.getWithNumber(orderNumber);
+        if (order == null) {
+            return String.format("Order %d does not exist", orderNumber);
+        }
 
+        // Check if the order is in 'Started' state
+        if (order.getStatus() != Order.Status.Started) {
+            return "Order must be in the 'Started' state to add items.";
+        }
+
+        // Find the item
+        InventoryItem item = InventoryItem.getWithName(itemName);
+        if (item == null) {
+            return String.format("Item %s does not exist.", itemName);
+        }
+
+        // Validate quantity
+        if (quantity <= 0) {
+            return "Quantity must be greater than 0.";
+        }
+
+        // Check if the item already exists in the order
+        for (OrderItem orderItem : order.getOrderItems()) {
+            if (orderItem.getItem().equals(item)) {
+                return String.format("Item %s already exists in the order %d.", itemName, orderNumber);
+            }
+        }
+
+        CoolSupplies coolSupplies = getCoolSupplies(); // Assuming a method to retrieve the current CoolSupplies instance
+
+        // Step 7: Create and add the new OrderItem
+        OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
+        order.addOrderItem(newOrderItem);
+
+        return "";
+    }    public static String updateQuantityOfItemInOrder() {
+        return null;
+    }
+    public static String deleteItemFromOrder() {return null;}
+    public static String payForOrder() {
+        return null;
+    }
+
+    /**
+     * @author Clara Stirling
+     */
+    public static String cancelOrder(int orderNumber) {
+        // Find the order
+        Order order = Order.getWithNumber(orderNumber);
+        if (order == null) {
+            return String.format("Order %d does not exist", orderNumber);
+        }
+
+        // Check if the order is in a cancellable state
+        Order.Status status = order.getStatus();
+        if (status == Order.Status.Penalized || status == Order.Status.Prepared || status == Order.Status.PickedUp) {
+            return String.format("Cannot cancel a %s order", status.toString().toLowerCase());
+        }
+
+        for (OrderItem orderItem : order.getOrderItems()) {
+            orderItem.delete(); // Assuming OrderItem has a delete method
+        }
+
+        // Now you can delete the order itself
+        order.delete(); // Assuming Order has a delete method
+
+        return "";
+    }
+    public static String viewOrder() {
+        return null;
+    }
+    public static String viewOrders() {
+        return null;
+    }
+    public static String startSchoolYear() {
+        return null;
+    }
 	public static String addItemToOrder() {
 		return null;
 	}
@@ -72,7 +161,7 @@ public class CoolSuppliesFeatureOrderController {
 	 *                    will not be payed.
 	 * @param authCode    The authorisation number of the order. The code must be
 	 *                    the same as the one of the order or it will not be payed.
-	 * @return A message indicating the success or failure of the payment. 
+	 * @return A message indicating the success or failure of the payment.
 	 * 		   Returns an empty string if the penalty order was successfully payed.
 	 *         Otherwise, returns a string indicating which parameter constraint was
 	 *         not respected.
@@ -200,8 +289,8 @@ public class CoolSuppliesFeatureOrderController {
 				}
 
 			}
-			
-			// Adding final TOOrder objects to the final list 
+
+			// Adding final TOOrder objects to the final list
 			orderList.add(new TOOrder(order.getParent().getEmail(), order.getStudent().getName(),
 					order.getStatusFullName(), order.getNumber(), order.getDate().toString(), order.getLevel().name(),
 					order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), totalOrderPrice,
@@ -219,16 +308,16 @@ public class CoolSuppliesFeatureOrderController {
    * depending on its current state. If the current state is "Started", the state
    * is changed to "Penalized". If the current state is "Paid", the state is
    * changed to "Prepared".
-   * 
+   *
    * @param orderNumber The number of the order to start the school year for. The
    *                    order must exist in the system and have the status of
    *                    "Started" or "Paid".
-   * 
+   *
    * @return A message indicating the success or failure of starting the school
    *         year. Returns an empty string if the school year was started
    *         successfully. Otherwise, returns a string indicating which parameter
    *         constraint was not respected.
-   * 
+   *
    * @author Logan Ma
    */
   public static String startSchoolYear(int orderNumber) {
@@ -249,14 +338,14 @@ public class CoolSuppliesFeatureOrderController {
 
 	/**
 	 * This helper method finds a grade bundle in the system by a specified item with a quantity.
-	 * 
+	 *
 	 * @param quantity 	The quantity of the item in the order.
 	 * @param itemName 	The name of the item for which we are looking for the bundle.
-	 * 
+	 *
 	 * @return The grade bundle that contains the item with the same quantity
 	 * 		   Returns the bundle that contains the item with the same quantity.
 	 *         Otherwise, returns null as no bundle contains the item with the same quantity.
-	 *         
+	 *
 	 * @author Remy Laurendeau
 	 */
 	private static GradeBundle getGradeBundleWithItem(int quantity, String itemName) {
@@ -273,13 +362,13 @@ public class CoolSuppliesFeatureOrderController {
 
 	/**
 	 * This helper method finds an item in the system by their name.
-	 * 
+	 *
 	 * @param itemName 	The name of the searched item.
-	 * 
+	 *
 	 * @return The item with the specified name
 	 * 		   Returns the item with the specified name.
 	 *         Otherwise, returns null as no item has that name.
-	 *         
+	 *
 	 * @author Remy Laurendeau
 	 */
 	private static Item getItemByName(String itemName) {
