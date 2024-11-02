@@ -5,10 +5,11 @@ import ca.mcgill.ecse.coolsupplies.model.BundleItem.PurchaseLevel;
 import ca.mcgill.ecse.coolsupplies.model.Order;
 import ca.mcgill.ecse.coolsupplies.model.Student;
 
-/**
- * @author Maxime Courchesne
- */
+
 public class CoolSuppliesFeatureOrderController {
+    /**
+     * @author Maxime Courchesne
+     */
     public static String updateOrder(int orderNumber, PurchaseLevel purchaseLevel, String studentName) {
         Order order = Order.getWithNumber(orderNumber);
         if (order == null) {
