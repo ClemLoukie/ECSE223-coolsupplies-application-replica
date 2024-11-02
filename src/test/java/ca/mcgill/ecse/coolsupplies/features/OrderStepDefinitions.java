@@ -11,6 +11,8 @@ import io.cucumber.java.en.When;
 import java.util.List;
 import java.util.Map;
 
+import org.junit.Assert;
+
 
 public class OrderStepDefinitions {
   private CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
@@ -222,49 +224,90 @@ public class OrderStepDefinitions {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
   }
+  
+  
+  
+  
+  
+  
 
   @Then("the order {string} shall contain penalty authorization code {string}")
   public void the_order_shall_contain_penalty_authorization_code(String string, String string2) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+    // Write code here that turns the phrase above into concrete action
+	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
+	  
+	  Assert.assertNotNull(order);
+	  Assert.assertEquals(order.getPenaltyAuthorizationCode(), string2);
+	 
   }
 
   @Then("the order {string} shall not contain penalty authorization code {string}")
   public void the_order_shall_not_contain_penalty_authorization_code(String string,
       String string2) {
     // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
+	  Assert.assertNotNull(order);
+	  Assert.assertNotEquals(order.getPenaltyAuthorizationCode(), string2);
   }
 
 
   @Then("the order {string} shall not contain authorization code {string}")
   public void the_order_shall_not_contain_authorization_code(String string, String string2) {
-    // Write code here that turns the phrase above into concrete actions
-    // throw new io.cucumbser.java.PendingException();
+	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
+	  
+	  Assert.assertNotNull(order);
+	  Assert.assertNotEquals(order.getAuthorizationCode(), string2);
   }
 
   @Then("the order {string} shall not exist in the system")
   public void the_order_shall_not_exist_in_the_system(String string) {
     // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
+	  Assert.assertNull(order);
   }
 
   @Then("the order {string} shall contain authorization code {string}")
   public void the_order_shall_contain_authorization_code(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
+	  
+	  Assert.assertNotNull(order);
+	  Assert.assertEquals(order.getPenaltyAuthorizationCode(), string2);
   }
 
   @Then("the order {string} shall contain {string} item")
   public void the_order_shall_contain_item(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
+	  
+	  Assert.assertNotNull(order);
+	  
+	  boolean itemFound = false;
+	  for (OrderItem orderItem: order.getOrderItems()) {
+		  if (orderItem.getItem().getName().equals(string2)) {
+			  itemFound = true;
+			  break;
+		  }
+	  }
+	  
+	  Assert.assertTrue(itemFound);
   }
 
   @Then("the order {string} shall not contain {string}")
   public void the_order_shall_not_contain(String string, String string2) {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
+	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
+	  
+	  Assert.assertNotNull(order);
+	  
+	  boolean itemFound = false;
+	  for (OrderItem orderItem: order.getOrderItems()) {
+		  if (orderItem.getItem().getName().equals(string2)) {
+			  itemFound = true;
+			  break;
+		  }
+	  }
+	  
+	  Assert.assertFalse(itemFound);
   }
 
 
