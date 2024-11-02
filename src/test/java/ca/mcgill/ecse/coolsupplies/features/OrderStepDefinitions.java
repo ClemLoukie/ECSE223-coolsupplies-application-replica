@@ -118,6 +118,9 @@ public class OrderStepDefinitions {
     }
   }
 
+  /**
+   * @author Clementine Ruiz
+   */
   @Given("the following order entities exist in the system")
   public void the_following_order_entities_exist_in_the_system(
       io.cucumber.datatable.DataTable dataTable) {
@@ -131,6 +134,9 @@ public class OrderStepDefinitions {
     throw new io.cucumber.java.PendingException();
   }
 
+  /**
+   * @author Clementine Ruiz
+   */
   @Given("the following order item entities exist in the system")
   public void the_following_order_item_entities_exist_in_the_system(
       io.cucumber.datatable.DataTable dataTable) {
@@ -144,6 +150,9 @@ public class OrderStepDefinitions {
     throw new io.cucumber.java.PendingException();
   }
 
+  /**
+   * @author Clementine Ruiz
+   */
   @Given("the order {string} is marked as {string}")
   public void the_order_is_marked_as(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
@@ -316,6 +325,9 @@ public class OrderStepDefinitions {
     throw new io.cucumber.java.PendingException();
   }
 
+  /**
+   * @author Clementine Ruiz
+   */
   @Given("order {string} is marked as {string}")
   public void order_is_marked_as(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
