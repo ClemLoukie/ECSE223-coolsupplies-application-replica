@@ -230,7 +230,9 @@ public class OrderStepDefinitions {
   
   
   
-
+  /**
+   * @author Remy Laurendeau
+   */
   @Then("the order {string} shall contain penalty authorization code {string}")
   public void the_order_shall_contain_penalty_authorization_code(String string, String string2) {
     // Write code here that turns the phrase above into concrete action
@@ -241,6 +243,9 @@ public class OrderStepDefinitions {
 	 
   }
 
+  /**
+   * @author Remy Laurendeau
+   */
   @Then("the order {string} shall not contain penalty authorization code {string}")
   public void the_order_shall_not_contain_penalty_authorization_code(String string,
       String string2) {
@@ -251,6 +256,9 @@ public class OrderStepDefinitions {
   }
 
 
+  /**
+   * @author Remy Laurendeau
+   */
   @Then("the order {string} shall not contain authorization code {string}")
   public void the_order_shall_not_contain_authorization_code(String string, String string2) {
 	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
@@ -259,6 +267,10 @@ public class OrderStepDefinitions {
 	  Assert.assertNotEquals(order.getAuthorizationCode(), string2);
   }
 
+  
+  /**
+   * @author Remy Laurendeau
+   */
   @Then("the order {string} shall not exist in the system")
   public void the_order_shall_not_exist_in_the_system(String string) {
     // Write code here that turns the phrase above into concrete actions
@@ -266,6 +278,9 @@ public class OrderStepDefinitions {
 	  Assert.assertNull(order);
   }
 
+  /**
+   * @author Remy Laurendeau
+   */
   @Then("the order {string} shall contain authorization code {string}")
   public void the_order_shall_contain_authorization_code(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
@@ -275,6 +290,10 @@ public class OrderStepDefinitions {
 	  Assert.assertEquals(order.getPenaltyAuthorizationCode(), string2);
   }
 
+  
+  /**
+   * @author Remy Laurendeau
+   */
   @Then("the order {string} shall contain {string} item")
   public void the_order_shall_contain_item(String string, String string2) {
     // Write code here that turns the phrase above into concrete actions
@@ -293,6 +312,9 @@ public class OrderStepDefinitions {
 	  Assert.assertTrue(itemFound);
   }
 
+  /**
+   * @author Remy Laurendeau
+   */
   @Then("the order {string} shall not contain {string}")
   public void the_order_shall_not_contain(String string, String string2) {
 	  Order order = (Order) Order.getWithNumber(Integer.valueOf(string));

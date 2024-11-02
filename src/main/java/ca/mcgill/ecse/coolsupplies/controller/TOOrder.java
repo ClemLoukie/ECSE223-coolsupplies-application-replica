@@ -3,6 +3,8 @@
 
 package ca.mcgill.ecse.coolsupplies.controller;
 
+import java.util.List;
+
 // line 44 "../../../../../../model.ump"
 // line 99 "../../../../../../model.ump"
 public class TOOrder
@@ -21,13 +23,14 @@ public class TOOrder
   private String level;
   private String authorizationCode;
   private String penaltyAuthorizationCode;
-  private int totalPrice;
+  private double totalPrice;
+  private List<TOOrderItems> orderItems;
 
   //------------------------
   // CONSTRUCTOR
   //------------------------
 
-  public TOOrder(String aParentName, String aStudentName, String aStatus, int aOrderNumber, String aDate, String aLevel, String aAuthorizationCode, String aPenaltyAuthorizationCode, int aTotalPrice)
+  public TOOrder(String aParentName, String aStudentName, String aStatus, int aOrderNumber, String aDate, String aLevel, String aAuthorizationCode, String aPenaltyAuthorizationCode, double aTotalPrice, List<TOOrderItems> orderItems )
   {
     parentName = aParentName;
     studentName = aStudentName;
@@ -84,11 +87,16 @@ public class TOOrder
     return penaltyAuthorizationCode;
   }
 
-  public int getTotalPrice()
+  public double getTotalPrice()
   {
     return totalPrice;
   }
-
+  
+  public List<TOOrderItems> getOrderItems()
+  {
+	  return orderItems;
+  }
+  
   public void delete()
   {}
 

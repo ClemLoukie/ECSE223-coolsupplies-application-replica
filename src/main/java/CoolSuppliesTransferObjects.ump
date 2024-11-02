@@ -51,7 +51,8 @@ class TOOrder
   String level;
   String authorizationCode;
   String penaltyAuthorizationCode;
-  Integer totalPrice;
+  Double totalPrice;
+  List<TOOrderItems> orderItems;
   
 }
 
