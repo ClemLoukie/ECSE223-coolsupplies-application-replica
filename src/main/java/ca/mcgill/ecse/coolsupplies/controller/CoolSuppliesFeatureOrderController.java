@@ -160,8 +160,56 @@ public class CoolSuppliesFeatureOrderController {
 		return "Item " + itemName + " does not exist in the order " + orderNumber + ".";
 	}
 
-	public static String deleteItemFromOrder() {
-		return null;
+	/**
+	 * This method deletes an item from an existing order in the CoolSupplies system.
+	 *
+	 * @param itemName   The name of the item to be deleted. It must refer to
+	 *                   an existing item in the specified order.
+	 * @param orderNumber The number of the order from which the item will be
+	 *                    deleted. The order must exist in the system and be
+	 *                    in the "Started" state.
+	 * @return A message indicating the success or failure of the deletion.
+	 *         Returns an empty string if the item was deleted successfully.
+	 *         Otherwise, returns a string indicating which parameter constraint
+	 *         was not respected.
+	 * @author Panayiotis Saropoulos
+	 */
+	public static String deleteItemFromOrder( String itemName, int orderNumber) {
+		// Retrieve the order by its number
+		Order order = Order.getWithNumber(orderNumber);
+		if (order == null) {
+			return "Order " + orderNumber + " does not exist";
+		}
+	
+		// Check if the order is in the "Started" state
+		if (order.getStatus() != Order.Status.Started) {
+			return "Cannot delete items from a " + order.getStatus().name().toLowerCase() + " order";
+		}
+	
+		// Retrieve the item by its name
+		InventoryItem item = InventoryItem.getWithName(itemName);
+		if (item == null) {
+			return "Item " + itemName + " does not exist";
+		}
+	
+		// Find the OrderItem corresponding to the item
+		OrderItem orderItem = null;
+		for (OrderItem oi : order.getOrderItems()) {
+			if (oi.getItem().equals(item)) {
+				orderItem = oi;
+				break;
+			}
+		}
+	
+		// Check if the item exists in the order
+		if (orderItem == null) {
+			return "Item " + itemName + " does not exist in order " + orderNumber;
+		}
+	
+		// Delete the OrderItem
+		orderItem.delete();
+	
+		return "";
 	}
 
 	/**
