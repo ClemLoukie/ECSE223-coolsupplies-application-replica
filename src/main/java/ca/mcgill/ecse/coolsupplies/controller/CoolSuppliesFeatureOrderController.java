@@ -3,6 +3,8 @@ package ca.mcgill.ecse.coolsupplies.controller;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem;
@@ -11,6 +13,9 @@ import ca.mcgill.ecse.coolsupplies.model.Grade;
 import ca.mcgill.ecse.coolsupplies.model.GradeBundle;
 import ca.mcgill.ecse.coolsupplies.model.Item;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem.PurchaseLevel;
+import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
+import ca.mcgill.ecse.coolsupplies.model.GradeBundle;
+import ca.mcgill.ecse.coolsupplies.model.Item;
 import ca.mcgill.ecse.coolsupplies.model.Order;
 import ca.mcgill.ecse.coolsupplies.model.OrderItem;
 import ca.mcgill.ecse.coolsupplies.model.Student;
@@ -21,9 +26,6 @@ import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 
 import static ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication.getCoolSupplies;
-
-
-
 
 public class CoolSuppliesFeatureOrderController {
 
@@ -96,7 +98,8 @@ public class CoolSuppliesFeatureOrderController {
 			}
 		}
 
-		CoolSupplies coolSupplies = getCoolSupplies(); // Assuming a method to retrieve the current CoolSupplies instance
+		CoolSupplies coolSupplies = getCoolSupplies(); // Assuming a method to retrieve the current CoolSupplies
+														// instance
 
 		// Step 7: Create and add the new OrderItem
 		OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
@@ -104,21 +107,21 @@ public class CoolSuppliesFeatureOrderController {
 
 		return "";
 	}
+
 	/**
-	 * This method updates the quantity of an existing item (can be a bundle) in
-	 * an order in the CoolSupplies system.
+	 * This method updates the quantity of an existing item (can be a bundle) in an
+	 * order in the CoolSupplies system.
 	 *
-	 * @param itemName    The name of the item to update the quantity of. It
-	 *                    must refer to an existing item in an existing order.
-	 * @param newQuantity The new quantity of the item. It must be greater
-	 *                    than 0.
-	 * @param orderNumber The number of the order containing the item to be
-	 *                    updated. The order must already exist in the system
-	 *                    and have the status of "Started".
-	 * @return A message indicating the success or failure of the update.
-	 * Returns an empty string if the item quantity was updated successfully.
-	 * Otherwise, returns a string indicating which parameter constraint was not
-	 * respected.
+	 * @param itemName    The name of the item to update the quantity of. It must
+	 *                    refer to an existing item in an existing order.
+	 * @param newQuantity The new quantity of the item. It must be greater than 0.
+	 * @param orderNumber The number of the order containing the item to be updated.
+	 *                    The order must already exist in the system and have the
+	 *                    status of "Started".
+	 * @return A message indicating the success or failure of the update. Returns an
+	 *         empty string if the item quantity was updated successfully.
+	 *         Otherwise, returns a string indicating which parameter constraint was
+	 *         not respected.
 	 * @author Ian Moore
 	 */
 	public static String updateQuantityOfItemInOrder(String itemName, int newQuantity, int orderNumber) {
@@ -156,10 +159,8 @@ public class CoolSuppliesFeatureOrderController {
 		// The given item wasn't found in the given order
 		return "Item " + itemName + " does not exist in the order " + orderNumber + ".";
 	}
+
 	public static String deleteItemFromOrder() {
-		return null;
-	}
-	public static String payForOrder() {
 		return null;
 	}
 
@@ -174,8 +175,8 @@ public class CoolSuppliesFeatureOrderController {
 	 *                    will not be payed.
 	 * @param authCode    The authorisation number of the order. The code must be
 	 *                    the same as the one of the order or it will not be payed.
-	 * @return A message indicating the success or failure of the payment.
-	 * 		   Returns an empty string if the penalty order was successfully payed.
+	 * @return A message indicating the success or failure of the payment. Returns
+	 *         an empty string if the penalty order was successfully payed.
 	 *         Otherwise, returns a string indicating which parameter constraint was
 	 *         not respected.
 	 *
@@ -213,6 +214,50 @@ public class CoolSuppliesFeatureOrderController {
 	}
 
 	/**
+	 * Processes payment for an order with the specified order number and
+	 * authorization code.
+	 * 
+	 * @author Clementine Ruiz
+	 * 
+	 * @param orderNumber       The unique number identifying the order to be paid.
+	 * @param authorizationCode The authorization Code required to complete the
+	 *                          purchase.
+	 * 
+	 * @return A message indicating the result of the payment attempt. An empty
+	 *         message if attempt is successful.
+	 */
+	public static String payForOrder(int orderNumber, int authorizationCode) {
+		Order order = Order.getWithNumber(orderNumber); // Get our order
+
+		// Non existent order number
+		if (order == null) {
+			return "Order " + orderNumber + " does not exist";
+		}
+		
+		// Wrong input
+		if (Integer.parseInt(order.getAuthorizationCode()) != authorizationCode) {
+			return "Authorization code is invalid";
+		}
+
+		// Wrong State
+		if (order.getStatus() == Order.Status.Penalized) {
+			return "Cannot pay for a penalized order";
+		}
+		if (order.getStatus() == Order.Status.Paid) {
+			return "The order is already paid";
+		}
+		if (order.getStatus() == Order.Status.Prepared) {
+			return "Cannot pay for a prepared order";
+		}
+		if (order.getStatus() == Order.Status.PickedUp) {
+			return "Cannot pay for a picked up order";
+		}
+		
+		order.payForOrder();
+		return "";
+	}
+
+	/**
 	 * @author Clara Stirling
 	 */
 	public static String cancelOrder(int orderNumber) {
@@ -238,8 +283,122 @@ public class CoolSuppliesFeatureOrderController {
 		return "";
 	}
 
-	public static String viewOrder() {
-		return null;
+	/**
+	 * Retrieves a detailed view of an order, including information about the
+	 * parent, student, status, order number, date, purchase level, authorization
+	 * codes, total price, and individual items with their associated bundles,
+	 * prices, and discounts.
+	 * 
+	 * @author Clementine Ruiz
+	 * 
+	 * @param orderNumber The unique number identifying the order to be paid.
+	 * @return a TOOrder object with the necessary information
+	 */
+	public static TOOrder viewOrder(int orderNumber) {
+
+		Order order = Order.getWithNumber(orderNumber); // Retrieve specific order
+
+		// Retrieve information from the order object
+		// parent, student, status, number, date, level, authorization codes
+
+		String parentEmail = order.getParent().getEmail();
+		String studentName = order.getStudent().getName();
+		Order.Status status = order.getStatus();
+		String statusString = "";
+
+		if (status == Order.Status.Started) {
+			statusString = "Started";
+		} else if (status == Order.Status.Paid) {
+			statusString = "Paid";
+		} else if (status == Order.Status.Penalized) {
+			statusString = "Penalized";
+		} else if (status == Order.Status.Prepared) {
+			statusString = "Prepared";
+		} else if (status == Order.Status.PickedUp) {
+			statusString = "PickedUp";
+		} 
+		
+		String date = order.getDate().toString();
+		PurchaseLevel level = order.getLevel(); // { Mandatory, Recommended, Optional }
+		String levelString = "";
+		
+		if (level == PurchaseLevel.Mandatory) {
+			levelString = "Mandatory";
+		} else if (level == PurchaseLevel.Recommended) {
+			levelString = "Recommended";
+		} else if (level == PurchaseLevel.Optional) {
+			levelString = "Optional";
+		}
+		
+		String authorizationCode = order.getAuthorizationCode();
+		String penaltyAuthorizationCode = order.getPenaltyAuthorizationCode();
+
+		// Individual items and items in bundles including their *prices and deducted
+		// discounts*, and
+		// total price
+
+		double totalPrice = 0;
+
+		List<TOOrderItems> itemListBundled = new ArrayList<>(); // We assume no bundles directly given
+		List<TOOrderItems> itemListFinal = new ArrayList<>(); // We assume no bundles directly given
+		List<String> bundleList = new ArrayList<>();
+
+		// Traverse order items to create TOOrderItems
+		for (OrderItem item : order.getOrderItems()) {
+
+			int quantity = item.getQuantity(); // Quantity of item
+			String name = item.getItem().getName(); // Name of item
+			int price = item.getItem().getPrice(); // ((Item) inventoryItem)
+
+			GradeBundle gradeBundle = getGradeBundleWithItem(quantity, name); // get GradeBundle for name
+			String bundleName = null;
+
+			if (gradeBundle != null) {
+				bundleName = gradeBundle.getName(); // ((InventoryItem) gradeBundleName)
+				bundleList.add(bundleName);
+			}
+
+			TOOrderItems itemForList = new TOOrderItems(quantity+"", name, bundleName, price+"", "0");
+
+			if (gradeBundle != null) {
+				itemListBundled.add(itemForList); // if item is part of bundle add to temporary list for discount check
+			} else {
+				itemListFinal.add(itemForList); // else add to final list
+				totalPrice += price;
+			}
+
+		}
+
+		// Traverse items to define discount
+		for (TOOrderItems orderItem : itemListBundled) {
+
+			int itemPrice = Integer.valueOf(orderItem.getPrice());
+
+			if (Collections.frequency(bundleList, orderItem.getGradeBundleName()) > 1) { // Checking if bundle name of
+																							// item appears more than 1
+																							// in the list (we will
+																							// apply a discount then)
+				int quantity = Integer.valueOf(orderItem.getQuantity());
+				String itemName = orderItem.getItemName();
+				GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName);
+				int discount = gradeBundle.getDiscount();
+
+				double itemDiscount = itemPrice * discount / (-100);
+				totalPrice += itemPrice + itemDiscount; // Calculating total order price too with the discount
+
+				itemListFinal.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
+						orderItem.getGradeBundleName(), orderItem.getPrice(), Double.toString(itemDiscount)));
+			} else {
+				totalPrice += itemPrice;
+				itemListFinal.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
+						orderItem.getGradeBundleName(), orderItem.getPrice(), "0"));
+			}
+
+		}
+
+		return new TOOrder(parentEmail, studentName, statusString, orderNumber, date, levelString, authorizationCode,
+				penaltyAuthorizationCode, totalPrice, itemListFinal);
+
 	}
 
 	/**
@@ -292,7 +451,7 @@ public class CoolSuppliesFeatureOrderController {
 
 				Item item = getItemByName(itemName);
 				orderItemsListNoDiscount.add(new TOOrderItems(Integer.toString(orderItem.getQuantity()),
-								orderItem.getItem().getName(), gradeBundleName, Integer.toString(item.getPrice()), null));
+						orderItem.getItem().getName(), gradeBundleName, Integer.toString(item.getPrice()), null));
 			}
 
 			// Second loop, checking if orderItem bundle appears more than once to set the
@@ -315,21 +474,21 @@ public class CoolSuppliesFeatureOrderController {
 					totalOrderPrice += itemPrice + itemDiscount; // Calculating total order price with the discount
 
 					orderItemsList.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
-									orderItem.getGradeBundleName(), orderItem.getPrice(), Double.toString(itemDiscount)));
+							orderItem.getGradeBundleName(), orderItem.getPrice(), Double.toString(itemDiscount)));
 				} else {
 					totalOrderPrice += itemPrice; // Calculating total order price too without the discount
 					// Adding the
 					orderItemsList.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
-									orderItem.getGradeBundleName(), orderItem.getPrice(), null));
+							orderItem.getGradeBundleName(), orderItem.getPrice(), null));
 				}
 
 			}
 
 			// Adding final TOOrder objects to the final list
 			orderList.add(new TOOrder(order.getParent().getEmail(), order.getStudent().getName(),
-							order.getStatusFullName(), order.getNumber(), order.getDate().toString(), order.getLevel().name(),
-							order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), totalOrderPrice,
-							orderItemsList));
+					order.getStatusFullName(), order.getNumber(), order.getDate().toString(), order.getLevel().name(),
+					order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), totalOrderPrice,
+					orderItemsList));
 
 		}
 
@@ -372,14 +531,16 @@ public class CoolSuppliesFeatureOrderController {
 //____________________________________Helper Functions____________________________________
 
 	/**
-	 * This helper method finds a grade bundle in the system by a specified item with a quantity.
+	 * This helper method finds a grade bundle in the system by a specified item
+	 * with a quantity.
 	 *
-	 * @param quantity 	The quantity of the item in the order.
-	 * @param itemName 	The name of the item for which we are looking for the bundle.
+	 * @param quantity The quantity of the item in the order.
+	 * @param itemName The name of the item for which we are looking for the bundle.
 	 *
 	 * @return The grade bundle that contains the item with the same quantity
-	 * 		   Returns the bundle that contains the item with the same quantity.
-	 *         Otherwise, returns null as no bundle contains the item with the same quantity.
+	 *         Returns the bundle that contains the item with the same quantity.
+	 *         Otherwise, returns null as no bundle contains the item with the same
+	 *         quantity.
 	 *
 	 * @author Remy Laurendeau
 	 */
@@ -398,11 +559,10 @@ public class CoolSuppliesFeatureOrderController {
 	/**
 	 * This helper method finds an item in the system by their name.
 	 *
-	 * @param itemName 	The name of the searched item.
+	 * @param itemName The name of the searched item.
 	 *
-	 * @return The item with the specified name
-	 * 		   Returns the item with the specified name.
-	 *         Otherwise, returns null as no item has that name.
+	 * @return The item with the specified name Returns the item with the specified
+	 *         name. Otherwise, returns null as no item has that name.
 	 *
 	 * @author Remy Laurendeau
 	 */
