@@ -30,6 +30,17 @@ import static ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication.ge
 public class CoolSuppliesFeatureOrderController {
 
 	/**
+	 * This method updates an order with a new purchase level and student.
+	 * It verifies that the order exists, is in the "Started" state,
+	 * that the purchase level is valid, and that the student is associated with the
+	 * same parent as the order. If any of these conditions are not met, it returns an error message on the
+	 * form of a string.
+	 * @param orderNumber       The unique identifier for the order to be updated.
+	 * @param purchaseLevelString The desired purchase level ("Mandatory", "Recommended" or "Optional")
+	 * @param studentName       The name of the student to be assigned to the order, which must
+	 *                          exist in the system and be a child of the order's parent.
+	 * @return A message indicating the success or failure of the update and the reason why it fails if that's the case.
+	 *         Returns an empty string if the order is successfully updated.
 	 * @author Maxime Courchesne
 	 */
 	public static String updateOrder(int orderNumber, String purchaseLevelString, String studentName) {
