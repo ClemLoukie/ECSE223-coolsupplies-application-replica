@@ -448,6 +448,39 @@ public class CoolSuppliesFeatureOrderController {
 				penaltyAuthorizationCode, totalPrice, itemListFinal);
 
 	}
+	
+	
+	/**
+	 * This method allows the student to pickup the order if it is in the prepared state.
+	 *
+	 * @return A message indicating the success or failure of the order pickup.
+	 *         Returns an empty string if order was successfully picked up.
+	 *         Returns an appropriate error message if order is not prepared indicating the order
+	 *         is not in the right state. 
+	 *
+	 * @author Remy Laurendeau
+	 */
+	public static String pickupOrder(int orderNumber) {
+		Order order = Order.getWithNumber(orderNumber);
+		
+		if (order == null) {
+			return "Order " + orderNumber + " does not exist";
+		}
+
+		if (order.getStatus() != Order.Status.Prepared && order.getStatus() != Order.Status.PickedUp) {
+			return "Cannot pickup a " + order.getStatus().name().toLowerCase() + " order";
+		}
+		
+		if (order.getStatus() == Order.Status.PickedUp) {
+			return "The order is already picked up";
+		}
+		
+
+		order.pickupOrder();
+
+		return "";
+		
+	}
 
 	/**
 	 * This method allows the view to get all the orders, items in each order and

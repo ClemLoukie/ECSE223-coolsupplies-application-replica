@@ -27,6 +27,8 @@ import java.util.Map;
 
 public class OrderStepDefinitions {
 	private CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+	private List<TOOrder> ordersList;
+	private static String error = "";
 
 	/**
 	 * @author Maxime Courchesne
@@ -192,7 +194,7 @@ public class OrderStepDefinitions {
 		String purchaseLevel = string2;
 		String studentName = string3;
 
-		CoolSuppliesFeatureOrderController.updateOrder(orderNumber, purchaseLevel, studentName);
+		error += CoolSuppliesFeatureOrderController.updateOrder(orderNumber, purchaseLevel, studentName);
 	}
 
 	/**
@@ -205,7 +207,7 @@ public class OrderStepDefinitions {
 		int quantity = Integer.parseInt(string2);
 		int orderNumber = Integer.parseInt(string3);
 
-		CoolSuppliesFeatureOrderController.addItemToOrder(orderNumber, item, quantity);
+		error += CoolSuppliesFeatureOrderController.addItemToOrder(orderNumber, item, quantity);
 	}
 
 	/**
@@ -218,7 +220,7 @@ public class OrderStepDefinitions {
 		int quantity = Integer.parseInt(string2);
 		int orderNumber = Integer.parseInt(string3);
 
-		CoolSuppliesFeatureOrderController.updateQuantityOfItemInOrder(item, quantity, orderNumber);
+		error += CoolSuppliesFeatureOrderController.updateQuantityOfItemInOrder(item, quantity, orderNumber);
 	}
 
 	/**
@@ -229,7 +231,7 @@ public class OrderStepDefinitions {
 		String item = string;
 		int orderNumber = Integer.parseInt(string2);
 
-		CoolSuppliesFeatureOrderController.deleteItemFromOrder(item, orderNumber);
+		error += CoolSuppliesFeatureOrderController.deleteItemFromOrder(item, orderNumber);
 	}
 
 	/**
@@ -239,7 +241,7 @@ public class OrderStepDefinitions {
 	public void the_parent_attempts_to_get_from_the_system_the_order_with_number(String string) {
 		int orderNumber = Integer.parseInt(string);
 
-		CoolSuppliesFeatureOrderController.viewOrder(orderNumber);
+		error += CoolSuppliesFeatureOrderController.viewOrder(orderNumber);
 	}
 
 	/**
@@ -249,7 +251,7 @@ public class OrderStepDefinitions {
 	public void the_parent_attempts_to_cancel_the_order(String string) {
 		int orderNumber = Integer.parseInt(string);
 
-		CoolSuppliesFeatureOrderController.cancelOrder(orderNumber);
+		error += CoolSuppliesFeatureOrderController.cancelOrder(orderNumber);
 	}
 
 	/**
@@ -259,7 +261,7 @@ public class OrderStepDefinitions {
 	public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String orderNumber,
 			String authorizationCode) {
 		// Call the controller's pay method and check if it succeeds
-		String payed = CoolSuppliesFeatureOrderController.payForOrder(Integer.parseInt(orderNumber), authorizationCode);
+		error += CoolSuppliesFeatureOrderController.payForOrder(Integer.parseInt(orderNumber), Integer.parseInt(authorizationCode));
 
 	}
 
@@ -269,7 +271,7 @@ public class OrderStepDefinitions {
 	@When("the admin attempts to start a school year for the order {string}")
 	public void the_admin_attempts_to_start_a_school_year_for_the_order(String orderNumber) {
 		// Call the start school year method for the specific order
-		String result = CoolSuppliesFeatureOrderController.startSchoolYear(Integer.parseInt(orderNumber));
+		error += CoolSuppliesFeatureOrderController.startSchoolYear(Integer.parseInt(orderNumber));
 
 	}
 
@@ -280,7 +282,7 @@ public class OrderStepDefinitions {
 	public void the_parent_attempts_to_pay_penalty_for_the_order_with_penalty_authorization_code_and_authorization_code(
 			String orderNumber, String penaltyAuthCode, String authCode) {
 		// Call the controller's pay penalty method
-		String result = CoolSuppliesFeatureOrderController.payOrderWithPenalty(Integer.parseInt(orderNumber),
+		error += CoolSuppliesFeatureOrderController.payPenaltyForOrder(Integer.parseInt(orderNumber),
 				penaltyAuthCode, authCode);
 	}
 
@@ -290,7 +292,7 @@ public class OrderStepDefinitions {
 	@When("the student attempts to pickup the order {string}")
 	public void the_student_attempts_to_pickup_the_order(String orderNumber) {
 		/// Call the controller's pickup method
-		String result = CoolSuppliesFeatureOrderController.pickupOrder(Integer.parseInt(orderNumber));
+		error += CoolSuppliesFeatureOrderController.pickupOrder(Integer.parseInt(orderNumber));
 	}
 
 	/**
@@ -298,11 +300,8 @@ public class OrderStepDefinitions {
 	 */
 	@When("the school admin attempts to get from the system all orders")
 	public void the_school_admin_attempts_to_get_from_the_system_all_orders() {
-		// Retrieve all orders from the system
-		List<Order> orders = CoolSuppliesFeatureOrderController.viewOrders();
-
-		// Store orders in the context for the 'Then' verification steps
-		ScenarioContext.set("allOrders", orders);
+		// Retrieve all orders from the system and store orders in the context for the 'Then' verification steps
+		ordersList = CoolSuppliesFeatureOrderController.viewOrders();
 	}
 
 	/**
@@ -540,7 +539,7 @@ public class OrderStepDefinitions {
   @Then("the error {string} shall be raised")
   public void the_error_shall_be_raised(String expectedErrorMessage) {
     // Write code here that turns the phrase above into concrete actions
-    String actualErrorMessage = ScenarioContext.get("error");
+    String actualErrorMessage = error;
     assertEquals(expectedErrorMessage, actualErrorMessage);
   }
 
@@ -550,7 +549,7 @@ public class OrderStepDefinitions {
   @Then("the following order entities shall be presented")
   public void the_following_order_entities_shall_be_presented(io.cucumber.datatable.DataTable dataTable) {
     List<Map<String, String>> orders = dataTable.asMaps(String.class, String.class);
-    List<Order> allOrders = ScenarioContext.get("allOrders");
+    List<TOOrder> allOrders = ordersList;
 
     for (Map<String, String> order : orders) {
       int orderNumber = Integer.parseInt(order.get("orderNumber"));
@@ -561,12 +560,12 @@ public class OrderStepDefinitions {
       String penaltyAuthCode = order.get("penaltyAuthCode");
 
       boolean found = false;
-      for (Order o : allOrders) {
-        if (o.getNumber() == orderNumber) {
+      for (TOOrder o : allOrders) {
+        if (o.getOrderNumber() == orderNumber) {
           found = true;
-          assertEquals(level, o.getLevel().name());
-          assertEquals(studentName, o.getStudent().getName());
-          assertEquals(status, o.getStatusFullName());
+          assertEquals(level, o.getLevel());
+          assertEquals(studentName, o.getStudentName());
+          assertEquals(status, o.getStatus());
           assertEquals(authCode, o.getAuthorizationCode());
           assertEquals(penaltyAuthCode, o.getPenaltyAuthorizationCode());
           break;
@@ -617,7 +616,7 @@ public class OrderStepDefinitions {
    */
   @Then("no order entities shall be presented")
   public void no_order_entities_shall_be_presented() {
-    List<Order> allOrders = ScenarioContext.get("allOrders");
+    List<TOOrder> allOrders = ordersList;
     assertTrue(allOrders.isEmpty(), "Expected no orders to be presented, but found some.");
   }
 
