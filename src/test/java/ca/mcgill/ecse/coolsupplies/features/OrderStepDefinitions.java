@@ -507,48 +507,119 @@ public class OrderStepDefinitions {
 		assertEquals(expectedCount, actualCount, "Expected " + expectedCount + " orders, but found " + actualCount);
 	}
 
-	@Then("the order {string} shall contain level {string} and student {string}")
-	public void the_order_shall_contain_level_and_student(String string, String string2, String string3) {
-		// Write code here that turns the phrase above into concrete actions
-		throw new io.cucumber.java.PendingException();
-	}
+  /**
+   * @author Panayiotis Saropoulos
+   */
+  @Then("the order {string} shall contain level {string} and student {string}")
+  public void the_order_shall_contain_level_and_student(String orderNumber, String level, String studentName) {
+    // Retrieve the order by its number
+    Order order = Order.getWithNumber(Integer.parseInt(orderNumber));
 
-	@Then("the error {string} shall be raised")
-	public void the_error_shall_be_raised(String string) {
-		// Write code here that turns the phrase above into concrete actions
-		throw new io.cucumber.java.PendingException();
-	}
+    // Check if the order exists
+    assertNotNull(order);
 
-	@Then("the following order entities shall be presented")
-	public void the_following_order_entities_shall_be_presented(io.cucumber.datatable.DataTable dataTable) {
-		// Write code here that turns the phrase above into concrete actions
-		// For automatic transformation, change DataTable to one of
-		// E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-		// Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-		// Double, Byte, Short, Long, BigInteger or BigDecimal.
-		//
-		// For other transformations you can register a DataTableType.
-		throw new io.cucumber.java.PendingException();
-	}
+    // Check if the order contains the specified level and student
+    // Convert the PurchaseLevel enum to string
+    String actualLevel = order.getLevel().name(); // This converts the enum to its string representation
 
-	@Then("the following order items shall be presented for the order with number {string}")
-	public void the_following_order_items_shall_be_presented_for_the_order_with_number(String string,
-			io.cucumber.datatable.DataTable dataTable) {
-		// Write code here that turns the phrase above into concrete actions
-		// For automatic transformation, change DataTable to one of
-		// E, List[E], List[List[E]], List[Map[K,V]], Map[K,V] or
-		// Map[K, List[V]]. E,K,V must be a String, Integer, Float,
-		// Double, Byte, Short, Long, BigInteger or BigDecimal.
-		//
-		// For other transformations you can register a DataTableType.
-		throw new io.cucumber.java.PendingException();
-	}
+    // Check if the level and student name match the expected values
+    assertEquals(level, actualLevel);
+    assertEquals(studentName, order.getStudent().getName());
+  }
 
-	@Then("no order entities shall be presented")
-	public void no_order_entities_shall_be_presented() {
-		// Write code here that turns the phrase above into concrete actions
-		throw new io.cucumber.java.PendingException();
-	}
+
+  @Given("order {string} is marked as {string}")
+  public void order_is_marked_as(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+  }
+
+  /**
+   * @author Panayiotis Saropoulos
+   */
+  @Then("the error {string} shall be raised")
+  public void the_error_shall_be_raised(String expectedErrorMessage) {
+    // Write code here that turns the phrase above into concrete actions
+    String actualErrorMessage = ScenarioContext.get("error");
+    assertEquals(expectedErrorMessage, actualErrorMessage);
+  }
+
+  /**
+   * @author Panayiotis Saropoulos
+   */
+  @Then("the following order entities shall be presented")
+  public void the_following_order_entities_shall_be_presented(io.cucumber.datatable.DataTable dataTable) {
+    List<Map<String, String>> orders = dataTable.asMaps(String.class, String.class);
+    List<Order> allOrders = ScenarioContext.get("allOrders");
+
+    for (Map<String, String> order : orders) {
+      int orderNumber = Integer.parseInt(order.get("orderNumber"));
+      String level = order.get("level");
+      String studentName = order.get("studentName");
+      String status = order.get("status");
+      String authCode = order.get("authCode");
+      String penaltyAuthCode = order.get("penaltyAuthCode");
+
+      boolean found = false;
+      for (Order o : allOrders) {
+        if (o.getNumber() == orderNumber) {
+          found = true;
+          assertEquals(level, o.getLevel().name());
+          assertEquals(studentName, o.getStudent().getName());
+          assertEquals(status, o.getStatusFullName());
+          assertEquals(authCode, o.getAuthorizationCode());
+          assertEquals(penaltyAuthCode, o.getPenaltyAuthorizationCode());
+          break;
+        }
+      }
+      assertTrue(found, "Order with number " + orderNumber + " not found.");
+    }
+  }
+
+  /**
+   * @author Panayiotis Saropoulos
+   */
+  @Then("the following order items shall be presented for the order with number {string}")
+  public void the_following_order_items_shall_be_presented_for_the_order_with_number(String string,
+                                                                                     io.cucumber.datatable.DataTable dataTable) {
+
+    Order order = Order.getWithNumber(Integer.parseInt(string));
+
+    // Assert that the order exists
+    assertNotNull(order);
+
+    // Get the list of order items from the order
+    List<Map<String, String>> orderItems = dataTable.asMaps(String.class, String.class);
+
+    // Assert that the number of order items in the order matches the number of order items in the data table
+    assertEquals(orderItems.size(), order.numberOfOrderItems());
+
+    // Iterate through the order items in the data table
+    for (Map<String, String> orderItem : orderItems) {
+      // Get the item name and quantity from the data table
+      String itemName = orderItem.get("itemName");
+      int quantity = Integer.parseInt(orderItem.get("quantity"));
+
+      // Assert that the order contains the item with the correct quantity
+      boolean itemFound = false;
+      for (OrderItem oItem : order.getOrderItems()) {
+        if (oItem.getItem().getName().equals(itemName) && oItem.getQuantity() == quantity) {
+          itemFound = true;
+          break;
+        }
+      }
+      assertTrue(itemFound, "Order " + order.getNumber() + " does not contain item " + itemName + " with quantity " + quantity);
+    }
+  }
+
+  /**
+   * @author Panayiotis Saropoulos
+   */
+  @Then("no order entities shall be presented")
+  public void no_order_entities_shall_be_presented() {
+    List<Order> allOrders = ScenarioContext.get("allOrders");
+    assertTrue(allOrders.isEmpty(), "Expected no orders to be presented, but found some.");
+  }
 
 	//____________________________________Helper Functions____________________________________
 
