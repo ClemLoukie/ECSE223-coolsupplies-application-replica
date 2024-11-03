@@ -11,8 +11,11 @@ import io.cucumber.java.en.When;
 import jdk.jshell.Snippet.Status;
 
 import java.sql.Date;
+import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Map;
+import java.text.ParseException;
+
 
 public class OrderStepDefinitions {
 	private CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
@@ -125,20 +128,24 @@ public class OrderStepDefinitions {
 		for (Map<String, String> order : orders) {
 
 			int number = Integer.parseInt(order.get("number"));
-			String date = order.get("date");
-			String level = order.get("level");
-			String parentEmail = order.get("parentEmail");
-			String studentName = order.get("studentName");
-			String status = order.get("status");
-			String authorizationCode = order.get("authorizationCode");
-			String penaltyAuthorizationCode = order.get("penaltyAuthorizationCode");
+			Date date = Date.valueOf(order.get("date"));
+			BundleItem.PurchaseLevel level = getLevelFromString(order.get("level"));
+			Parent parent = findParentByName(order.get("parentEmail"));
+			Student student = findStudentByName( order.get("studentName"));
+					
+			String status = order.get("status");  // returns null if not there
+			String authorizationCode = order.get("authorizationCode"); // returns null if not there
+			String penaltyAuthorizationCode = order.get("penaltyAuthorizationCode"); // returns null if not there
 
-			Order new_order = CoolSuppliesApplication.getCoolSupplies().addOrder(number, date, level, parentEmail,
-					studentName);
+			
+			Order new_order = CoolSuppliesApplication.getCoolSupplies().addOrder(number, date, level, parent, student);
 
-			new_order.setAuthorizationCode(authorizationCode);
-			new_order.setPenaltyAuthorizationCode(penaltyAuthorizationCode);
-			setOrderStatus(new_order, status);
+			new_order.setAuthorizationCode(authorizationCode); // sets to null if non existent
+			new_order.setPenaltyAuthorizationCode(penaltyAuthorizationCode); // sets to null if non existent
+			
+			if (status != null) {
+				setOrderStatus(new_order, status);
+			}
 
 		}
 	}
@@ -152,11 +159,9 @@ public class OrderStepDefinitions {
 		List<Map<String, String>> orderItems = dataTable.asMaps(String.class, String.class);
 
 		for (Map<String, String> orderItem : orderItems) {
-
 			int quantity = Integer.parseInt(orderItem.get("quantity"));
 			int orderNumber = Integer.parseInt(orderItem.get("orderNumber"));
 			String itemName = orderItem.get("itemName");
-
 			CoolSuppliesFeatureOrderController.addItemToOrder(orderNumber, itemName, quantity);
 		}
 	}
@@ -383,5 +388,37 @@ private void setOrderStatus(Order o, String status) {
 			}
 		}
 	}
-	;
+	
+}
+
+private static Student findStudentByName(String name) {
+    CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+    for (Student student : coolSupplies.getStudents()) {
+        if (student.getName().equals(name)) {
+            return student;
+        }
+    }
+    return null;
+}
+
+private static Parent findParentByName(String name) {
+    CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+    for (Parent parent : coolSupplies.getParents()) {
+        if (parent.getName().equals(name)) {
+            return parent;
+        }
+    }
+    return null;
+}
+
+private static BundleItem.PurchaseLevel getLevelFromString(String level) {
+	if (level.equals("Mandatory")) {
+		return BundleItem.PurchaseLevel.Mandatory;
+	} else if (level.equals("Recommended")) {
+		return BundleItem.PurchaseLevel.Recommended;
+	} else {
+		return BundleItem.PurchaseLevel.Optional;
+	}
+}
+	
 }
