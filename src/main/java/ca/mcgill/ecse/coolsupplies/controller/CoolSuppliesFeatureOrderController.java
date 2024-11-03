@@ -27,81 +27,130 @@ import static ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication.ge
 
 public class CoolSuppliesFeatureOrderController {
 
-	  /**
-    * @author Maxime Courchesne
-    */
-    public static String updateOrder(int orderNumber, PurchaseLevel purchaseLevel, String studentName) {
-        Order order = Order.getWithNumber(orderNumber);
-        if (order == null) {
-            return "Order " + orderNumber + " does not exist";
-        }
-        if (order.getStatus() != Order.Status.Started) {
-            return "Cannot update a " + order.getStatus().name().toLowerCase() + " order";
-        }
-        Student student = Student.getWithName(studentName);
-        if (student == null) {
-            return "Student " + studentName + " does not exist";
-        }
-        if (!student.getParent().equals(order.getParent())) {
-            return "Student " + studentName + " is not a child of the parent " + order.getParent().getEmail() + ".";
-        }
-        if (purchaseLevel == null) {
-            return "Purchase level " + purchaseLevel + " does not exist.";
-        }
-
-        return "";
-    }
-
-    /**
-     * @author Clara Stirling
-     */
-    public static String addItemToOrder(int orderNumber, String itemName, int quantity) {
-        // Find the order
-        Order order = Order.getWithNumber(orderNumber);
-        if (order == null) {
-            return String.format("Order %d does not exist", orderNumber);
-        }
-
-        // Check if the order is in 'Started' state
-        if (order.getStatus() != Order.Status.Started) {
-            return "Order must be in the 'Started' state to add items.";
-        }
-
-        // Find the item
-        InventoryItem item = InventoryItem.getWithName(itemName);
-        if (item == null) {
-            return String.format("Item %s does not exist.", itemName);
-        }
-
-        // Validate quantity
-        if (quantity <= 0) {
-            return "Quantity must be greater than 0.";
-        }
-
-        // Check if the item already exists in the order
-        for (OrderItem orderItem : order.getOrderItems()) {
-            if (orderItem.getItem().equals(item)) {
-                return String.format("Item %s already exists in the order %d.", itemName, orderNumber);
-            }
-        }
-
-        CoolSupplies coolSupplies = getCoolSupplies(); // Assuming a method to retrieve the current CoolSupplies instance
-
-        // Step 7: Create and add the new OrderItem
-        OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
-        order.addOrderItem(newOrderItem);
-
-        return "";
-    }
-		public static String updateQuantityOfItemInOrder() {
-        return null;
-    }
-    public static String deleteItemFromOrder() {
-			return null;
+	/**
+	 * @author Maxime Courchesne
+	 */
+	public static String updateOrder(int orderNumber, PurchaseLevel purchaseLevel, String studentName) {
+		Order order = Order.getWithNumber(orderNumber);
+		if (order == null) {
+			return "Order " + orderNumber + " does not exist";
 		}
-    public static String payForOrder() {
-        return null;
-    }
+		if (order.getStatus() != Order.Status.Started) {
+			return "Cannot update a " + order.getStatus().name().toLowerCase() + " order";
+		}
+		Student student = Student.getWithName(studentName);
+		if (student == null) {
+			return "Student " + studentName + " does not exist";
+		}
+		if (!student.getParent().equals(order.getParent())) {
+			return "Student " + studentName + " is not a child of the parent " + order.getParent().getEmail() + ".";
+		}
+		if (purchaseLevel == null) {
+			return "Purchase level " + purchaseLevel + " does not exist.";
+		}
+
+		return "";
+	}
+
+	/**
+	 * @author Clara Stirling
+	 */
+	public static String addItemToOrder(int orderNumber, String itemName, int quantity) {
+		// Find the order
+		Order order = Order.getWithNumber(orderNumber);
+		if (order == null) {
+			return String.format("Order %d does not exist", orderNumber);
+		}
+
+		// Check if the order is in 'Started' state
+		if (order.getStatus() != Order.Status.Started) {
+			return "Order must be in the 'Started' state to add items.";
+		}
+
+		// Find the item
+		InventoryItem item = InventoryItem.getWithName(itemName);
+		if (item == null) {
+			return String.format("Item %s does not exist.", itemName);
+		}
+
+		// Validate quantity
+		if (quantity <= 0) {
+			return "Quantity must be greater than 0.";
+		}
+
+		// Check if the item already exists in the order
+		for (OrderItem orderItem : order.getOrderItems()) {
+			if (orderItem.getItem().equals(item)) {
+				return String.format("Item %s already exists in the order %d.", itemName, orderNumber);
+			}
+		}
+
+		CoolSupplies coolSupplies = getCoolSupplies(); // Assuming a method to retrieve the current CoolSupplies instance
+
+		// Step 7: Create and add the new OrderItem
+		OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
+		order.addOrderItem(newOrderItem);
+
+		return "";
+	}
+	/**
+	 * This method updates the quantity of an existing item (can be a bundle) in
+	 * an order in the CoolSupplies system.
+	 *
+	 * @param itemName    The name of the item to update the quantity of. It
+	 *                    must refer to an existing item in an existing order.
+	 * @param newQuantity The new quantity of the item. It must be greater
+	 *                    than 0.
+	 * @param orderNumber The number of the order containing the item to be
+	 *                    updated. The order must already exist in the system
+	 *                    and have the status of "Started".
+	 * @return A message indicating the success or failure of the update.
+	 * Returns an empty string if the item quantity was updated successfully.
+	 * Otherwise, returns a string indicating which parameter constraint was not
+	 * respected.
+	 * @author Ian Moore
+	 */
+	public static String updateQuantityOfItemInOrder(String itemName, int newQuantity, int orderNumber) {
+		InventoryItem inventoryItem = InventoryItem.getWithName(itemName);
+		// Check that the item exists in CoolSupplies
+		if (inventoryItem == null) {
+			return "Item " + itemName + " does not exist.";
+		}
+
+		Order order = Order.getWithNumber(orderNumber);
+		// Check that the order exists in CoolSupplies
+		if (order == null) {
+			return "Order " + orderNumber + "does not exist";
+		}
+
+		Order.Status status = order.getStatus();
+		// Check that the order has the status of "Started"
+		if (status != Order.Status.Started) {
+			return "Cannot update items in a " + status.name() + " order";
+		}
+
+		// Check that the quantity given is greater than 0
+		if (newQuantity <= 0) {
+			return "Quantity must be greater than 0.";
+		}
+
+		// Search for the OrderItem corresponding with the given itemName
+		for (OrderItem orderItem : order.getOrderItems()) {
+			if (orderItem.getItem() == inventoryItem) {
+				orderItem.setQuantity(newQuantity);
+				return "";
+			}
+		}
+
+		// The given item wasn't found in the given order
+		return "Item " + itemName + " does not exist in the order " + orderNumber + ".";
+	}
+	public static String deleteItemFromOrder() {
+		return null;
+	}
+	public static String payForOrder() {
+		return null;
+	}
 
 	/**
 	 * This method allows the user to pay for an order with a penalty. If the
@@ -196,16 +245,16 @@ public class CoolSuppliesFeatureOrderController {
 
 		List<TOOrder> orderList = new ArrayList<>();
 		List<TOOrderItems> orderItemsListNoDiscount = new ArrayList<>(); // Creating a first list to create TOOrderItem
-																																		// without the discount as we will not know
-																																		// yet if
-																																		// more than 1 item form one bundle appear
-																																		// more than once (and therefore a discount
-																																		// needs to be applied)
+		// without the discount as we will not know
+		// yet if
+		// more than 1 item form one bundle appear
+		// more than once (and therefore a discount
+		// needs to be applied)
 		List<TOOrderItems> orderItemsList = new ArrayList<>();
 
 		List<String> gradeBundleNames = new ArrayList<>(); // This is to keep track of the bundle names of the items in
-																											// the order (we use it to then know how many items of a
-																											// bundle appear
+		// the order (we use it to then know how many items of a
+		// bundle appear
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
 
 		// Iterating through all orders
@@ -220,19 +269,19 @@ public class CoolSuppliesFeatureOrderController {
 				String itemName = orderItem.getItem().getName();
 
 				GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName); // Getting grade bundle of item
-																																							// using the quantity and item
-																																							// name
+				// using the quantity and item
+				// name
 				String gradeBundleName = null;
 				if (gradeBundle != null) {
 					gradeBundleName = gradeBundle.getName();
 					gradeBundleNames.add(gradeBundleName); // Adding bundle name to the list (if there are more than 1
-																								// item from that Bundle in the order, there will be
-																								// multiple occurrences of that bundle name in the list)
+					// item from that Bundle in the order, there will be
+					// multiple occurrences of that bundle name in the list)
 				}
 
 				Item item = getItemByName(itemName);
 				orderItemsListNoDiscount.add(new TOOrderItems(Integer.toString(orderItem.getQuantity()),
-						orderItem.getItem().getName(), gradeBundleName, Integer.toString(item.getPrice()), null));
+								orderItem.getItem().getName(), gradeBundleName, Integer.toString(item.getPrice()), null));
 			}
 
 			// Second loop, checking if orderItem bundle appears more than once to set the
@@ -241,11 +290,11 @@ public class CoolSuppliesFeatureOrderController {
 				int itemPrice = Integer.valueOf(orderItem.getPrice());
 
 				if (Collections.frequency(gradeBundleNames, orderItem.getGradeBundleName()) > 1) { // Checking if bundle
-																																													// name of item
-																																													// appears more than
-																																													// 1 in the list (we
-																																													// will apply a
-																																													// discount then)
+					// name of item
+					// appears more than
+					// 1 in the list (we
+					// will apply a
+					// discount then)
 					int quantity = Integer.valueOf(orderItem.getQuantity());
 					String itemName = orderItem.getItemName();
 					GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName);
@@ -255,21 +304,21 @@ public class CoolSuppliesFeatureOrderController {
 					totalOrderPrice += itemPrice + itemDiscount; // Calculating total order price with the discount
 
 					orderItemsList.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
-							orderItem.getGradeBundleName(), orderItem.getPrice(), Double.toString(itemDiscount)));
+									orderItem.getGradeBundleName(), orderItem.getPrice(), Double.toString(itemDiscount)));
 				} else {
 					totalOrderPrice += itemPrice; // Calculating total order price too without the discount
 					// Adding the
 					orderItemsList.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
-							orderItem.getGradeBundleName(), orderItem.getPrice(), null));
+									orderItem.getGradeBundleName(), orderItem.getPrice(), null));
 				}
 
 			}
 
 			// Adding final TOOrder objects to the final list
 			orderList.add(new TOOrder(order.getParent().getEmail(), order.getStudent().getName(),
-					order.getStatusFullName(), order.getNumber(), order.getDate().toString(), order.getLevel().name(),
-					order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), totalOrderPrice,
-					orderItemsList));
+							order.getStatusFullName(), order.getNumber(), order.getDate().toString(), order.getLevel().name(),
+							order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), totalOrderPrice,
+							orderItemsList));
 
 		}
 
@@ -277,37 +326,37 @@ public class CoolSuppliesFeatureOrderController {
 
 	}
 
-  /**
-   * This method starts a school year for an order in the CoolSupplies system. If
-   * the school year is successfully started, the state of the order is changed
-   * depending on its current state. If the current state is "Started", the state
-   * is changed to "Penalized". If the current state is "Paid", the state is
-   * changed to "Prepared".
-   *
-   * @param orderNumber The number of the order to start the school year for. The
-   *                    order must exist in the system and have the status of
-   *                    "Started" or "Paid".
-   *
-   * @return A message indicating the success or failure of starting the school
-   *         year. Returns an empty string if the school year was started
-   *         successfully. Otherwise, returns a string indicating which parameter
-   *         constraint was not respected.
-   *
-   * @author Logan Ma
-   */
-  public static String startSchoolYear(int orderNumber) {
-    Order order = Order.getWithNumber(orderNumber);
-    if (order == null) {
-      return ("Order " + orderNumber + " does not exist");
-    }
+	/**
+	 * This method starts a school year for an order in the CoolSupplies system. If
+	 * the school year is successfully started, the state of the order is changed
+	 * depending on its current state. If the current state is "Started", the state
+	 * is changed to "Penalized". If the current state is "Paid", the state is
+	 * changed to "Prepared".
+	 *
+	 * @param orderNumber The number of the order to start the school year for. The
+	 *                    order must exist in the system and have the status of
+	 *                    "Started" or "Paid".
+	 *
+	 * @return A message indicating the success or failure of starting the school
+	 *         year. Returns an empty string if the school year was started
+	 *         successfully. Otherwise, returns a string indicating which parameter
+	 *         constraint was not respected.
+	 *
+	 * @author Logan Ma
+	 */
+	public static String startSchoolYear(int orderNumber) {
+		Order order = Order.getWithNumber(orderNumber);
+		if (order == null) {
+			return ("Order " + orderNumber + " does not exist");
+		}
 
-    boolean wasProcessed = order.startSchoolYear();
-    if (!wasProcessed) {
-      return "The school year has already been started";
-    }
+		boolean wasProcessed = order.startSchoolYear();
+		if (!wasProcessed) {
+			return "The school year has already been started";
+		}
 
-    return "";
-  }
+		return "";
+	}
 
 //____________________________________Helper Functions____________________________________
 
