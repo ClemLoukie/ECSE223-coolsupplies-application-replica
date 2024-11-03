@@ -132,30 +132,24 @@ public class OrderStepDefinitions {
 	 */
 	@Given("the following order entities exist in the system")
 	public void the_following_order_entities_exist_in_the_system(io.cucumber.datatable.DataTable dataTable) {
-
 		List<Map<String, String>> orders = dataTable.asMaps(String.class, String.class);
 
 		for (Map<String, String> order : orders) {
-
 			int number = Integer.parseInt(order.get("number"));
 			Date date = Date.valueOf(order.get("date"));
-			BundleItem.PurchaseLevel level = getLevelFromString(order.get("level"));
-			Parent parent = findParentByName(order.get("parentEmail"));
-			Student student = findStudentByName(order.get("studentName"));
 
 			String status = order.get("status"); // returns null if not there
 			String authorizationCode = order.get("authorizationCode"); // returns null if not there
 			String penaltyAuthorizationCode = order.get("penaltyAuthorizationCode"); // returns null if not there
 
-			Order new_order = CoolSuppliesApplication.getCoolSupplies().addOrder(number, date, level, parent, student);
-
+			CoolSuppliesFeatureSet6Controller.startOrder(number, date, order.get("level"), order.get("parentEmail"), order.get("studentName"));
+			Order new_order = Order.getWithNumber(number);
 			new_order.setAuthorizationCode(authorizationCode); // sets to null if non existent
 			new_order.setPenaltyAuthorizationCode(penaltyAuthorizationCode); // sets to null if non existent
 
 			if (status != null) {
 				setOrderStatus(new_order, status);
 			}
-
 		}
 	}
 
