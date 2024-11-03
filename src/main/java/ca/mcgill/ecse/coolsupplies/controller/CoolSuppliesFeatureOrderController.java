@@ -51,6 +51,7 @@ public class CoolSuppliesFeatureOrderController {
 
         return "";
     }
+
     /**
      * @author Clara Stirling
      */
@@ -91,64 +92,16 @@ public class CoolSuppliesFeatureOrderController {
         order.addOrderItem(newOrderItem);
 
         return "";
-    }    public static String updateQuantityOfItemInOrder() {
+    }
+		public static String updateQuantityOfItemInOrder() {
         return null;
     }
-    public static String deleteItemFromOrder() {return null;}
+    public static String deleteItemFromOrder() {
+			return null;
+		}
     public static String payForOrder() {
         return null;
     }
-
-    /**
-     * @author Clara Stirling
-     */
-    public static String cancelOrder(int orderNumber) {
-        // Find the order
-        Order order = Order.getWithNumber(orderNumber);
-        if (order == null) {
-            return String.format("Order %d does not exist", orderNumber);
-        }
-
-        // Check if the order is in a cancellable state
-        Order.Status status = order.getStatus();
-        if (status == Order.Status.Penalized || status == Order.Status.Prepared || status == Order.Status.PickedUp) {
-            return String.format("Cannot cancel a %s order", status.toString().toLowerCase());
-        }
-
-        for (OrderItem orderItem : order.getOrderItems()) {
-            orderItem.delete(); // Assuming OrderItem has a delete method
-        }
-
-        // Now you can delete the order itself
-        order.delete(); // Assuming Order has a delete method
-
-        return "";
-    }
-    public static String viewOrder() {
-        return null;
-    }
-    public static String viewOrders() {
-        return null;
-    }
-    public static String startSchoolYear() {
-        return null;
-    }
-	public static String addItemToOrder() {
-		return null;
-	}
-
-	public static String updateQuantityOfItemInOrder() {
-		return null;
-	}
-
-	public static String deleteItemFromOrder() {
-		return null;
-	}
-
-	public static String payForOrder(int orderNumber) {
-
-		return null;
-	}
 
 	/**
 	 * This method allows the user to pay for an order with a penalty. If the
@@ -199,8 +152,30 @@ public class CoolSuppliesFeatureOrderController {
 		return null;
 	}
 
-	public static String cancelOrder() {
-		return null;
+	/**
+	 * @author Clara Stirling
+	 */
+	public static String cancelOrder(int orderNumber) {
+		// Find the order
+		Order order = Order.getWithNumber(orderNumber);
+		if (order == null) {
+			return String.format("Order %d does not exist", orderNumber);
+		}
+
+		// Check if the order is in a cancellable state
+		Order.Status status = order.getStatus();
+		if (status == Order.Status.Penalized || status == Order.Status.Prepared || status == Order.Status.PickedUp) {
+			return String.format("Cannot cancel a %s order", status.toString().toLowerCase());
+		}
+
+		for (OrderItem orderItem : order.getOrderItems()) {
+			orderItem.delete(); // Assuming OrderItem has a delete method
+		}
+
+		// Now you can delete the order itself
+		order.delete(); // Assuming Order has a delete method
+
+		return "";
 	}
 
 	public static String viewOrder() {
@@ -221,16 +196,16 @@ public class CoolSuppliesFeatureOrderController {
 
 		List<TOOrder> orderList = new ArrayList<>();
 		List<TOOrderItems> orderItemsListNoDiscount = new ArrayList<>(); // Creating a first list to create TOOrderItem
-																			// without the discount as we will not know
-																			// yet if
-																			// more than 1 item form one bundle appear
-																			// more than once (and therefore a discount
-																			// needs to be applied)
+																																		// without the discount as we will not know
+																																		// yet if
+																																		// more than 1 item form one bundle appear
+																																		// more than once (and therefore a discount
+																																		// needs to be applied)
 		List<TOOrderItems> orderItemsList = new ArrayList<>();
 
 		List<String> gradeBundleNames = new ArrayList<>(); // This is to keep track of the bundle names of the items in
-															// the order (we use it to then know how many items of a
-															// bundle appear
+																											// the order (we use it to then know how many items of a
+																											// bundle appear
 		CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
 
 		// Iterating through all orders
@@ -245,14 +220,14 @@ public class CoolSuppliesFeatureOrderController {
 				String itemName = orderItem.getItem().getName();
 
 				GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName); // Getting grade bundle of item
-																						// using the quantity and item
-																						// name
+																																							// using the quantity and item
+																																							// name
 				String gradeBundleName = null;
 				if (gradeBundle != null) {
 					gradeBundleName = gradeBundle.getName();
 					gradeBundleNames.add(gradeBundleName); // Adding bundle name to the list (if there are more than 1
-															// item from that Bundle in the order, there will be
-															// multiple occurrences of that bundle name in the list)
+																								// item from that Bundle in the order, there will be
+																								// multiple occurrences of that bundle name in the list)
 				}
 
 				Item item = getItemByName(itemName);
@@ -266,11 +241,11 @@ public class CoolSuppliesFeatureOrderController {
 				int itemPrice = Integer.valueOf(orderItem.getPrice());
 
 				if (Collections.frequency(gradeBundleNames, orderItem.getGradeBundleName()) > 1) { // Checking if bundle
-																									// name of item
-																									// appears more than
-																									// 1 in the list (we
-																									// will apply a
-																									// discount then)
+																																													// name of item
+																																													// appears more than
+																																													// 1 in the list (we
+																																													// will apply a
+																																													// discount then)
 					int quantity = Integer.valueOf(orderItem.getQuantity());
 					String itemName = orderItem.getItemName();
 					GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName);
