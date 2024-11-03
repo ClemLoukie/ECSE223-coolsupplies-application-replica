@@ -30,24 +30,35 @@ public class CoolSuppliesFeatureOrderController {
 	/**
 	 * @author Maxime Courchesne
 	 */
-	public static String updateOrder(int orderNumber, PurchaseLevel purchaseLevel, String studentName) {
+	public static String updateOrder(int orderNumber, String purchaseLevelString, String studentName) {
 		Order order = Order.getWithNumber(orderNumber);
+
 		if (order == null) {
 			return "Order " + orderNumber + " does not exist";
 		}
+
+		PurchaseLevel purchaseLevel;
+		try {
+			purchaseLevel = PurchaseLevel.valueOf(purchaseLevelString);
+		} catch (IllegalArgumentException e) {
+			return "Purchase level " + purchaseLevelString + " does not exist.";
+		}
+
 		if (order.getStatus() != Order.Status.Started) {
 			return "Cannot update a " + order.getStatus().name().toLowerCase() + " order";
 		}
+
 		Student student = Student.getWithName(studentName);
 		if (student == null) {
 			return "Student " + studentName + " does not exist";
 		}
+
 		if (!student.getParent().equals(order.getParent())) {
 			return "Student " + studentName + " is not a child of the parent " + order.getParent().getEmail() + ".";
 		}
-		if (purchaseLevel == null) {
-			return "Purchase level " + purchaseLevel + " does not exist.";
-		}
+
+		order.setStudent(student);
+		order.setLevel(purchaseLevel);
 
 		return "";
 	}
