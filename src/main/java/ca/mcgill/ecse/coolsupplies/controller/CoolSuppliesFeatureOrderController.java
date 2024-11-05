@@ -57,13 +57,14 @@ public class CoolSuppliesFeatureOrderController {
 			return "Purchase level " + purchaseLevelString + " does not exist.";
 		}
 
-		if (order.getStatus() != Order.Status.Started) {
-			return "Cannot update a " + order.getStatus().name().toLowerCase() + " order";
+		String status = order.getStatus().name();
+		if (!status.equals("Started")) {
+			return "Cannot update a " + camelCaseToLowerWithSpaces(status) + " order";
 		}
 
 		Student student = Student.getWithName(studentName);
 		if (student == null) {
-			return "Student " + studentName + " does not exist";
+			return "Student " + studentName + " does not exist.";
 		}
 
 		if (!student.getParent().equals(order.getParent())) {
@@ -87,8 +88,9 @@ public class CoolSuppliesFeatureOrderController {
 		}
 
 		// Check if the order is in 'Started' state
-		if (order.getStatus() != Order.Status.Started) {
-			return "Order must be in the 'Started' state to add items.";
+		String status = order.getStatus().name();
+		if (!status.equals("Started")){
+			return String.format("Cannot add items to a %s order", camelCaseToLowerWithSpaces(status));
 		}
 
 		// Find the item
@@ -145,13 +147,13 @@ public class CoolSuppliesFeatureOrderController {
 		Order order = Order.getWithNumber(orderNumber);
 		// Check that the order exists in CoolSupplies
 		if (order == null) {
-			return "Order " + orderNumber + "does not exist";
+			return "Order " + orderNumber + " does not exist";
 		}
 
-		Order.Status status = order.getStatus();
+		String status = order.getStatus().name();
 		// Check that the order has the status of "Started"
-		if (status != Order.Status.Started) {
-			return "Cannot update items in a " + status.name() + " order";
+		if (!status.equals("Started")) {
+			return "Cannot update items in a " + camelCaseToLowerWithSpaces(status) + " order";
 		}
 
 		// Check that the quantity given is greater than 0
@@ -193,8 +195,9 @@ public class CoolSuppliesFeatureOrderController {
 		}
 	
 		// Check if the order is in the "Started" state
-		if (order.getStatus() != Order.Status.Started) {
-			return "Cannot delete items from a " + order.getStatus().name().toLowerCase() + " order";
+		String status = order.getStatus().name();
+		if (!status.equals("Started")) {
+			return "Cannot delete items from a " + camelCaseToLowerWithSpaces(status) + " order";
 		}
 	
 		// Retrieve the item by its name
@@ -250,13 +253,9 @@ public class CoolSuppliesFeatureOrderController {
 		}
 		
 		// Checking order is in the right status
-		Order.Status orderStatus = order.getStatus();
-		if (orderStatus != Order.Status.Penalized) {
-			String status = order.getStatusFullName().toLowerCase();
-			if (status.equals("pickedup")) {
-				status = "picked up";
-			}
-			return "Cannot pay penalty for a " + status + " order";
+		String status = order.getStatus().name();
+		if (!status.equals("Penalized")) {
+			return "Cannot pay penalty for a " + camelCaseToLowerWithSpaces(status) + " order";
 		}
 
 		// Checking that the penalty and order codes are right
@@ -303,17 +302,9 @@ public class CoolSuppliesFeatureOrderController {
 		}
 
 		// Wrong State
-		if (order.getStatus() == Order.Status.Penalized) {
-			return "Cannot pay for a penalized order";
-		}
-		if (order.getStatus() == Order.Status.Paid) {
-			return "The order is already paid";
-		}
-		if (order.getStatus() == Order.Status.Prepared) {
-			return "Cannot pay for a prepared order";
-		}
-		if (order.getStatus() == Order.Status.PickedUp) {
-			return "Cannot pay for a picked up order";
+		String status = order.getStatus().name();
+		if (!status.equals("Started")) {
+			return "Cannot pay for a " + camelCaseToLowerWithSpaces(status) + " order";
 		}
 		
 		order.payForOrder();
@@ -331,9 +322,9 @@ public class CoolSuppliesFeatureOrderController {
 		}
 
 		// Check if the order is in a cancellable state
-		Order.Status status = order.getStatus();
-		if (status == Order.Status.Penalized || status == Order.Status.Prepared || status == Order.Status.PickedUp) {
-			return String.format("Cannot cancel a %s order", status.toString().toLowerCase());
+		String status = order.getStatus().name();
+		if (!status.equals("Started")) {
+			return String.format("Cannot cancel a %s order", camelCaseToLowerWithSpaces(status));
 		}
 
 		for (OrderItem orderItem : order.getOrderItems()) {
@@ -501,7 +492,7 @@ public class CoolSuppliesFeatureOrderController {
 		}
 
 		if (order.getStatus() != Order.Status.Prepared && order.getStatus() != Order.Status.PickedUp) {
-			return "Cannot pickup a " + order.getStatus().name().toLowerCase() + " order";
+			return "Cannot pickup a " + camelCaseToLowerWithSpaces(order.getStatus().name()) + " order";
 		}
 		
 		if (order.getStatus() == Order.Status.PickedUp) {
@@ -619,5 +610,15 @@ public class CoolSuppliesFeatureOrderController {
 			}
 		}
 		return null;
+	}
+
+	private static String camelCaseToLowerWithSpaces(String string) {
+		Character firstChar = string.charAt(0);
+		String newString = string.replaceAll("(?=[A-Z])", " ").toLowerCase();
+		if (firstChar >= 'A' && firstChar <= 'Z') {
+			return newString.substring(1);
+		} else {
+			return newString;
+		}
 	}
 }

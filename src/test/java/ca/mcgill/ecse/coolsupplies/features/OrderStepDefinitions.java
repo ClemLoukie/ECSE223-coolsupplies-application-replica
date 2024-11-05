@@ -208,7 +208,7 @@ public class OrderStepDefinitions {
 		String purchaseLevel = string2;
 		String studentName = string3;
 
-		error += CoolSuppliesFeatureOrderController.updateOrder(orderNumber, purchaseLevel, studentName);
+		error = CoolSuppliesFeatureOrderController.updateOrder(orderNumber, purchaseLevel, studentName);
 	}
 
 	/**
@@ -221,7 +221,7 @@ public class OrderStepDefinitions {
 		int quantity = Integer.parseInt(string2);
 		int orderNumber = Integer.parseInt(string3);
 
-		error += CoolSuppliesFeatureOrderController.addItemToOrder(orderNumber, item, quantity);
+		error = CoolSuppliesFeatureOrderController.addItemToOrder(orderNumber, item, quantity);
 	}
 
 	/**
@@ -234,7 +234,7 @@ public class OrderStepDefinitions {
 		int quantity = Integer.parseInt(string2);
 		int orderNumber = Integer.parseInt(string3);
 
-		error += CoolSuppliesFeatureOrderController.updateQuantityOfItemInOrder(item, quantity, orderNumber);
+		error = CoolSuppliesFeatureOrderController.updateQuantityOfItemInOrder(item, quantity, orderNumber);
 	}
 
 	/**
@@ -245,7 +245,7 @@ public class OrderStepDefinitions {
 		String item = string;
 		int orderNumber = Integer.parseInt(string2);
 
-		error += CoolSuppliesFeatureOrderController.deleteItemFromOrder(item, orderNumber);
+		error = CoolSuppliesFeatureOrderController.deleteItemFromOrder(item, orderNumber);
 	}
 
 	/**
@@ -269,7 +269,7 @@ public class OrderStepDefinitions {
 	public void the_parent_attempts_to_cancel_the_order(String string) {
 		int orderNumber = Integer.parseInt(string);
 
-		error += CoolSuppliesFeatureOrderController.cancelOrder(orderNumber);
+		error = CoolSuppliesFeatureOrderController.cancelOrder(orderNumber);
 	}
 
 	/**
@@ -279,7 +279,7 @@ public class OrderStepDefinitions {
 	public void the_parent_attempts_to_pay_for_the_order_with_authorization_code(String orderNumber,
 			String authorizationCode) {
 		// Call the controller's pay method and check if it succeeds
-		error += CoolSuppliesFeatureOrderController.payForOrder(Integer.parseInt(orderNumber),
+		error = CoolSuppliesFeatureOrderController.payForOrder(Integer.parseInt(orderNumber),
 				Integer.parseInt(authorizationCode));
 
 	}
@@ -290,7 +290,7 @@ public class OrderStepDefinitions {
 	@When("the admin attempts to start a school year for the order {string}")
 	public void the_admin_attempts_to_start_a_school_year_for_the_order(String orderNumber) {
 		// Call the start school year method for the specific order
-		error += CoolSuppliesFeatureOrderController.startSchoolYear(Integer.parseInt(orderNumber));
+		error = CoolSuppliesFeatureOrderController.startSchoolYear(Integer.parseInt(orderNumber));
 
 	}
 
@@ -301,7 +301,7 @@ public class OrderStepDefinitions {
 	public void the_parent_attempts_to_pay_penalty_for_the_order_with_penalty_authorization_code_and_authorization_code(
 			String orderNumber, String penaltyAuthCode, String authCode) {
 		// Call the controller's pay penalty method
-		error += CoolSuppliesFeatureOrderController.payPenaltyForOrder(Integer.parseInt(orderNumber), penaltyAuthCode,
+		error = CoolSuppliesFeatureOrderController.payPenaltyForOrder(Integer.parseInt(orderNumber), penaltyAuthCode,
 				authCode);
 	}
 
@@ -311,7 +311,7 @@ public class OrderStepDefinitions {
 	@When("the student attempts to pickup the order {string}")
 	public void the_student_attempts_to_pickup_the_order(String orderNumber) {
 		/// Call the controller's pickup method
-		error += CoolSuppliesFeatureOrderController.pickupOrder(Integer.parseInt(orderNumber));
+		error = CoolSuppliesFeatureOrderController.pickupOrder(Integer.parseInt(orderNumber));
 	}
 
 	/**
