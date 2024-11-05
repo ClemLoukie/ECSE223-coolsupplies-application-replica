@@ -144,7 +144,6 @@ public class OrderStepDefinitions {
 
 			CoolSuppliesFeatureSet6Controller.startOrder(number, date, order.get("level"), order.get("parentEmail"),
 					order.get("studentName"));
-			System.out.println("Order " + number + " added");
 			Order new_order = Order.getWithNumber(number);
 			new_order.setAuthorizationCode(authorizationCode); // sets to null if non existent
 			new_order.setPenaltyAuthorizationCode(penaltyAuthorizationCode); // sets to null if non existent
@@ -169,8 +168,6 @@ public class OrderStepDefinitions {
 			Order pointed_order = Order.getWithNumber(orderNumber);
 			String itemName = orderItem.get("itemName");
 			InventoryItem invItem = null;
-			System.out.println("Added " + itemName + " to order " + orderNumber);
-			//error += CoolSuppliesFeatureOrderController.addItemToOrder(orderNumber, itemName, quantity);
 			for (GradeBundle gradeBundle: coolSupplies.getBundles()) {
 				if (gradeBundle.getName().equals(itemName)) {
 					invItem = gradeBundle;
@@ -187,7 +184,6 @@ public class OrderStepDefinitions {
 			coolSupplies.addOrderItem(newOrderItem);
 			
 			Order new_order = Order.getWithNumber(orderNumber);
-			System.out.println("Order has " + new_order.getOrderItems().size() + " items");
 
 		}
 	}
@@ -197,28 +193,8 @@ public class OrderStepDefinitions {
 	 */
 	@Given("the order {string} is marked as {string}")
 	public void the_order_is_marked_as(String string, String string2) {
-		// System.out.println("String: " + string);
-		// System.out.println("String2: " + string2);
 		Order pointed_order = Order.getWithNumber(Integer.valueOf(string));
-		// System.out.println("Order number Step Def: " + pointed_order.getNumber());
-		if (string2.equals("Started")) {
-			pointed_order.setStatus(Order.Status.Started);
-		}
-		if (string2.equals("Penalized")) {
-			pointed_order.setStatus(Order.Status.Penalized);
-		}
-		if (string2.equals("Paid")) {
-			pointed_order.setStatus(Order.Status.Paid);
-		}
-		if (string2.equals("PickedUp")) {
-			pointed_order.setStatus(Order.Status.PickedUp);
-		}
-		if (string2.equals("Prepared")) {
-			pointed_order.setStatus(Order.Status.Prepared);
-		}
-		// setOrderStatus(pointed_order, string2);
-		// System.out.println("Order status Step Def: " +
-		// pointed_order.getStatusFullName());
+		setOrderStatus(pointed_order, string2);
 
 	}
 
@@ -281,13 +257,9 @@ public class OrderStepDefinitions {
 		TOOrder order = CoolSuppliesFeatureOrderController.viewOrder(orderNumber);
 		
 		if (order == null) {
-			System.out.println("Order is null");
 			return;
 		}
-		System.out.println("Added Order " + order.getOrderNumber() + " to TOOrdersList");
 		ordersList.add(order);
-		// System.out.println("Number of Items just after: " +
-		// order.getOrderItems().size());
 	}
 
 	/**
@@ -331,7 +303,6 @@ public class OrderStepDefinitions {
 		// Call the controller's pay penalty method
 		error += CoolSuppliesFeatureOrderController.payPenaltyForOrder(Integer.parseInt(orderNumber), penaltyAuthCode,
 				authCode);
-		System.out.println("Error1 : " + error);
 	}
 
 	/**
@@ -608,7 +579,6 @@ public class OrderStepDefinitions {
 			for (TOOrder o : allOrders) {
 				if (o.getOrderNumber() == orderNumber) {
 					found = true;
-					System.out.println("Items in order: " + o.getOrderItems().size());
 					assertEquals(parentEmail, o.getParentName());
 					assertEquals(date, o.getDate());
 					assertEquals(level, o.getLevel());
@@ -636,17 +606,12 @@ public class OrderStepDefinitions {
 				currentOrder = order;
 			}
 		}
-		System.out.println("#Orders in TO: " + ordersList.size());
-		for (TOOrder order: ordersList) {
-			System.out.println("TOOrder: "+ order.getOrderNumber());
-		}
+		
 		// Assert that the order exists
 		assertNotNull(currentOrder);
 
 		// Get the list of order items from the order
 		List<Map<String, String>> orderItems = dataTable.asMaps(String.class, String.class);
-
-		System.out.println("Order number: " + currentOrder.getOrderNumber());
 
 		// Assert that the number of order items in the order matches the number of
 		// order items in the data table

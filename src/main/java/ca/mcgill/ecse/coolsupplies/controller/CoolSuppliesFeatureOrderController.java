@@ -244,13 +244,10 @@ public class CoolSuppliesFeatureOrderController {
 	public static String payPenaltyForOrder(int orderNumber, String code, String authCode) {
 		Order order = Order.getWithNumber(orderNumber);
 		
-		//System.out.println("Order number: " + orderNumber);
 		// Checking if order does not exist
 		if (order == null) {
 			return "Order " + orderNumber + " does not exist";
 		}
-		//System.out.println("Real order number: " + order.getNumber());
-		//System.out.println("Order status pre-function: " + order.getStatusFullName());
 		
 		// Checking order is in the right status
 		Order.Status orderStatus = order.getStatus();
@@ -276,7 +273,6 @@ public class CoolSuppliesFeatureOrderController {
 		order.payOrderWithPenalty();
 		order.setAuthorizationCode(authCode);
 		order.setPenaltyAuthorizationCode(code);
-		//System.out.println("Order status: " + order.getStatusFullName());
 		return null;
 	}
 
@@ -411,7 +407,6 @@ public class CoolSuppliesFeatureOrderController {
 		double totalPrice = 0; // total price accumulator
 
 		List<TOOrderItems> itemListFinal = new ArrayList<>(); 
-		System.out.println("Order has: " + order.getOrderItems().size() + " items");
 
 		// Traverse order items to create TOOrderItems
 		for (OrderItem item : order.getOrderItems()) {
@@ -424,26 +419,22 @@ public class CoolSuppliesFeatureOrderController {
 			// Now we determine the type of the item (i.e. GradeBundle or Item)
 			if (itemInv instanceof GradeBundle) {
 				// retrieve the list of items from bundle
-				System.out.println("GradeBundle !");
 				List<BundleItem> allItems = ((GradeBundle) itemInv).getBundleItems();
 				List<BundleItem> selectedItems = new ArrayList<BundleItem>();
 				for (BundleItem selectedItem: allItems) {
 					if (order.getLevel().equals(BundleItem.PurchaseLevel.Optional)) {
-						System.out.println("Order is Optional");
 						selectedItems = allItems;
 						break;
 					}
 					if (order.getLevel().equals(BundleItem.PurchaseLevel.Recommended) && (
 							selectedItem.getLevel().equals(BundleItem.PurchaseLevel.Recommended) ||
 							selectedItem.getLevel().equals(BundleItem.PurchaseLevel.Mandatory))){
-						System.out.println("Order is Recomended");
 						selectedItems.add(selectedItem);
 						
 					}
 					
 					if (order.getLevel().equals(BundleItem.PurchaseLevel.Mandatory) && 
 							selectedItem.getLevel().equals(BundleItem.PurchaseLevel.Mandatory)) {
-						System.out.println("Order is Mandatory");
 						selectedItems.add(selectedItem);
 					}
 				}
@@ -475,7 +466,6 @@ public class CoolSuppliesFeatureOrderController {
 				Item itemType = getItemByName(name);
 				int price = itemType.getPrice();
 				// Create object
-				System.out.println("Item not Bundle");
 				TOOrderItems itemForList = new TOOrderItems(quantityInitial+"", name, null, price+"", null);
 				// Add object to list
 				itemListFinal.add(itemForList); // else add to final list
@@ -484,9 +474,6 @@ public class CoolSuppliesFeatureOrderController {
 		}
 
 			
-		System.out.println("Order number: " + orderNumber);
-		System.out.println("Number of items in order: " + itemListFinal.size());
-		System.out.println("Total price: " + totalPrice);
 		totalPrice = totalPrice * 100;
 		totalPrice = Math.round(totalPrice);
 		totalPrice = totalPrice/100;
