@@ -353,9 +353,13 @@ public class CoolSuppliesFeatureOrderController {
 	 * @param orderNumber The unique number identifying the order to be paid.
 	 * @return a TOOrder object with the necessary information
 	 */
-	public static TOOrder viewOrder(int orderNumber) {
+	public static TOOrder viewOrder(int orderNumber) { //must handle levels
 
-		Order order = Order.getWithNumber(orderNumber); // Retrieve specific order
+		Order order = Order.getWithNumber(orderNumber); // Retrieve specific order, if not null
+		
+		if (order == null) {
+			return null;
+		}
 
 		// Retrieve information from the order object
 		// parent, student, status, number, date, level, authorization codes
@@ -392,68 +396,54 @@ public class CoolSuppliesFeatureOrderController {
 		String authorizationCode = order.getAuthorizationCode();
 		String penaltyAuthorizationCode = order.getPenaltyAuthorizationCode();
 
-		// Individual items and items in bundles including their *prices and deducted
+		// Individual items + items in bundles including their *prices and deducted
 		// discounts*, and
 		// total price
 
-		double totalPrice = 0;
+		double totalPrice = 0; // total price accumulator
 
-		List<TOOrderItems> itemListBundled = new ArrayList<>(); // We assume no bundles directly given
-		List<TOOrderItems> itemListFinal = new ArrayList<>(); // We assume no bundles directly given
-		List<String> bundleList = new ArrayList<>();
+		List<TOOrderItems> itemListFinal = new ArrayList<>(); 
 
 		// Traverse order items to create TOOrderItems
 		for (OrderItem item : order.getOrderItems()) {
 
-			int quantity = item.getQuantity(); // Quantity of item
-			String name = item.getItem().getName(); // Name of item
-			int price = item.getItem().getPrice(); // ((Item) inventoryItem)
-
-			GradeBundle gradeBundle = getGradeBundleWithItem(quantity, name); // get GradeBundle for name
-			String bundleName = null;
-
-			if (gradeBundle != null) {
-				bundleName = gradeBundle.getName(); // ((InventoryItem) gradeBundleName)
-				bundleList.add(bundleName);
-			}
-
-			TOOrderItems itemForList = new TOOrderItems(quantity+"", name, bundleName, price+"", "0");
-
-			if (gradeBundle != null) {
-				itemListBundled.add(itemForList); // if item is part of bundle add to temporary list for discount check
+			int quantityInitial = item.getQuantity(); // Quantity of item/bundle
+			
+			InventoryItem itemInv = item.getItem() ;
+			
+			String name = itemInv.getName(); // Name of item/bundle
+			
+			// Now we determine the type of the item (i.e. GradeBundle or Item)
+			if (itemInv instanceof GradeBundle) {
+				// retrieve the list of items from bundle
+				List<BundleItem> allItems = ((GradeBundle) itemInv).getBundleItems();
+				for (BundleItem individualItem: allItems) { //iterate through each item
+					int quantityIndividual = individualItem.getQuantity();
+					int price = individualItem.getItem().getPrice();
+					String name2 = individualItem.getItem().getName();
+					float discount = ((GradeBundle) itemInv).getDiscount();
+					if (((GradeBundle) itemInv).numberOfBundleItems()>=2) {
+						totalPrice += price*quantityInitial*quantityIndividual*discount;
+					} else {
+						totalPrice += price*quantityInitial*quantityIndividual;
+					}
+					
+					TOOrderItems itemForList = new TOOrderItems((quantityInitial*quantityIndividual)+"", name2, name, price+"", discount+"");
+					itemListFinal.add(itemForList);
+				}
+				
 			} else {
+				Item itemType = getItemByName(name);
+				int price = itemType.getPrice();
+				// Create object
+				TOOrderItems itemForList = new TOOrderItems(quantityInitial+"", name, null, price+"", null);
+				// Add object to list
 				itemListFinal.add(itemForList); // else add to final list
-				totalPrice += price;
+				totalPrice += price*quantityInitial; // add item to total price
 			}
-
 		}
 
-		// Traverse items to define discount
-		for (TOOrderItems orderItem : itemListBundled) {
-
-			int itemPrice = Integer.valueOf(orderItem.getPrice());
-
-			if (Collections.frequency(bundleList, orderItem.getGradeBundleName()) > 1) { // Checking if bundle name of
-																							// item appears more than 1
-																							// in the list (we will
-																							// apply a discount then)
-				int quantity = Integer.valueOf(orderItem.getQuantity());
-				String itemName = orderItem.getItemName();
-				GradeBundle gradeBundle = getGradeBundleWithItem(quantity, itemName);
-				int discount = gradeBundle.getDiscount();
-
-				double itemDiscount = itemPrice * discount / (-100);
-				totalPrice += itemPrice + itemDiscount; // Calculating total order price too with the discount
-
-				itemListFinal.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
-						orderItem.getGradeBundleName(), orderItem.getPrice(), Double.toString(itemDiscount)));
-			} else {
-				totalPrice += itemPrice;
-				itemListFinal.add(new TOOrderItems(orderItem.getQuantity(), orderItem.getItemName(),
-						orderItem.getGradeBundleName(), orderItem.getPrice(), "0"));
-			}
-
-		}
+			
 
 		return new TOOrder(parentEmail, studentName, statusString, orderNumber, date, levelString, authorizationCode,
 				penaltyAuthorizationCode, totalPrice, itemListFinal);
