@@ -30,7 +30,7 @@ public class TOOrder
   // CONSTRUCTOR
   //------------------------
 
-  public TOOrder(String aParentName, String aStudentName, String aStatus, int aOrderNumber, String aDate, String aLevel, String aAuthorizationCode, String aPenaltyAuthorizationCode, double aTotalPrice, List<TOOrderItems> orderItems )
+  public TOOrder(String aParentName, String aStudentName, String aStatus, int aOrderNumber, String aDate, String aLevel, String aAuthorizationCode, String aPenaltyAuthorizationCode, double aTotalPrice, List<TOOrderItems> someItems )
   {
     parentName = aParentName;
     studentName = aStudentName;
@@ -41,6 +41,7 @@ public class TOOrder
     authorizationCode = aAuthorizationCode;
     penaltyAuthorizationCode = aPenaltyAuthorizationCode;
     totalPrice = aTotalPrice;
+    orderItems = someItems;
   }
 
   //------------------------
