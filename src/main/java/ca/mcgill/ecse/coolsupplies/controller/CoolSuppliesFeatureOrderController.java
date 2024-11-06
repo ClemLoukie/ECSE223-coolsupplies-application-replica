@@ -1,11 +1,13 @@
 package ca.mcgill.ecse.coolsupplies.controller;
 
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication.getCoolSupplies;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
@@ -24,8 +26,7 @@ import ca.mcgill.ecse.coolsupplies.model.InventoryItem;
 import ca.mcgill.ecse.coolsupplies.model.OrderItem;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
-
-import static ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication.getCoolSupplies;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureOrderController {
 
