@@ -280,7 +280,7 @@ public class OrderStepDefinitions {
 			String authorizationCode) {
 		// Call the controller's pay method and check if it succeeds
 		error = CoolSuppliesFeatureOrderController.payForOrder(Integer.parseInt(orderNumber),
-				Integer.parseInt(authorizationCode));
+				authorizationCode);
 
 	}
 

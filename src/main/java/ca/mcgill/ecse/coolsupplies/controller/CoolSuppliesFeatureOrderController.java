@@ -293,35 +293,45 @@ public class CoolSuppliesFeatureOrderController {
 	 * Processes payment for an order with the specified order number and
 	 * authorization code.
 	 * 
-	 * @author Clementine Ruiz
-	 * 
 	 * @param orderNumber       The unique number identifying the order to be paid.
 	 * @param authorizationCode The authorization Code required to complete the
 	 *                          purchase.
 	 * 
 	 * @return A message indicating the result of the payment attempt. An empty
 	 *         message if attempt is successful.
+	 *         
+	 * @author Clementine Ruiz
 	 */
-	public static String payForOrder(int orderNumber, int authorizationCode) {
+	public static String payForOrder(int orderNumber, String authorizationCode) {
 		Order order = Order.getWithNumber(orderNumber); // Get our order
-
+		
 		// Non existent order number
 		if (order == null) {
 			return "Order " + orderNumber + " does not exist";
 		}
 		
 		// Wrong input
-		if (Integer.parseInt(order.getAuthorizationCode()) != authorizationCode) {
+		if (authorizationCode == "") {
 			return "Authorization code is invalid";
 		}
 
 		// Wrong State
 		String status = order.getStatus().name();
-		if (!status.equals("Started")) {
+		
+		if (status.equals("Paid")) {
+			return "The order is already paid";
+		}
+		
+		if (!status.equals("Started")) { // if status is not Paid or Started
 			return "Cannot pay for a " + camelCaseToLowerWithSpaces(status) + " order";
 		}
 		
+		if (order.numberOfOrderItems() == 0) {
+			return "Order "+ orderNumber +" has no items";
+		}
+		
 		order.payForOrder();
+		order.setAuthorizationCode(authorizationCode);
 		return "";
 	}
 
