@@ -78,6 +78,20 @@ public class CoolSuppliesFeatureOrderController {
 	}
 
 	/**
+	 * This method allows a user to add an item to an existing order, provided the order
+	 * is in the "Started" state. The method checks if the item exists in inventory and
+	 * validates the specified quantity before adding the item to the order.
+	 *
+	 * @param orderNumber The unique identifier of the order to which the item will be added.
+	 *                    The order must exist in the system.
+	 * @param itemName    The name of the inventory item to be added to the order.
+	 *                    The item must exist in the inventory.
+	 * @param quantity    The quantity of the item to be added. This value must be greater than 0.
+	 * @return An empty string if the item was successfully added to the order.
+	 *         Otherwise, returns a message indicating why the item could not be added,
+	 *         such as if the order is not in the "Started" state, the item already exists
+	 *         in the order, or the quantity is invalid.
+	 *
 	 * @author Clara Stirling
 	 */
 	public static String addItemToOrder(int orderNumber, String itemName, int quantity) {
@@ -111,7 +125,7 @@ public class CoolSuppliesFeatureOrderController {
 			}
 		}
 
-		CoolSupplies coolSupplies = getCoolSupplies(); // Assuming a method to retrieve the current CoolSupplies
+		CoolSupplies coolSupplies = getCoolSupplies();
 														// instance
 
 		// Step 7: Create and add the new OrderItem
@@ -312,6 +326,20 @@ public class CoolSuppliesFeatureOrderController {
 	}
 
 	/**
+	 * This method allows the user to cancel an order if it is in a cancellable state
+	 * (either "Started" or "Paid"). If the cancellation is successful, the order is
+	 * deleted from the system.
+	 *
+	 * @param orderNumber The unique identifier of the order that will be canceled.
+	 *                    The order must exist in the system.
+	 * @return An empty string if the order was successfully canceled. Otherwise,
+	 *         returns a message indicating why the order could not be canceled,
+	 *         such as if the order does not exist or is in a non-cancellable state.
+	 *
+	 *
+	 * This method will only cancel orders that are either in the "Started" or "Paid"
+	 * status. If the status is different, an error message will be returned.
+	 *
 	 * @author Clara Stirling
 	 */
 	public static String cancelOrder(int orderNumber) {
@@ -329,7 +357,7 @@ public class CoolSuppliesFeatureOrderController {
 
 
 		// Now you can delete the order itself
-		order.delete(); // Assuming Order has a delete method
+		order.delete();
 
 		return "";
 	}
