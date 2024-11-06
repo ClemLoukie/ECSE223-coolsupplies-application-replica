@@ -323,13 +323,10 @@ public class CoolSuppliesFeatureOrderController {
 
 		// Check if the order is in a cancellable state
 		String status = order.getStatus().name();
-		if (!status.equals("Started")) {
+		if (!(status.equals("Started") || status.equals("Paid"))) {
 			return String.format("Cannot cancel a %s order", camelCaseToLowerWithSpaces(status));
 		}
 
-		for (OrderItem orderItem : order.getOrderItems()) {
-			orderItem.delete(); // Assuming OrderItem has a delete method
-		}
 
 		// Now you can delete the order itself
 		order.delete(); // Assuming Order has a delete method
