@@ -3,13 +3,10 @@ class CoolSupplies {
     User.reinitializeUniqueEmail(this.getAdmin(), this.getParents(), this.getStudents());
     Student.reinitializeUniqueName(this.getStudents());
     Order.reinitializeUniqueNumber(this.getOrders());
-    // Item.reinitializeUniqueName(this.getItems());
-    // GradeBundle.reinitializeUniqueName(this.getBundles());
+    InventoryItem.reinitializeUniqueName(this.getItems(), this.getGradeBundle());
     Grade.reinitializeUniqueLevel(this.getGrades());
   }
 }
-
-// BundleItem Grade GradeBundle Item Order OrderItem Parent SchoolAdmin Student User
 
 class User {
   public static void reinitializeUniqueEmail(SchoolAdmin admin, List<Parent> parents, List<Student> students) {
@@ -19,10 +16,6 @@ class User {
     }
     for (Parent parent : parents) {
       usersByEmail.put(parent.getEmail(), parent);
-    }
-    // Handle Students separately, as they don’t inherit from User.
-    for (Student student : students) {
-      // Add to a separate map or handle as needed, but not in usersByEmail
     }
   }
 }
@@ -45,23 +38,18 @@ class Order {
   }
 }
 
-// class Item {
-//   public static void reinitializeUniqueName(List<Item> items) {
-//     itemsByName.clear();
-//     for (Item item : items) {
-//       itemsByName.put(item.getName(), item);
-//     }
-//   }
-// }
+class InventoryItem {
+  public static void reinitializeUniqueEmail(List<Item> items, List<GradeBundle> gradeBundles) {
+    inventoryitemsByName = new HashMap<String, InventoryItem>();
 
-// class GradeBundle {
-//   public static void reinitializeUniqueName(List<GradeBundle> bundles) {
-//     bundlesByName.clear();
-//     for (GradeBundle bundle : bundles) {
-//       bundlesByName.put(bundle.getName(), bundle);
-//     }
-//   }
-// }
+    for (Item item : items) {
+      inventoryitemsByName.put(item.getName(), item);
+    }
+    for (GradeBundle gradeBundle : gradeBundles) {
+      inventoryitemsByName.put(gradeBundle.getName(), gradeBundle);
+    }
+  }
+}
 
 class Grade {
   public static void reinitializeUniqueLevel(List<Grade> grades) {
