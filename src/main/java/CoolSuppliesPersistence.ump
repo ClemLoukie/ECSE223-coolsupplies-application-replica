@@ -1,10 +1,10 @@
 class CoolSupplies {
   public void reinitialize() {
-    User.reinitializeUniqueEmail(this.getAdmin(), this.getParents(), this.getStudents());
-    Student.reinitializeUniqueName(this.getStudents());
-    Order.reinitializeUniqueNumber(this.getOrders());
-    InventoryItem.reinitializeUniqueName(this.getItems(), this.getGradeBundle());
-    Grade.reinitializeUniqueLevel(this.getGrades());
+    User.reinitializeUniqueEmail(getAdmin(), getParents(), getStudents());
+    Student.reinitializeUniqueName(getStudents());
+    Order.reinitializeUniqueNumber(getOrders());
+    InventoryItem.reinitializeUniqueName(getItems(), getBundles());
+    Grade.reinitializeUniqueLevel(getGrades());
   }
 }
 
@@ -39,9 +39,8 @@ class Order {
 }
 
 class InventoryItem {
-  public static void reinitializeUniqueEmail(List<Item> items, List<GradeBundle> gradeBundles) {
-    inventoryitemsByName = new HashMap<String, InventoryItem>();
-
+  public static void reinitializeUniqueName(List<Item> items, List<GradeBundle> gradeBundles) {
+    inventoryitemsByName.clear();
     for (Item item : items) {
       inventoryitemsByName.put(item.getName(), item);
     }

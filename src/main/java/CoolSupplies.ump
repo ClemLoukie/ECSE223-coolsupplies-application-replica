@@ -1,7 +1,7 @@
 namespace ca.mcgill.ecse.coolsupplies.model;
 
-use OrderStates.ump
-use CoolSuppliesPersistence.ump
+use CoolSuppliesPersistence.ump;
+use OrderStates.ump;
 
 class CoolSupplies {
   depend ca.mcgill.ecse.coolsupplies.model.BundleItem.PurchaseLevel;
