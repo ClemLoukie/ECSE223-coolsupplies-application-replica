@@ -5,6 +5,7 @@ import java.util.List;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Item;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureSet3Controller {
 
@@ -32,6 +33,7 @@ public class CoolSuppliesFeatureSet3Controller {
       return e.getMessage();
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 
@@ -61,6 +63,7 @@ public class CoolSuppliesFeatureSet3Controller {
       return e.getMessage();
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 
@@ -77,6 +80,7 @@ public class CoolSuppliesFeatureSet3Controller {
       return e.getMessage();
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 

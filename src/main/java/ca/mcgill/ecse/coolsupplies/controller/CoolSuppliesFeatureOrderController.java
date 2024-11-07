@@ -74,6 +74,7 @@ public class CoolSuppliesFeatureOrderController {
 
 		order.setStudent(student);
 		order.setLevel(purchaseLevel);
+		CoolSuppliesPersistence.save();
 
 		return "";
 	}
@@ -132,6 +133,7 @@ public class CoolSuppliesFeatureOrderController {
 		// Step 7: Create and add the new OrderItem
 		OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
 		order.addOrderItem(newOrderItem);
+		CoolSuppliesPersistence.save();
 
 		return "";
 	}
@@ -180,6 +182,7 @@ public class CoolSuppliesFeatureOrderController {
 		for (OrderItem orderItem : order.getOrderItems()) {
 			if (orderItem.getItem() == inventoryItem) {
 				orderItem.setQuantity(newQuantity);
+				CoolSuppliesPersistence.save();
 				return "";
 			}
 		}
@@ -237,6 +240,7 @@ public class CoolSuppliesFeatureOrderController {
 	
 		// Delete the OrderItem
 		orderItem.delete();
+		CoolSuppliesPersistence.save();
 	
 		return "";
 	}
@@ -287,6 +291,7 @@ public class CoolSuppliesFeatureOrderController {
 		order.payOrderWithPenalty();
 		order.setAuthorizationCode(authCode);
 		order.setPenaltyAuthorizationCode(code);
+		CoolSuppliesPersistence.save();
 		return null;
 	}
 
@@ -332,7 +337,7 @@ public class CoolSuppliesFeatureOrderController {
 		}
 		
 		order.payForOrder();
-		order.setAuthorizationCode(authorizationCode);
+		CoolSuppliesPersistence.save();
 		return "";
 	}
 
@@ -368,7 +373,8 @@ public class CoolSuppliesFeatureOrderController {
 
 
 		// Now you can delete the order itself
-		order.delete();
+		order.delete(); // Assuming Order has a delete method
+		CoolSuppliesPersistence.save();
 
 		return "";
 	}
@@ -537,6 +543,7 @@ public class CoolSuppliesFeatureOrderController {
 		
 
 		order.pickupOrder();
+		CoolSuppliesPersistence.save();
 
 		return "";
 		
@@ -597,6 +604,7 @@ public class CoolSuppliesFeatureOrderController {
 			return "The school year has already been started";
 		}
 
+		CoolSuppliesPersistence.save();
 		return "";
 	}
 
