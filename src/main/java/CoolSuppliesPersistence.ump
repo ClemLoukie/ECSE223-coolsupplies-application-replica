@@ -1,0 +1,73 @@
+class CoolSupplies {
+  public void reinitialize() {
+    User.reinitializeUniqueEmail(this.getAdmin(), this.getParents(), this.getStudents());
+    Student.reinitializeUniqueName(this.getStudents());
+    Order.reinitializeUniqueNumber(this.getOrders());
+    // Item.reinitializeUniqueName(this.getItems());
+    // GradeBundle.reinitializeUniqueName(this.getBundles());
+    Grade.reinitializeUniqueLevel(this.getGrades());
+  }
+}
+
+// BundleItem Grade GradeBundle Item Order OrderItem Parent SchoolAdmin Student User
+
+class User {
+  public static void reinitializeUniqueEmail(SchoolAdmin admin, List<Parent> parents, List<Student> students) {
+    usersByEmail.clear();
+    if (admin != null) {
+      usersByEmail.put(admin.getEmail(), admin);
+    }
+    for (Parent parent : parents) {
+      usersByEmail.put(parent.getEmail(), parent);
+    }
+    // Handle Students separately, as they don’t inherit from User.
+    for (Student student : students) {
+      // Add to a separate map or handle as needed, but not in usersByEmail
+    }
+  }
+}
+
+class Student {
+  public static void reinitializeUniqueName(List<Student> students) {
+    studentsByName.clear();
+    for (Student student : students) {
+      studentsByName.put(student.getName(), student);
+    }
+  }
+}
+
+class Order {
+  public static void reinitializeUniqueNumber(List<Order> orders) {
+    ordersByNumber.clear();
+    for (Order order : orders) {
+      ordersByNumber.put(order.getNumber(), order);
+    }
+  }
+}
+
+// class Item {
+//   public static void reinitializeUniqueName(List<Item> items) {
+//     itemsByName.clear();
+//     for (Item item : items) {
+//       itemsByName.put(item.getName(), item);
+//     }
+//   }
+// }
+
+// class GradeBundle {
+//   public static void reinitializeUniqueName(List<GradeBundle> bundles) {
+//     bundlesByName.clear();
+//     for (GradeBundle bundle : bundles) {
+//       bundlesByName.put(bundle.getName(), bundle);
+//     }
+//   }
+// }
+
+class Grade {
+  public static void reinitializeUniqueLevel(List<Grade> grades) {
+    gradesByLevel.clear();
+    for (Grade grade : grades) {
+      gradesByLevel.put(grade.getLevel(), grade);
+    }
+  }
+}
