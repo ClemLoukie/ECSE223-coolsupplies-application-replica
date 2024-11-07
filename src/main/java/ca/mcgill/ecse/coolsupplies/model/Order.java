@@ -6,6 +6,7 @@ import ca.mcgill.ecse.coolsupplies.model.BundleItem.PurchaseLevel;
 import java.util.*;
 import java.sql.Date;
 
+// line 32 "../../../../../CoolSuppliesPersistence.ump"
 // line 3 "../../../../../OrderStates.ump"
 // line 42 "../../../../../CoolSupplies.ump"
 public class Order
@@ -452,6 +453,14 @@ public class Order
     {
       OrderItem aOrderItem = orderItems.get(i - 1);
       aOrderItem.delete();
+    }
+  }
+
+  // line 34 "../../../../../CoolSuppliesPersistence.ump"
+   public static  void reinitializeUniqueNumber(List<Order> orders){
+    ordersByNumber.clear();
+    for (Order order : orders) {
+      ordersByNumber.put(order.getNumber(), order);
     }
   }
 
