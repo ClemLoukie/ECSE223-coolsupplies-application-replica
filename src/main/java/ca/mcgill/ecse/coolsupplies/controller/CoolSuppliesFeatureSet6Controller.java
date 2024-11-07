@@ -9,6 +9,7 @@ import ca.mcgill.ecse.coolsupplies.model.Parent;
 import ca.mcgill.ecse.coolsupplies.model.Student;
 import ca.mcgill.ecse.coolsupplies.model.Order;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureSet6Controller {
 
@@ -26,6 +27,7 @@ public class CoolSuppliesFeatureSet6Controller {
     }
 
     parent.addStudent(student);
+    CoolSuppliesPersistence.save();
 
     return "";
   }
@@ -51,6 +53,7 @@ public class CoolSuppliesFeatureSet6Controller {
     } catch (RuntimeException e) {
       return e.getMessage();
     }
+    CoolSuppliesPersistence.save();
     return "";
   }
 
@@ -122,6 +125,7 @@ public class CoolSuppliesFeatureSet6Controller {
       return "The number must be unique.";
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 

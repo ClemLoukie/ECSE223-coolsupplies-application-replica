@@ -8,6 +8,7 @@ import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.GradeBundle;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem;
 import ca.mcgill.ecse.coolsupplies.model.Item;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureSet5Controller {
 
@@ -56,6 +57,7 @@ public class CoolSuppliesFeatureSet5Controller {
       return e.getMessage();
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 
@@ -101,6 +103,7 @@ public class CoolSuppliesFeatureSet5Controller {
       return e.getMessage();
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 
@@ -132,6 +135,7 @@ public class CoolSuppliesFeatureSet5Controller {
       return e.getMessage();
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 

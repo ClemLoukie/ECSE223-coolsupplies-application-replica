@@ -74,11 +74,26 @@ public class CoolSuppliesFeatureOrderController {
 
 		order.setStudent(student);
 		order.setLevel(purchaseLevel);
+		CoolSuppliesPersistence.save();
 
 		return "";
 	}
 
 	/**
+	 * This method allows a user to add an item to an existing order, provided the order
+	 * is in the "Started" state. The method checks if the item exists in inventory and
+	 * validates the specified quantity before adding the item to the order.
+	 *
+	 * @param orderNumber The unique identifier of the order to which the item will be added.
+	 *                    The order must exist in the system.
+	 * @param itemName    The name of the inventory item to be added to the order.
+	 *                    The item must exist in the inventory.
+	 * @param quantity    The quantity of the item to be added. This value must be greater than 0.
+	 * @return An empty string if the item was successfully added to the order.
+	 *         Otherwise, returns a message indicating why the item could not be added,
+	 *         such as if the order is not in the "Started" state, the item already exists
+	 *         in the order, or the quantity is invalid.
+	 *
 	 * @author Clara Stirling
 	 */
 	public static String addItemToOrder(int orderNumber, String itemName, int quantity) {
@@ -112,12 +127,13 @@ public class CoolSuppliesFeatureOrderController {
 			}
 		}
 
-		CoolSupplies coolSupplies = getCoolSupplies(); // Assuming a method to retrieve the current CoolSupplies
+		CoolSupplies coolSupplies = getCoolSupplies();
 														// instance
 
 		// Step 7: Create and add the new OrderItem
 		OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
 		order.addOrderItem(newOrderItem);
+		CoolSuppliesPersistence.save();
 
 		return "";
 	}
@@ -166,6 +182,7 @@ public class CoolSuppliesFeatureOrderController {
 		for (OrderItem orderItem : order.getOrderItems()) {
 			if (orderItem.getItem() == inventoryItem) {
 				orderItem.setQuantity(newQuantity);
+				CoolSuppliesPersistence.save();
 				return "";
 			}
 		}
@@ -223,6 +240,7 @@ public class CoolSuppliesFeatureOrderController {
 	
 		// Delete the OrderItem
 		orderItem.delete();
+		CoolSuppliesPersistence.save();
 	
 		return "";
 	}
@@ -273,6 +291,7 @@ public class CoolSuppliesFeatureOrderController {
 		order.payOrderWithPenalty();
 		order.setAuthorizationCode(authCode);
 		order.setPenaltyAuthorizationCode(code);
+		CoolSuppliesPersistence.save();
 		return null;
 	}
 
@@ -280,39 +299,63 @@ public class CoolSuppliesFeatureOrderController {
 	 * Processes payment for an order with the specified order number and
 	 * authorization code.
 	 * 
-	 * @author Clementine Ruiz
-	 * 
 	 * @param orderNumber       The unique number identifying the order to be paid.
 	 * @param authorizationCode The authorization Code required to complete the
 	 *                          purchase.
 	 * 
 	 * @return A message indicating the result of the payment attempt. An empty
 	 *         message if attempt is successful.
+	 *         
+	 * @author Clementine Ruiz
 	 */
-	public static String payForOrder(int orderNumber, int authorizationCode) {
+	public static String payForOrder(int orderNumber, String authorizationCode) {
 		Order order = Order.getWithNumber(orderNumber); // Get our order
-
+		
 		// Non existent order number
 		if (order == null) {
 			return "Order " + orderNumber + " does not exist";
 		}
 		
 		// Wrong input
-		if (Integer.parseInt(order.getAuthorizationCode()) != authorizationCode) {
+		if (authorizationCode == "") {
 			return "Authorization code is invalid";
 		}
 
 		// Wrong State
 		String status = order.getStatus().name();
-		if (!status.equals("Started")) {
+		
+		if (status.equals("Paid")) {
+			return "The order is already paid";
+		}
+		
+		if (!status.equals("Started")) { // if status is not Paid or Started
 			return "Cannot pay for a " + camelCaseToLowerWithSpaces(status) + " order";
 		}
 		
+		if (order.numberOfOrderItems() == 0) {
+			return "Order "+ orderNumber +" has no items";
+		}
+		
 		order.payForOrder();
+		CoolSuppliesPersistence.save();
 		return "";
 	}
 
 	/**
+	 * This method allows the user to cancel an order if it is in a cancellable state
+	 * (either "Started" or "Paid"). If the cancellation is successful, the order is
+	 * deleted from the system.
+	 *
+	 * @param orderNumber The unique identifier of the order that will be canceled.
+	 *                    The order must exist in the system.
+	 * @return An empty string if the order was successfully canceled. Otherwise,
+	 *         returns a message indicating why the order could not be canceled,
+	 *         such as if the order does not exist or is in a non-cancellable state.
+	 *
+	 *
+	 * This method will only cancel orders that are either in the "Started" or "Paid"
+	 * status. If the status is different, an error message will be returned.
+	 *
 	 * @author Clara Stirling
 	 */
 	public static String cancelOrder(int orderNumber) {
@@ -324,16 +367,14 @@ public class CoolSuppliesFeatureOrderController {
 
 		// Check if the order is in a cancellable state
 		String status = order.getStatus().name();
-		if (!status.equals("Started")) {
+		if (!(status.equals("Started") || status.equals("Paid"))) {
 			return String.format("Cannot cancel a %s order", camelCaseToLowerWithSpaces(status));
 		}
 
-		for (OrderItem orderItem : order.getOrderItems()) {
-			orderItem.delete(); // Assuming OrderItem has a delete method
-		}
 
 		// Now you can delete the order itself
 		order.delete(); // Assuming Order has a delete method
+		CoolSuppliesPersistence.save();
 
 		return "";
 	}
@@ -502,6 +543,7 @@ public class CoolSuppliesFeatureOrderController {
 		
 
 		order.pickupOrder();
+		CoolSuppliesPersistence.save();
 
 		return "";
 		
@@ -562,6 +604,7 @@ public class CoolSuppliesFeatureOrderController {
 			return "The school year has already been started";
 		}
 
+		CoolSuppliesPersistence.save();
 		return "";
 	}
 

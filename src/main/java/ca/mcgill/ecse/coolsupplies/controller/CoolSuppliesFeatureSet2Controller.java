@@ -7,6 +7,7 @@ import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Grade;
 
 import ca.mcgill.ecse.coolsupplies.model.Student;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureSet2Controller {
 
@@ -36,6 +37,7 @@ public class CoolSuppliesFeatureSet2Controller {
         } catch (RuntimeException e) {
             return e.getMessage();
         }
+        CoolSuppliesPersistence.save();
         return "";
     }
 
@@ -69,6 +71,7 @@ public class CoolSuppliesFeatureSet2Controller {
             return e.getMessage();
         }
 
+        CoolSuppliesPersistence.save();
         return "";
     }
 
@@ -85,6 +88,7 @@ public class CoolSuppliesFeatureSet2Controller {
             return e.getMessage();
         }
 
+        CoolSuppliesPersistence.save();
         return "";
     }
 
