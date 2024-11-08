@@ -232,7 +232,7 @@ public class CoolSuppliesFeatureOrderController {
 		// Retrieve the item by its name
 		InventoryItem item = InventoryItem.getWithName(itemName);
 		if (item == null) {
-			return "Item " + itemName + " does not exist";
+			return "Item " + itemName + " does not exist.";
 		}
 	
 		// Find the OrderItem corresponding to the item
@@ -246,7 +246,7 @@ public class CoolSuppliesFeatureOrderController {
 	
 		// Check if the item exists in the order
 		if (orderItem == null) {
-			return "Item " + itemName + " does not exist in order " + orderNumber;
+			return "Item " + itemName + " does not exist in the order " + orderNumber + ".";
 		}
 	
 		// Delete the OrderItem
@@ -357,6 +357,7 @@ public class CoolSuppliesFeatureOrderController {
 		
 		try {
 			order.payForOrder();
+			order.setAuthorizationCode(authorizationCode);
 			CoolSuppliesPersistence.save();
 		} catch (RuntimeException e) {
 			return e.getMessage();
