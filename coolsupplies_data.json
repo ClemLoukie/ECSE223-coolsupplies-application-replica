@@ -1,151 +1,10 @@
 {
   "CoolSupplies": {
     "students": [
-      {
-        "Student": [
-          {
-            "name": "Maxime",
-            "coolSupplies": {
-              "@reference": "../../.."
-            },
-            "parent": {
-              "email": "joelouis@gmailcom",
-              "password": "1234pass",
-              "canSetEmail": false,
-              "name": "david",
-              "phoneNumber": 1902,
-              "students": [
-                {
-                  "Student": {
-                    "@reference": "../../.."
-                  }
-                }
-              ],
-              "coolSupplies": {
-                "@reference": "../../../.."
-              },
-              "orders": [
-                ""
-              ]
-            },
-            "orders": [
-              ""
-            ],
-            "grade": {
-              "level": "Grade 1",
-              "students": [
-                {
-                  "Student": {
-                    "@reference": "../../.."
-                  }
-                }
-              ],
-              "coolSupplies": {
-                "@reference": "../../../.."
-              }
-            }
-          },
-          {
-            "name": "Maxim",
-            "coolSupplies": {
-              "@reference": "../../.."
-            },
-            "parent": {
-              "email": "brolouis@gmailcom",
-              "password": "12345pass",
-              "canSetEmail": false,
-              "name": "bonhomme",
-              "phoneNumber": 1902,
-              "students": [
-                {
-                  "Student": {
-                    "@reference": "../../.."
-                  }
-                }
-              ],
-              "coolSupplies": {
-                "@reference": "../../../.."
-              },
-              "orders": [
-                ""
-              ]
-            },
-            "orders": [
-              ""
-            ],
-            "grade": {
-              "level": "Grade 2",
-              "students": [
-                {
-                  "Student": {
-                    "@reference": "../../.."
-                  }
-                }
-              ],
-              "coolSupplies": {
-                "@reference": "../../../.."
-              }
-            }
-          },
-          {
-            "name": "LoganTheWizardProgrammer",
-            "coolSupplies": {
-              "@reference": "../../.."
-            },
-            "parent": {
-              "email": "boyolouis@gmailcom",
-              "password": "123455pass",
-              "canSetEmail": false,
-              "name": "IanIsLookingAtThisRightNow",
-              "phoneNumber": 1989,
-              "students": [
-                {
-                  "Student": {
-                    "@reference": "../../.."
-                  }
-                }
-              ],
-              "coolSupplies": {
-                "@reference": "../../../.."
-              },
-              "orders": [
-                ""
-              ]
-            },
-            "orders": [
-              ""
-            ],
-            "grade": {
-              "level": "Grade 3",
-              "students": [
-                {
-                  "Student": {
-                    "@reference": "../../.."
-                  }
-                }
-              ],
-              "coolSupplies": {
-                "@reference": "../../../.."
-              }
-            }
-          }
-        ]
-      }
+      ""
     ],
     "parents": [
-      {
-        "Parent": [
-          {
-            "@reference": "../../students/Student/parent"
-          },
-          {
-            "@reference": "../../students/Student[2]/parent"
-          },
-          {
-            "@reference": "../../students/Student[3]/parent"
-          }
-        ]
-      }
+      ""
     ],
     "items": [
       ""
@@ -163,19 +22,7 @@
       ""
     ],
     "grades": [
-      {
-        "Grade": [
-          {
-            "@reference": "../../students/Student/grade"
-          },
-          {
-            "@reference": "../../students/Student[2]/grade"
-          },
-          {
-            "@reference": "../../students/Student[3]/grade"
-          }
-        ]
-      }
+      ""
     ]
   }
 }
