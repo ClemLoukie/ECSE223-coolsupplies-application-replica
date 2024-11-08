@@ -386,20 +386,16 @@ public class OrderStepDefinitions {
 	 */
 	@Then("the order {string} shall contain {string} item")
 	public void the_order_shall_contain_item(String string, String string2) {
-		// Write code here that turns the phrase above into concrete actions
-		Order order = (Order) Order.getWithNumber(Integer.valueOf(string));
+	  int orderNumber = Integer.parseInt(string);
+    int expectedItemCount = Integer.parseInt(string2);
 
-		Assert.assertNotNull(order);
+    Order order = Order.getWithNumber(orderNumber);
+    assertNotNull(order, "Order with number " + orderNumber + " should exist.");
 
-		boolean itemFound = false;
-		for (OrderItem orderItem : order.getOrderItems()) {
-			if (orderItem.getItem().getName().equals(string2)) {
-				itemFound = true;
-				break;
-			}
-		}
+    int actualItemCount = order.numberOfOrderItems();
 
-		Assert.assertTrue(itemFound);
+    assertEquals(expectedItemCount, actualItemCount,
+        "Order " + orderNumber + " should contain " + expectedItemCount + " item.");
 	}
 
 	/**
