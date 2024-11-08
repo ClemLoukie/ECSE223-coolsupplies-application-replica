@@ -8,6 +8,7 @@ import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Order;
 import ca.mcgill.ecse.coolsupplies.model.Parent;
 import ca.mcgill.ecse.coolsupplies.model.Student;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 /**
  * Controller for handling feature set 1 operations related to the CoolSupplies
@@ -45,7 +46,12 @@ public class CoolSuppliesFeatureSet1Controller {
 		}
 
 		// Set updated password
-		coolSupplies.getAdmin().setPassword(password);
+		try {
+			coolSupplies.getAdmin().setPassword(password);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -108,8 +114,13 @@ public class CoolSuppliesFeatureSet1Controller {
 		}
 
 		// Add parent to coolsupplies list of parents
-		Parent newParent = new Parent(email, password, name, phoneNumber, coolSupplies);
-		coolSupplies.addParent(newParent);
+		try {
+			Parent newParent = new Parent(email, password, name, phoneNumber, coolSupplies);
+			coolSupplies.addParent(newParent);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -153,9 +164,14 @@ public class CoolSuppliesFeatureSet1Controller {
 		}
 
 		// Update parents attributes
-		parentUser.setPassword(newPassword);
-		parentUser.setName(newName);
-		parentUser.setPhoneNumber(newPhoneNumber);
+		try {
+			parentUser.setPassword(newPassword);
+			parentUser.setName(newName);
+			parentUser.setPhoneNumber(newPhoneNumber);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -177,8 +193,13 @@ public class CoolSuppliesFeatureSet1Controller {
 			return "The parent does not exist.";
 		}
 		
-		parentUser.delete();
-		
+		try {
+			parentUser.delete();
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
+
 		return "";
 	}
 

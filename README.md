@@ -18,3 +18,8 @@ For more information about the CoolSupplies application, please consult the [wik
 | Panayiotis Saropoulos | Spathi24 |
 | Logan Ma | lma73 |
 | Clara Stirling | clara-coding |
+
+
+This fixed the Umple
+$ ./gradlew clean
+$ ./gradlew build

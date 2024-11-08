@@ -1,11 +1,13 @@
 package ca.mcgill.ecse.coolsupplies.controller;
 
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication.getCoolSupplies;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
@@ -24,8 +26,7 @@ import ca.mcgill.ecse.coolsupplies.model.InventoryItem;
 import ca.mcgill.ecse.coolsupplies.model.OrderItem;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
-
-import static ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication.getCoolSupplies;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureOrderController {
 
@@ -71,8 +72,13 @@ public class CoolSuppliesFeatureOrderController {
 			return "Student " + studentName + " is not a child of the parent " + order.getParent().getEmail() + ".";
 		}
 
-		order.setStudent(student);
-		order.setLevel(purchaseLevel);
+		try {
+			order.setStudent(student);
+			order.setLevel(purchaseLevel);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 
 		return "";
 	}
@@ -129,9 +135,13 @@ public class CoolSuppliesFeatureOrderController {
 														// instance
 
 		// Step 7: Create and add the new OrderItem
-		OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
-		order.addOrderItem(newOrderItem);
-
+		try {
+			OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
+			order.addOrderItem(newOrderItem);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -178,7 +188,12 @@ public class CoolSuppliesFeatureOrderController {
 		// Search for the OrderItem corresponding with the given itemName
 		for (OrderItem orderItem : order.getOrderItems()) {
 			if (orderItem.getItem() == inventoryItem) {
-				orderItem.setQuantity(newQuantity);
+				try {
+					orderItem.setQuantity(newQuantity);
+					CoolSuppliesPersistence.save();
+				} catch (RuntimeException e) {
+					return e.getMessage();
+				}
 				return "";
 			}
 		}
@@ -235,7 +250,12 @@ public class CoolSuppliesFeatureOrderController {
 		}
 	
 		// Delete the OrderItem
-		orderItem.delete();
+		try {
+			orderItem.delete();
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 	
 		return "";
 	}
@@ -283,9 +303,14 @@ public class CoolSuppliesFeatureOrderController {
 		}
 
 		// Paying for the order
-		order.payOrderWithPenalty();
-		order.setAuthorizationCode(authCode);
-		order.setPenaltyAuthorizationCode(code);
+		try {
+			order.payOrderWithPenalty();
+			order.setAuthorizationCode(authCode);
+			order.setPenaltyAuthorizationCode(code);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return null;
 	}
 
@@ -330,8 +355,12 @@ public class CoolSuppliesFeatureOrderController {
 			return "Order "+ orderNumber +" has no items";
 		}
 		
-		order.payForOrder();
-		order.setAuthorizationCode(authorizationCode);
+		try {
+			order.payForOrder();
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -367,7 +396,12 @@ public class CoolSuppliesFeatureOrderController {
 
 
 		// Now you can delete the order itself
-		order.delete();
+		try {
+			order.delete(); // Assuming Order has a delete method
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 
 		return "";
 	}
@@ -536,6 +570,7 @@ public class CoolSuppliesFeatureOrderController {
 		
 
 		order.pickupOrder();
+		CoolSuppliesPersistence.save();
 
 		return "";
 		
@@ -596,6 +631,7 @@ public class CoolSuppliesFeatureOrderController {
 			return "The school year has already been started";
 		}
 
+		CoolSuppliesPersistence.save();
 		return "";
 	}
 

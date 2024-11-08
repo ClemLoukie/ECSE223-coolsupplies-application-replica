@@ -5,6 +5,7 @@ import java.util.List;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Item;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureSet3Controller {
 
@@ -28,7 +29,8 @@ public class CoolSuppliesFeatureSet3Controller {
     try {
       Item newItem = new Item(name, price, coolSupplies);
       coolSupplies.addItem(newItem);
-    } catch (IllegalArgumentException e) {
+      CoolSuppliesPersistence.save();
+    } catch (Exception e) {
       return e.getMessage();
     }
 
@@ -57,7 +59,8 @@ public class CoolSuppliesFeatureSet3Controller {
     try {
       item.setName(newName);
       item.setPrice(newPrice);
-    } catch (IllegalArgumentException e) {
+      CoolSuppliesPersistence.save();
+    } catch (Exception e) {
       return e.getMessage();
     }
 
@@ -73,7 +76,8 @@ public class CoolSuppliesFeatureSet3Controller {
 
     try {
       item.delete();
-    } catch (IllegalArgumentException e) {
+      CoolSuppliesPersistence.save();
+    } catch (Exception e) {
       return e.getMessage();
     }
 

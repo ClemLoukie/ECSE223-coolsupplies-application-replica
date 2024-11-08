@@ -8,6 +8,7 @@ import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.GradeBundle;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem;
 import ca.mcgill.ecse.coolsupplies.model.Item;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureSet5Controller {
 
@@ -51,6 +52,7 @@ public class CoolSuppliesFeatureSet5Controller {
       }
 
       new BundleItem(quantity, purchaseLevel, CoolSuppliesApplication.getCoolSupplies(), gradeBundle, item);
+      CoolSuppliesPersistence.save();
 
     } catch (Exception e) {
       return e.getMessage();
@@ -96,11 +98,13 @@ public class CoolSuppliesFeatureSet5Controller {
 
       bundleItemToUpdate.setQuantity(newQuantity);
       bundleItemToUpdate.setLevel(newPurchaseLevel);
+      CoolSuppliesPersistence.save();
 
     } catch (Exception e) {
       return e.getMessage();
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 
@@ -127,11 +131,13 @@ public class CoolSuppliesFeatureSet5Controller {
       }
 
       bundleItemToDelete.delete();
+      CoolSuppliesPersistence.save();
 
     } catch (Exception e) {
       return e.getMessage();
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 

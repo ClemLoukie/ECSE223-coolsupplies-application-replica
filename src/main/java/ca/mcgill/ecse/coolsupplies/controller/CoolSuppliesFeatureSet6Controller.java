@@ -9,6 +9,7 @@ import ca.mcgill.ecse.coolsupplies.model.Parent;
 import ca.mcgill.ecse.coolsupplies.model.Student;
 import ca.mcgill.ecse.coolsupplies.model.Order;
 import ca.mcgill.ecse.coolsupplies.model.BundleItem;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureSet6Controller {
 
@@ -25,7 +26,12 @@ public class CoolSuppliesFeatureSet6Controller {
       return "The student does not exist.";
     }
 
-    parent.addStudent(student);
+    try {
+      parent.addStudent(student);
+      CoolSuppliesPersistence.save();
+    } catch (Exception e) {
+      return e.getMessage();
+    }
 
     return "";
   }
@@ -47,10 +53,11 @@ public class CoolSuppliesFeatureSet6Controller {
       
       // Remove the specified student
       parent.removeStudent(studentToDelete);
-
+      CoolSuppliesPersistence.save();
     } catch (RuntimeException e) {
       return e.getMessage();
     }
+
     return "";
   }
 
@@ -122,6 +129,7 @@ public class CoolSuppliesFeatureSet6Controller {
       return "The number must be unique.";
     }
 
+    CoolSuppliesPersistence.save();
     return "";
   }
 

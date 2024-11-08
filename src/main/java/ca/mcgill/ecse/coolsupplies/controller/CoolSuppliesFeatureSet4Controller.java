@@ -7,6 +7,7 @@ import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Grade;
 import ca.mcgill.ecse.coolsupplies.model.GradeBundle;
+import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 
 public class CoolSuppliesFeatureSet4Controller {
 
@@ -51,9 +52,11 @@ public class CoolSuppliesFeatureSet4Controller {
       GradeBundle newBundle = new GradeBundle(name, discount, coolSupplies, grade);
       grade.setBundle(newBundle);
       coolSupplies.addBundle(newBundle);
+      CoolSuppliesPersistence.save();
     } catch (RuntimeException e) {
       return e.getMessage();
     }
+
     return "";
   }
 
@@ -99,9 +102,11 @@ public class CoolSuppliesFeatureSet4Controller {
       bundle.setName(newName);
       bundle.setDiscount(newDiscount);
       newGrade.setBundle(bundle);
+      CoolSuppliesPersistence.save();
     } catch (RuntimeException e) {
       return e.getMessage();
     }
+
     return "";
   }
 
@@ -120,9 +125,11 @@ public class CoolSuppliesFeatureSet4Controller {
         bundle.delete();
       }
 
+      CoolSuppliesPersistence.save();
     } catch (RuntimeException e) {
       return e.getMessage();
     }
+
     return "";
   }
 
