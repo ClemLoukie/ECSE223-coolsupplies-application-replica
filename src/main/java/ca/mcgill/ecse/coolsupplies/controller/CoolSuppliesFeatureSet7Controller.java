@@ -31,11 +31,11 @@ public class CoolSuppliesFeatureSet7Controller {
       CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
       newGrade = new Grade(level, coolSupplies);
       coolSupplies.addGrade(newGrade);
+      CoolSuppliesPersistence.save();
 
     } catch (RuntimeException e) {
       return e.getMessage();
     }
-		CoolSuppliesPersistence.save();
     return "";
   }
 
@@ -60,6 +60,7 @@ public class CoolSuppliesFeatureSet7Controller {
       }
 
       grade.setLevel(newLevel);
+      CoolSuppliesPersistence.save();
     } catch (RuntimeException e) {
       return e.getMessage();
     }
@@ -91,11 +92,12 @@ public class CoolSuppliesFeatureSet7Controller {
       CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies(); // Retrieve app
       coolSupplies.removeGrade(grade);
       grade.delete();
+      CoolSuppliesPersistence.save();
 
     } catch (RuntimeException e) {
       return e.getMessage();
     }
-		CoolSuppliesPersistence.save();
+
     return "";
   }
 

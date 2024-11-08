@@ -46,8 +46,12 @@ public class CoolSuppliesFeatureSet1Controller {
 		}
 
 		// Set updated password
-		coolSupplies.getAdmin().setPassword(password);
-		CoolSuppliesPersistence.save();
+		try {
+			coolSupplies.getAdmin().setPassword(password);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -110,9 +114,13 @@ public class CoolSuppliesFeatureSet1Controller {
 		}
 
 		// Add parent to coolsupplies list of parents
-		Parent newParent = new Parent(email, password, name, phoneNumber, coolSupplies);
-		coolSupplies.addParent(newParent);
-		CoolSuppliesPersistence.save();
+		try {
+			Parent newParent = new Parent(email, password, name, phoneNumber, coolSupplies);
+			coolSupplies.addParent(newParent);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -156,10 +164,14 @@ public class CoolSuppliesFeatureSet1Controller {
 		}
 
 		// Update parents attributes
-		parentUser.setPassword(newPassword);
-		parentUser.setName(newName);
-		parentUser.setPhoneNumber(newPhoneNumber);
-		CoolSuppliesPersistence.save();
+		try {
+			parentUser.setPassword(newPassword);
+			parentUser.setName(newName);
+			parentUser.setPhoneNumber(newPhoneNumber);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -181,8 +193,12 @@ public class CoolSuppliesFeatureSet1Controller {
 			return "The parent does not exist.";
 		}
 		
-		parentUser.delete();
-		CoolSuppliesPersistence.save();
+		try {
+			parentUser.delete();
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 
 		return "";
 	}

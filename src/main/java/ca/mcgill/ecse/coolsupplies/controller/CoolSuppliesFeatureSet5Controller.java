@@ -52,12 +52,12 @@ public class CoolSuppliesFeatureSet5Controller {
       }
 
       new BundleItem(quantity, purchaseLevel, CoolSuppliesApplication.getCoolSupplies(), gradeBundle, item);
+      CoolSuppliesPersistence.save();
 
     } catch (Exception e) {
       return e.getMessage();
     }
 
-    CoolSuppliesPersistence.save();
     return "";
   }
 
@@ -98,6 +98,7 @@ public class CoolSuppliesFeatureSet5Controller {
 
       bundleItemToUpdate.setQuantity(newQuantity);
       bundleItemToUpdate.setLevel(newPurchaseLevel);
+      CoolSuppliesPersistence.save();
 
     } catch (Exception e) {
       return e.getMessage();
@@ -130,6 +131,7 @@ public class CoolSuppliesFeatureSet5Controller {
       }
 
       bundleItemToDelete.delete();
+      CoolSuppliesPersistence.save();
 
     } catch (Exception e) {
       return e.getMessage();

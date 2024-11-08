@@ -72,9 +72,13 @@ public class CoolSuppliesFeatureOrderController {
 			return "Student " + studentName + " is not a child of the parent " + order.getParent().getEmail() + ".";
 		}
 
-		order.setStudent(student);
-		order.setLevel(purchaseLevel);
-		CoolSuppliesPersistence.save();
+		try {
+			order.setStudent(student);
+			order.setLevel(purchaseLevel);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 
 		return "";
 	}
@@ -131,10 +135,13 @@ public class CoolSuppliesFeatureOrderController {
 														// instance
 
 		// Step 7: Create and add the new OrderItem
-		OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
-		order.addOrderItem(newOrderItem);
-		CoolSuppliesPersistence.save();
-
+		try {
+			OrderItem newOrderItem = new OrderItem(quantity, coolSupplies, order, item);
+			order.addOrderItem(newOrderItem);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -181,8 +188,12 @@ public class CoolSuppliesFeatureOrderController {
 		// Search for the OrderItem corresponding with the given itemName
 		for (OrderItem orderItem : order.getOrderItems()) {
 			if (orderItem.getItem() == inventoryItem) {
-				orderItem.setQuantity(newQuantity);
-				CoolSuppliesPersistence.save();
+				try {
+					orderItem.setQuantity(newQuantity);
+					CoolSuppliesPersistence.save();
+				} catch (RuntimeException e) {
+					return e.getMessage();
+				}
 				return "";
 			}
 		}
@@ -239,8 +250,12 @@ public class CoolSuppliesFeatureOrderController {
 		}
 	
 		// Delete the OrderItem
-		orderItem.delete();
-		CoolSuppliesPersistence.save();
+		try {
+			orderItem.delete();
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 	
 		return "";
 	}
@@ -288,10 +303,14 @@ public class CoolSuppliesFeatureOrderController {
 		}
 
 		// Paying for the order
-		order.payOrderWithPenalty();
-		order.setAuthorizationCode(authCode);
-		order.setPenaltyAuthorizationCode(code);
-		CoolSuppliesPersistence.save();
+		try {
+			order.payOrderWithPenalty();
+			order.setAuthorizationCode(authCode);
+			order.setPenaltyAuthorizationCode(code);
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return null;
 	}
 
@@ -336,8 +355,12 @@ public class CoolSuppliesFeatureOrderController {
 			return "Order "+ orderNumber +" has no items";
 		}
 		
-		order.payForOrder();
-		CoolSuppliesPersistence.save();
+		try {
+			order.payForOrder();
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 		return "";
 	}
 
@@ -373,8 +396,12 @@ public class CoolSuppliesFeatureOrderController {
 
 
 		// Now you can delete the order itself
-		order.delete(); // Assuming Order has a delete method
-		CoolSuppliesPersistence.save();
+		try {
+			order.delete(); // Assuming Order has a delete method
+			CoolSuppliesPersistence.save();
+		} catch (RuntimeException e) {
+			return e.getMessage();
+		}
 
 		return "";
 	}

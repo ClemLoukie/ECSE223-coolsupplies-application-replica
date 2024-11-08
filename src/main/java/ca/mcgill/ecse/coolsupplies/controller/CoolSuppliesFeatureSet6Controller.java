@@ -26,8 +26,12 @@ public class CoolSuppliesFeatureSet6Controller {
       return "The student does not exist.";
     }
 
-    parent.addStudent(student);
-    CoolSuppliesPersistence.save();
+    try {
+      parent.addStudent(student);
+      CoolSuppliesPersistence.save();
+    } catch (Exception e) {
+      return e.getMessage();
+    }
 
     return "";
   }
@@ -49,11 +53,11 @@ public class CoolSuppliesFeatureSet6Controller {
       
       // Remove the specified student
       parent.removeStudent(studentToDelete);
-
+      CoolSuppliesPersistence.save();
     } catch (RuntimeException e) {
       return e.getMessage();
     }
-    CoolSuppliesPersistence.save();
+
     return "";
   }
 
