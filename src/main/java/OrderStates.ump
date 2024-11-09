@@ -1,28 +1,468 @@
-namespace ca.mcgill.ecse.coolsupplies.model;
-
 class Order {
 
+  // State machine
   Status {
 
     Started {
-      payForOrder() -> Paid;
-      startSchoolYear() -> Penalized;
+      // Attempts to pay for an order; rejects if authorization code is invalid
+      payForOrder(String authCode, Boolean forcePay) [
+        !isValidAuthCode(authCode)
+      ] / {
+        rejectAuthCode(authCode);
+      }
+      -> Started;
+      
+      // Attempts to pay for an order; rejects if there are no items and forcePay is false
+      payForOrder(String authCode, Boolean forcePay) [
+        !isGreaterThanZero(this.getOrderItems().size()) && !forcePay
+      ] / {
+        rejectOrder(this.getNumber());
+      }
+      -> Started;
+      
+      // Successfully pays for an order if authorization code is valid and there are items, or forcePay is true
+      payForOrder(String authCode, Boolean forcePay) [
+        (isValidAuthCode(authCode) && isGreaterThanZero(this.getOrderItems().size())) || forcePay
+      ] / {
+        doPayForOrder(authCode);
+      }
+      -> Paid;
+      
+      // Rejects paying a penalty for an order that is only started
+      payOrderWithPenalty(String penaltyCode, String authCode) / {
+        rejectPenalty("started");
+      }
+      -> Started;
+      
+      // Rejects picking up an order that is only started
+      pickupOrder() / {
+        rejectPickup("started");
+      }
+      -> Started;
+      
+      // Starts the school year; moves the order to the Penalized state
+      startSchoolYear() / {
+        doStartSchoolYear();
+      }
+      -> Penalized;
+      
+      // Updates the order with a new student if the student is a child of the order's parent; rejects otherwise
+      updateOrder(PurchaseLevel purchaseLevel, Student student) [
+        !isChildOfParent(student)
+      ] / {
+        rejectStudent(student.getName(), this.getParent().getEmail());
+      }
+      -> Started;
+      
+      // Successfully updates the order if the student is a child of the parent
+      updateOrder(PurchaseLevel purchaseLevel, Student student) [
+        isChildOfParent(student)
+      ] / {
+        doUpdateOrder(purchaseLevel, student);
+      }
+      -> Started;
+      
+      // Adds an item to the order if quantity is greater than zero; rejects otherwise
+      addItemToOrder(InventoryItem item, int quantity) [
+        !isGreaterThanZero(quantity)
+      ] / {
+        rejectQuantity(quantity);
+      }
+      -> Started;
+      
+      // Successfully adds an item to the order
+      addItemToOrder(InventoryItem item, int quantity) [
+        isGreaterThanZero(quantity)
+      ] / {
+        doAddItemToOrder(item, quantity);
+      }
+      -> Started;
+      
+      // Updates the quantity of an item if the new quantity is greater than zero; rejects otherwise
+      updateQuantityOfItemInOrder(OrderItem orderItem, int newQuantity) [
+        !isGreaterThanZero(newQuantity)
+      ] / {
+        rejectQuantity(newQuantity);
+      }
+      -> Started;
+      
+      // Successfully updates the quantity of an item in the order
+      updateQuantityOfItemInOrder(OrderItem orderItem, int newQuantity) [
+        isGreaterThanZero(newQuantity)
+      ] / {
+        doUpdateQuantityOfItemInOrder(orderItem, newQuantity);
+      }
+      -> Started;
+      
+      // Deletes an item from the order
+      deleteItemFromOrder(OrderItem orderItem) / {
+        doDeleteItemFromOrder(orderItem);
+      }
+      -> Started;
     }
 
     Paid {
-      startSchoolYear()-> Prepared;
+      // Rejects paying for an order that is already paid
+      payForOrder(String authCode, Boolean forcePay) / {
+        rejectPay("paid");
+      }
+      -> Paid;
+      
+      // Rejects paying a penalty for an order that is already paid
+      payOrderWithPenalty(String penaltyCode, String authCode) / {
+        rejectPenalty("paid");
+      }
+      -> Paid;
+      
+      // Rejects picking up an order that is already paid but not picked up
+      pickupOrder() / {
+        rejectPickup("paid");
+      }
+      -> Paid;
+      
+      // Starts the school year; moves the order to the Prepared state
+      startSchoolYear() / {
+        doStartSchoolYear();
+      }
+      -> Prepared;
+      
+      // Rejects updating an order that has already been paid
+      updateOrder(PurchaseLevel purchaseLevel, Student student) / {
+        rejectUpdate("paid");
+      }
+      -> Paid;
+      
+      // Rejects adding items to an already-paid order
+      addItemToOrder(InventoryItem item, int quantity) / {
+        rejectAddItem("paid");
+      }
+      -> Paid;
+      
+      // Rejects updating items in an already-paid order
+      updateQuantityOfItemInOrder(OrderItem orderItem, int newQuantity) / {
+        rejectUpdateItem("paid");
+      }
+      -> Paid;
+      
+      // Rejects deleting items from an already-paid order
+      deleteItemFromOrder(OrderItem orderItem) / {
+        rejectDeleteItem("paid");
+      }
+      -> Paid;
     }
 
     Penalized {
-      payOrderWithPenalty()-> Prepared;
+      // Rejects paying for an order that is penalized without penalty code
+      payForOrder(String authCode, Boolean forcePay) / {
+        rejectPay("penalized");
+      }
+      -> Penalized;
 
+      // Attempts to pay a penalty; rejects if penalty code is invalid
+      payOrderWithPenalty(String penaltyCode, String authCode) [
+        !isValidPenaltyCode(penaltyCode)
+      ] / {
+        rejectPenaltyAuthCode(penaltyCode);
+      }
+      -> Penalized;
+      
+      // Attempts to pay a penalty; rejects if authorization code is invalid
+      payOrderWithPenalty(String penaltyCode, String authCode) [
+        !isValidAuthCode(authCode)
+      ] / {
+        rejectAuthCode(authCode);
+      }
+      -> Penalized;
+      
+      // Successfully pays an order with penalty if both codes are valid
+      payOrderWithPenalty(String penaltyCode, String authCode) [
+        isValidPenaltyCode(penaltyCode) && isValidAuthCode(authCode)
+      ] / {
+        doPayOrderWithPenalty(penaltyCode, authCode);
+      }
+      -> Prepared;
+      
+      // Rejects picking up a penalized order
+      pickupOrder() / {
+        rejectPickup("penalized");
+      }
+      -> Penalized;
+
+      // Rejects starting the school year for a penalized order
+      startSchoolYear() / {
+        rejectStartSchoolYear();
+      }
+      -> Penalized;
+
+      // Rejects updating a penalized order
+      updateOrder(PurchaseLevel purchaseLevel, Student student) / {
+        rejectUpdate("penalized");
+      }
+      -> Penalized;
+
+      // Rejects adding items to a penalized order
+      addItemToOrder(InventoryItem item, int quantity) / {
+        rejectAddItem("penalized");
+      }
+      -> Penalized;
+
+      // Rejects updating item quantities in a penalized order
+      updateQuantityOfItemInOrder(OrderItem orderItem, int newQuantity) / {
+        rejectUpdateItem("penalized");
+      }
+      -> Penalized;
+
+      // Rejects deleting items from a penalized order
+      deleteItemFromOrder(OrderItem orderItem) / {
+        rejectDeleteItem("penalized");
+      }
+      -> Penalized;
     }
 
     Prepared {
-      pickupOrder() -> PickedUp;
+      // Rejects paying for an order that is prepared but not yet picked up
+      payForOrder(String authCode, Boolean forcePay) / {
+        rejectPay("prepared");
+      }
+      -> Prepared;
+
+      // Rejects paying a penalty for a prepared order
+      payOrderWithPenalty(String penaltyCode, String authCode) / {
+        rejectPenalty("prepared");
+      }
+      -> Prepared;
+
+      // Allows picking up a prepared order, moving it to the PickedUp state
+      pickupOrder() / {
+        doPickupOrder();
+      }
+      -> PickedUp;
+
+      // Rejects starting the school year for an order that is already prepared
+      startSchoolYear() / {
+        rejectStartSchoolYear();
+      }
+      -> Prepared;
+
+      // Rejects updating a prepared order
+      updateOrder(PurchaseLevel purchaseLevel, Student student) / {
+        rejectUpdate("prepared");
+      }
+      -> Prepared;
+
+      // Rejects adding items to a prepared order
+      addItemToOrder(InventoryItem item, int quantity) / {
+        rejectAddItem("prepared");
+      }
+      -> Prepared;
+
+      // Rejects updating item quantities in a prepared order
+      updateQuantityOfItemInOrder(OrderItem orderItem, int newQuantity) / {
+        rejectUpdateItem("prepared");
+      }
+      -> Prepared;
+
+      // Rejects deleting items from a prepared order
+      deleteItemFromOrder(OrderItem orderItem) / {
+        rejectDeleteItem("prepared");
+      }
+      -> Prepared;
     }
 
-    PickedUp {}
+    PickedUp {
+      // Rejects paying for an order that is already picked up
+      payForOrder(String authCode, Boolean forcePay) / {
+        rejectPay("picked up");
+      }
+      -> PickedUp;
+
+      // Rejects paying a penalty for an order that is already picked up
+      payOrderWithPenalty(String penaltyCode, String authCode) / {
+        rejectPenalty("picked up");
+      }
+      -> PickedUp;
+
+      // Rejects picking up an order that has already been picked up
+      pickupOrder() / {
+        rejectPickup("picked up");
+      }
+      -> PickedUp;
+
+      // Rejects starting the school year for an order that is already picked up
+      startSchoolYear() / {
+        rejectStartSchoolYear();
+      }
+      -> PickedUp;
+
+      // Rejects updating an order that has already been picked up
+      updateOrder(PurchaseLevel purchaseLevel, Student student) / {
+        rejectUpdate("picked up");
+      }
+      -> PickedUp;
+
+      // Rejects adding items to an already picked-up order
+      addItemToOrder(InventoryItem item, int quantity) / {
+        rejectAddItem("picked up");
+      }
+      -> PickedUp;
+
+      // Rejects updating item quantities in an already picked-up order
+      updateQuantityOfItemInOrder(OrderItem orderItem, int newQuantity) / {
+        rejectUpdateItem("picked up");
+      }
+      -> PickedUp;
+
+      // Rejects deleting items from an already picked-up order
+      deleteItemFromOrder(OrderItem orderItem) / {
+        rejectDeleteItem("picked up");
+      }
+      -> PickedUp;
+    }
   }
-    
+  
+ // Transition Action Methods
+
+// Sets the authorization code for the order upon successful payment
+private void doPayForOrder(String authorizationCode) {
+  this.setAuthorizationCode(authorizationCode);
+}
+
+// Starts the school year, moving the order to the next appropriate state
+private void doStartSchoolYear() {
+  return;
+}
+
+// Updates the order with a specified purchase level and student
+private void doUpdateOrder(PurchaseLevel purchaseLevel, Student student) {
+  this.setStudent(student);
+  this.setLevel(purchaseLevel);
+}
+
+// Adds an item to the order with the specified quantity
+private void doAddItemToOrder(InventoryItem item, int quantity) {
+  getCoolSupplies().addOrderItem(quantity, this, item);
+}
+
+// Updates the quantity of an existing item in the order
+private void doUpdateQuantityOfItemInOrder(OrderItem orderItem, int newQuantity) {
+  orderItem.setQuantity(newQuantity);
+}
+
+// Deletes an item from the order
+private void doDeleteItemFromOrder(OrderItem orderItem) {
+  orderItem.delete();
+}
+
+// Sets both authorization and penalty authorization codes when paying with a penalty
+private void doPayOrderWithPenalty(String penaltyCode, String authCode) {
+  this.setAuthorizationCode(authCode);
+  this.setPenaltyAuthorizationCode(penaltyCode);
+}
+
+// Finalizes the order for pickup, transitioning it to the picked-up state
+private void doPickupOrder() {
+  return;
+}
+
+// Helper methods for guards
+
+// Validates if the penalty code is non-null and non-empty
+private Boolean isValidPenaltyCode(String code) {
+  return code != null && !code.equals("");
+}
+
+// Validates if the authorization code is non-null and non-empty
+private Boolean isValidAuthCode(String code) {
+  return code != null && !code.equals("");
+}
+
+// Checks if the specified student is a child of the parent associated with the order
+private Boolean isChildOfParent(Student student) {
+  if (student == null) {
+    return false;
+  } else {
+    return student.getParent().equals(this.getParent());
+  }
+}
+
+// Checks if the specified quantity is greater than zero
+private Boolean isGreaterThanZero(int quantity) {
+  return quantity > 0;
+}
+
+// Reject methods
+
+// Throws an exception if the authorization code is invalid
+private void rejectAuthCode(String authCode) {
+  throw new RuntimeException("Authorization code is invalid");
+}
+
+// Throws an exception if the penalty authorization code is invalid
+private void rejectPenaltyAuthCode(String authCode) {
+  throw new RuntimeException("Penalty authorization code is invalid");
+}
+
+// Throws an exception if the order has no items
+private void rejectOrder(int orderNumber) {
+  throw new RuntimeException("Order " + orderNumber + " has no items");
+}
+
+// Throws an exception if a penalty payment attempt is invalid for the order type
+private void rejectPenalty(String orderType) {
+  throw new RuntimeException("Cannot pay penalty for a " + orderType + " order");
+}
+
+// Throws an exception if an attempt to pick up the order is invalid
+private void rejectPickup(String orderType) {
+  if (orderType.equals("picked up")) {
+    throw new RuntimeException("The order is already picked up");
+  } else {
+    throw new RuntimeException("Cannot pickup a " + orderType + " order");
+  }
+}
+
+// Throws an exception if the student is not a child of the parent associated with the order
+private void rejectStudent(String studentName, String parentEmail) {
+  throw new RuntimeException("Student " + studentName + " is not a child of the parent " + parentEmail + ".");
+}
+
+// Throws an exception if the specified quantity is not greater than zero
+private void rejectQuantity(int quantity) {
+  throw new RuntimeException("Quantity must be greater than 0.");
+}
+
+// Throws an exception if a payment attempt is invalid for the order type
+private void rejectPay(String orderType) {
+  if (orderType.equals("paid")) {
+    throw new RuntimeException("The order is already paid");
+  } else {
+    throw new RuntimeException("Cannot pay for a " + orderType + " order");
+  }
+}
+
+// Throws an exception if an update attempt is invalid for the order type
+private void rejectUpdate(String orderType) {
+  throw new RuntimeException("Cannot update a " + orderType + " order");
+}
+
+// Throws an exception if adding items is invalid for the order type
+private void rejectAddItem(String orderType) {
+  throw new RuntimeException("Cannot add items to a " + orderType + " order");
+}
+
+// Throws an exception if updating items is invalid for the order type
+private void rejectUpdateItem(String orderType) {
+  throw new RuntimeException("Cannot update items in a " + orderType + " order");
+}
+
+// Throws an exception if deleting items is invalid for the order type
+private void rejectDeleteItem(String orderType) {
+  throw new RuntimeException("Cannot delete items from a " + orderType + " order");
+}
+
+// Throws an exception if attempting to start the school year on an already-started year
+private void rejectStartSchoolYear() {
+  throw new RuntimeException("The school year has already been started");
+}
+
 }
