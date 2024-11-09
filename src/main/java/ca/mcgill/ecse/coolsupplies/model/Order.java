@@ -7,7 +7,7 @@ import java.util.*;
 import java.sql.Date;
 
 // line 32 "../../../../../CoolSuppliesPersistence.ump"
-// line 3 "../../../../../OrderStates.ump"
+// line 1 "../../../../../OrderStates.ump"
 // line 42 "../../../../../CoolSupplies.ump"
 public class Order
 {
@@ -183,7 +183,7 @@ public class Order
       case Started:
         if (!(isValidAuthCode(authCode)))
         {
-        // line 12 "../../../../../OrderStates.ump"
+        // line 10 "../../../../../OrderStates.ump"
           rejectAuthCode(authCode);
           setStatus(Status.Started);
           wasEventProcessed = true;
@@ -191,7 +191,7 @@ public class Order
         }
         if (!(isGreaterThanZero(this.getOrderItems().size()))&&!forcePay)
         {
-        // line 20 "../../../../../OrderStates.ump"
+        // line 18 "../../../../../OrderStates.ump"
           rejectOrder(this.getNumber());
           setStatus(Status.Started);
           wasEventProcessed = true;
@@ -199,7 +199,7 @@ public class Order
         }
         if ((isValidAuthCode(authCode)&&isGreaterThanZero(this.getOrderItems().size()))||forcePay)
         {
-        // line 28 "../../../../../OrderStates.ump"
+        // line 26 "../../../../../OrderStates.ump"
           doPayForOrder(authCode);
           setStatus(Status.Paid);
           wasEventProcessed = true;
@@ -207,25 +207,25 @@ public class Order
         }
         break;
       case Paid:
-        // line 108 "../../../../../OrderStates.ump"
+        // line 106 "../../../../../OrderStates.ump"
         rejectPay("paid");
         setStatus(Status.Paid);
         wasEventProcessed = true;
         break;
       case Penalized:
-        // line 158 "../../../../../OrderStates.ump"
+        // line 156 "../../../../../OrderStates.ump"
         rejectPay("penalized");
         setStatus(Status.Penalized);
         wasEventProcessed = true;
         break;
       case Prepared:
-        // line 226 "../../../../../OrderStates.ump"
+        // line 224 "../../../../../OrderStates.ump"
         rejectPay("prepared");
         setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       case PickedUp:
-        // line 276 "../../../../../OrderStates.ump"
+        // line 274 "../../../../../OrderStates.ump"
         rejectPay("picked up");
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
@@ -245,13 +245,13 @@ public class Order
     switch (aStatus)
     {
       case Started:
-        // line 34 "../../../../../OrderStates.ump"
+        // line 32 "../../../../../OrderStates.ump"
         rejectPenalty("started");
         setStatus(Status.Started);
         wasEventProcessed = true;
         break;
       case Paid:
-        // line 114 "../../../../../OrderStates.ump"
+        // line 112 "../../../../../OrderStates.ump"
         rejectPenalty("paid");
         setStatus(Status.Paid);
         wasEventProcessed = true;
@@ -259,7 +259,7 @@ public class Order
       case Penalized:
         if (!(isValidPenaltyCode(penaltyCode)))
         {
-        // line 166 "../../../../../OrderStates.ump"
+        // line 164 "../../../../../OrderStates.ump"
           rejectPenaltyAuthCode(penaltyCode);
           setStatus(Status.Penalized);
           wasEventProcessed = true;
@@ -267,7 +267,7 @@ public class Order
         }
         if (!(isValidAuthCode(authCode)))
         {
-        // line 174 "../../../../../OrderStates.ump"
+        // line 172 "../../../../../OrderStates.ump"
           rejectAuthCode(authCode);
           setStatus(Status.Penalized);
           wasEventProcessed = true;
@@ -275,7 +275,7 @@ public class Order
         }
         if (isValidPenaltyCode(penaltyCode)&&isValidAuthCode(authCode))
         {
-        // line 182 "../../../../../OrderStates.ump"
+        // line 180 "../../../../../OrderStates.ump"
           doPayOrderWithPenalty(penaltyCode, authCode);
           setStatus(Status.Prepared);
           wasEventProcessed = true;
@@ -283,13 +283,13 @@ public class Order
         }
         break;
       case Prepared:
-        // line 232 "../../../../../OrderStates.ump"
+        // line 230 "../../../../../OrderStates.ump"
         rejectPenalty("prepared");
         setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       case PickedUp:
-        // line 282 "../../../../../OrderStates.ump"
+        // line 280 "../../../../../OrderStates.ump"
         rejectPenalty("picked up");
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
@@ -309,31 +309,31 @@ public class Order
     switch (aStatus)
     {
       case Started:
-        // line 40 "../../../../../OrderStates.ump"
+        // line 38 "../../../../../OrderStates.ump"
         rejectPickup("started");
         setStatus(Status.Started);
         wasEventProcessed = true;
         break;
       case Paid:
-        // line 120 "../../../../../OrderStates.ump"
+        // line 118 "../../../../../OrderStates.ump"
         rejectPickup("paid");
         setStatus(Status.Paid);
         wasEventProcessed = true;
         break;
       case Penalized:
-        // line 188 "../../../../../OrderStates.ump"
+        // line 186 "../../../../../OrderStates.ump"
         rejectPickup("penalized");
         setStatus(Status.Penalized);
         wasEventProcessed = true;
         break;
       case Prepared:
-        // line 238 "../../../../../OrderStates.ump"
+        // line 236 "../../../../../OrderStates.ump"
         doPickupOrder();
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
         break;
       case PickedUp:
-        // line 288 "../../../../../OrderStates.ump"
+        // line 286 "../../../../../OrderStates.ump"
         rejectPickup("picked up");
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
@@ -353,31 +353,31 @@ public class Order
     switch (aStatus)
     {
       case Started:
-        // line 46 "../../../../../OrderStates.ump"
+        // line 44 "../../../../../OrderStates.ump"
         doStartSchoolYear();
         setStatus(Status.Penalized);
         wasEventProcessed = true;
         break;
       case Paid:
-        // line 126 "../../../../../OrderStates.ump"
+        // line 124 "../../../../../OrderStates.ump"
         doStartSchoolYear();
         setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       case Penalized:
-        // line 194 "../../../../../OrderStates.ump"
+        // line 192 "../../../../../OrderStates.ump"
         rejectStartSchoolYear();
         setStatus(Status.Penalized);
         wasEventProcessed = true;
         break;
       case Prepared:
-        // line 244 "../../../../../OrderStates.ump"
+        // line 242 "../../../../../OrderStates.ump"
         rejectStartSchoolYear();
         setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       case PickedUp:
-        // line 294 "../../../../../OrderStates.ump"
+        // line 292 "../../../../../OrderStates.ump"
         rejectStartSchoolYear();
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
@@ -399,7 +399,7 @@ public class Order
       case Started:
         if (!(isChildOfParent(student)))
         {
-        // line 54 "../../../../../OrderStates.ump"
+        // line 52 "../../../../../OrderStates.ump"
           rejectStudent(student.getName(), this.getParent().getEmail());
           setStatus(Status.Started);
           wasEventProcessed = true;
@@ -407,7 +407,7 @@ public class Order
         }
         if (isChildOfParent(student))
         {
-        // line 62 "../../../../../OrderStates.ump"
+        // line 60 "../../../../../OrderStates.ump"
           doUpdateOrder(purchaseLevel, student);
           setStatus(Status.Started);
           wasEventProcessed = true;
@@ -415,25 +415,25 @@ public class Order
         }
         break;
       case Paid:
-        // line 132 "../../../../../OrderStates.ump"
+        // line 130 "../../../../../OrderStates.ump"
         rejectUpdate("paid");
         setStatus(Status.Paid);
         wasEventProcessed = true;
         break;
       case Penalized:
-        // line 200 "../../../../../OrderStates.ump"
+        // line 198 "../../../../../OrderStates.ump"
         rejectUpdate("penalized");
         setStatus(Status.Penalized);
         wasEventProcessed = true;
         break;
       case Prepared:
-        // line 250 "../../../../../OrderStates.ump"
+        // line 248 "../../../../../OrderStates.ump"
         rejectUpdate("prepared");
         setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       case PickedUp:
-        // line 300 "../../../../../OrderStates.ump"
+        // line 298 "../../../../../OrderStates.ump"
         rejectUpdate("picked up");
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
@@ -455,7 +455,7 @@ public class Order
       case Started:
         if (!(isGreaterThanZero(quantity)))
         {
-        // line 70 "../../../../../OrderStates.ump"
+        // line 68 "../../../../../OrderStates.ump"
           rejectQuantity(quantity);
           setStatus(Status.Started);
           wasEventProcessed = true;
@@ -463,7 +463,7 @@ public class Order
         }
         if (isGreaterThanZero(quantity))
         {
-        // line 78 "../../../../../OrderStates.ump"
+        // line 76 "../../../../../OrderStates.ump"
           doAddItemToOrder(item, quantity);
           setStatus(Status.Started);
           wasEventProcessed = true;
@@ -471,25 +471,25 @@ public class Order
         }
         break;
       case Paid:
-        // line 138 "../../../../../OrderStates.ump"
+        // line 136 "../../../../../OrderStates.ump"
         rejectAddItem("paid");
         setStatus(Status.Paid);
         wasEventProcessed = true;
         break;
       case Penalized:
-        // line 206 "../../../../../OrderStates.ump"
+        // line 204 "../../../../../OrderStates.ump"
         rejectAddItem("penalized");
         setStatus(Status.Penalized);
         wasEventProcessed = true;
         break;
       case Prepared:
-        // line 256 "../../../../../OrderStates.ump"
+        // line 254 "../../../../../OrderStates.ump"
         rejectAddItem("prepared");
         setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       case PickedUp:
-        // line 306 "../../../../../OrderStates.ump"
+        // line 304 "../../../../../OrderStates.ump"
         rejectAddItem("picked up");
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
@@ -511,7 +511,7 @@ public class Order
       case Started:
         if (!(isGreaterThanZero(newQuantity)))
         {
-        // line 86 "../../../../../OrderStates.ump"
+        // line 84 "../../../../../OrderStates.ump"
           rejectQuantity(newQuantity);
           setStatus(Status.Started);
           wasEventProcessed = true;
@@ -519,7 +519,7 @@ public class Order
         }
         if (isGreaterThanZero(newQuantity))
         {
-        // line 94 "../../../../../OrderStates.ump"
+        // line 92 "../../../../../OrderStates.ump"
           doUpdateQuantityOfItemInOrder(orderItem, newQuantity);
           setStatus(Status.Started);
           wasEventProcessed = true;
@@ -527,25 +527,25 @@ public class Order
         }
         break;
       case Paid:
-        // line 144 "../../../../../OrderStates.ump"
+        // line 142 "../../../../../OrderStates.ump"
         rejectUpdateItem("paid");
         setStatus(Status.Paid);
         wasEventProcessed = true;
         break;
       case Penalized:
-        // line 212 "../../../../../OrderStates.ump"
+        // line 210 "../../../../../OrderStates.ump"
         rejectUpdateItem("penalized");
         setStatus(Status.Penalized);
         wasEventProcessed = true;
         break;
       case Prepared:
-        // line 262 "../../../../../OrderStates.ump"
+        // line 260 "../../../../../OrderStates.ump"
         rejectUpdateItem("prepared");
         setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       case PickedUp:
-        // line 312 "../../../../../OrderStates.ump"
+        // line 310 "../../../../../OrderStates.ump"
         rejectUpdateItem("picked up");
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
@@ -565,31 +565,31 @@ public class Order
     switch (aStatus)
     {
       case Started:
-        // line 100 "../../../../../OrderStates.ump"
+        // line 98 "../../../../../OrderStates.ump"
         doDeleteItemFromOrder(orderItem);
         setStatus(Status.Started);
         wasEventProcessed = true;
         break;
       case Paid:
-        // line 150 "../../../../../OrderStates.ump"
+        // line 148 "../../../../../OrderStates.ump"
         rejectDeleteItem("paid");
         setStatus(Status.Paid);
         wasEventProcessed = true;
         break;
       case Penalized:
-        // line 218 "../../../../../OrderStates.ump"
+        // line 216 "../../../../../OrderStates.ump"
         rejectDeleteItem("penalized");
         setStatus(Status.Penalized);
         wasEventProcessed = true;
         break;
       case Prepared:
-        // line 268 "../../../../../OrderStates.ump"
+        // line 266 "../../../../../OrderStates.ump"
         rejectDeleteItem("prepared");
         setStatus(Status.Prepared);
         wasEventProcessed = true;
         break;
       case PickedUp:
-        // line 318 "../../../../../OrderStates.ump"
+        // line 316 "../../../../../OrderStates.ump"
         rejectDeleteItem("picked up");
         setStatus(Status.PickedUp);
         wasEventProcessed = true;
@@ -821,7 +821,7 @@ public class Order
    * Transition Action Methods
    * Sets the authorization code for the order upon successful payment
    */
-  // line 329 "../../../../../OrderStates.ump"
+  // line 327 "../../../../../OrderStates.ump"
    private void doPayForOrder(String authorizationCode){
     this.setAuthorizationCode(authorizationCode);
   }
@@ -830,7 +830,7 @@ public class Order
   /**
    * Starts the school year, moving the order to the next appropriate state
    */
-  // line 334 "../../../../../OrderStates.ump"
+  // line 332 "../../../../../OrderStates.ump"
    private void doStartSchoolYear(){
     return;
   }
@@ -839,7 +839,7 @@ public class Order
   /**
    * Updates the order with a specified purchase level and student
    */
-  // line 339 "../../../../../OrderStates.ump"
+  // line 337 "../../../../../OrderStates.ump"
    private void doUpdateOrder(PurchaseLevel purchaseLevel, Student student){
     this.setStudent(student);
   this.setLevel(purchaseLevel);
@@ -849,7 +849,7 @@ public class Order
   /**
    * Adds an item to the order with the specified quantity
    */
-  // line 345 "../../../../../OrderStates.ump"
+  // line 343 "../../../../../OrderStates.ump"
    private void doAddItemToOrder(InventoryItem item, int quantity){
     getCoolSupplies().addOrderItem(quantity, this, item);
   }
@@ -858,7 +858,7 @@ public class Order
   /**
    * Updates the quantity of an existing item in the order
    */
-  // line 350 "../../../../../OrderStates.ump"
+  // line 348 "../../../../../OrderStates.ump"
    private void doUpdateQuantityOfItemInOrder(OrderItem orderItem, int newQuantity){
     orderItem.setQuantity(newQuantity);
   }
@@ -867,7 +867,7 @@ public class Order
   /**
    * Deletes an item from the order
    */
-  // line 355 "../../../../../OrderStates.ump"
+  // line 353 "../../../../../OrderStates.ump"
    private void doDeleteItemFromOrder(OrderItem orderItem){
     orderItem.delete();
   }
@@ -876,7 +876,7 @@ public class Order
   /**
    * Sets both authorization and penalty authorization codes when paying with a penalty
    */
-  // line 360 "../../../../../OrderStates.ump"
+  // line 358 "../../../../../OrderStates.ump"
    private void doPayOrderWithPenalty(String penaltyCode, String authCode){
     this.setAuthorizationCode(authCode);
   this.setPenaltyAuthorizationCode(penaltyCode);
@@ -886,7 +886,7 @@ public class Order
   /**
    * Finalizes the order for pickup, transitioning it to the picked-up state
    */
-  // line 366 "../../../../../OrderStates.ump"
+  // line 364 "../../../../../OrderStates.ump"
    private void doPickupOrder(){
     return;
   }
@@ -896,7 +896,7 @@ public class Order
    * Helper methods for guards
    * Validates if the penalty code is non-null and non-empty
    */
-  // line 373 "../../../../../OrderStates.ump"
+  // line 371 "../../../../../OrderStates.ump"
    private Boolean isValidPenaltyCode(String code){
     return code != null && !code.equals("");
   }
@@ -905,7 +905,7 @@ public class Order
   /**
    * Validates if the authorization code is non-null and non-empty
    */
-  // line 378 "../../../../../OrderStates.ump"
+  // line 376 "../../../../../OrderStates.ump"
    private Boolean isValidAuthCode(String code){
     return code != null && !code.equals("");
   }
@@ -914,7 +914,7 @@ public class Order
   /**
    * Checks if the specified student is a child of the parent associated with the order
    */
-  // line 383 "../../../../../OrderStates.ump"
+  // line 381 "../../../../../OrderStates.ump"
    private Boolean isChildOfParent(Student student){
     if (student == null) {
     return false;
@@ -927,7 +927,7 @@ public class Order
   /**
    * Checks if the specified quantity is greater than zero
    */
-  // line 392 "../../../../../OrderStates.ump"
+  // line 390 "../../../../../OrderStates.ump"
    private Boolean isGreaterThanZero(int quantity){
     return quantity > 0;
   }
@@ -937,7 +937,7 @@ public class Order
    * Reject methods
    * Throws an exception if the authorization code is invalid
    */
-  // line 399 "../../../../../OrderStates.ump"
+  // line 397 "../../../../../OrderStates.ump"
    private void rejectAuthCode(String authCode){
     throw new RuntimeException("Authorization code is invalid");
   }
@@ -946,7 +946,7 @@ public class Order
   /**
    * Throws an exception if the penalty authorization code is invalid
    */
-  // line 404 "../../../../../OrderStates.ump"
+  // line 402 "../../../../../OrderStates.ump"
    private void rejectPenaltyAuthCode(String authCode){
     throw new RuntimeException("Penalty authorization code is invalid");
   }
@@ -955,7 +955,7 @@ public class Order
   /**
    * Throws an exception if the order has no items
    */
-  // line 409 "../../../../../OrderStates.ump"
+  // line 407 "../../../../../OrderStates.ump"
    private void rejectOrder(int orderNumber){
     throw new RuntimeException("Order " + orderNumber + " has no items");
   }
@@ -964,7 +964,7 @@ public class Order
   /**
    * Throws an exception if a penalty payment attempt is invalid for the order type
    */
-  // line 414 "../../../../../OrderStates.ump"
+  // line 412 "../../../../../OrderStates.ump"
    private void rejectPenalty(String orderType){
     throw new RuntimeException("Cannot pay penalty for a " + orderType + " order");
   }
@@ -973,7 +973,7 @@ public class Order
   /**
    * Throws an exception if an attempt to pick up the order is invalid
    */
-  // line 419 "../../../../../OrderStates.ump"
+  // line 417 "../../../../../OrderStates.ump"
    private void rejectPickup(String orderType){
     if (orderType.equals("picked up")) {
     throw new RuntimeException("The order is already picked up");
@@ -986,7 +986,7 @@ public class Order
   /**
    * Throws an exception if the student is not a child of the parent associated with the order
    */
-  // line 428 "../../../../../OrderStates.ump"
+  // line 426 "../../../../../OrderStates.ump"
    private void rejectStudent(String studentName, String parentEmail){
     throw new RuntimeException("Student " + studentName + " is not a child of the parent " + parentEmail + ".");
   }
@@ -995,7 +995,7 @@ public class Order
   /**
    * Throws an exception if the specified quantity is not greater than zero
    */
-  // line 433 "../../../../../OrderStates.ump"
+  // line 431 "../../../../../OrderStates.ump"
    private void rejectQuantity(int quantity){
     throw new RuntimeException("Quantity must be greater than 0.");
   }
@@ -1004,7 +1004,7 @@ public class Order
   /**
    * Throws an exception if a payment attempt is invalid for the order type
    */
-  // line 438 "../../../../../OrderStates.ump"
+  // line 436 "../../../../../OrderStates.ump"
    private void rejectPay(String orderType){
     if (orderType.equals("paid")) {
     throw new RuntimeException("The order is already paid");
@@ -1017,7 +1017,7 @@ public class Order
   /**
    * Throws an exception if an update attempt is invalid for the order type
    */
-  // line 447 "../../../../../OrderStates.ump"
+  // line 445 "../../../../../OrderStates.ump"
    private void rejectUpdate(String orderType){
     throw new RuntimeException("Cannot update a " + orderType + " order");
   }
@@ -1026,7 +1026,7 @@ public class Order
   /**
    * Throws an exception if adding items is invalid for the order type
    */
-  // line 452 "../../../../../OrderStates.ump"
+  // line 450 "../../../../../OrderStates.ump"
    private void rejectAddItem(String orderType){
     throw new RuntimeException("Cannot add items to a " + orderType + " order");
   }
@@ -1035,7 +1035,7 @@ public class Order
   /**
    * Throws an exception if updating items is invalid for the order type
    */
-  // line 457 "../../../../../OrderStates.ump"
+  // line 455 "../../../../../OrderStates.ump"
    private void rejectUpdateItem(String orderType){
     throw new RuntimeException("Cannot update items in a " + orderType + " order");
   }
@@ -1044,7 +1044,7 @@ public class Order
   /**
    * Throws an exception if deleting items is invalid for the order type
    */
-  // line 462 "../../../../../OrderStates.ump"
+  // line 460 "../../../../../OrderStates.ump"
    private void rejectDeleteItem(String orderType){
     throw new RuntimeException("Cannot delete items from a " + orderType + " order");
   }
@@ -1053,7 +1053,7 @@ public class Order
   /**
    * Throws an exception if attempting to start the school year on an already-started year
    */
-  // line 467 "../../../../../OrderStates.ump"
+  // line 465 "../../../../../OrderStates.ump"
    private void rejectStartSchoolYear(){
     throw new RuntimeException("The school year has already been started");
   }
