@@ -1,0 +1,13 @@
+/* General toggle button styles */
+.button {
+    -fx-background-color: white; /* White background for all toggle buttons */
+    -fx-border-color: lightgrey; /* Grey border for all toggle buttons */
+    -fx-border-width: 1px; /* Border thickness */
+    -fx-border-radius: 4px; /* Optional: Rounded corners */
+    -fx-padding: 2px 5px; /* Internal padding for the buttons */
+    -fx-font-size: 13px; /* Font size */
+    -fx-font-weight: 500; /* Semi-bold font */
+    -fx-text-fill: black; /* Text color */
+    -fx-alignment: center; /* Center text inside the buttons */
+
+}

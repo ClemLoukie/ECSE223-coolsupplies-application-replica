@@ -1,0 +1,37 @@
+//* General tab styles */
+ .tab {
+     -fx-background-color: white; /* White background for all tabs */
+     -fx-border-color: transparent; /* No border for unselected tabs */
+     -fx-border-width: 0px; /* Remove border for unselected tabs */
+     -fx-pref-width: 196px; /* Set a fixed width for all tabs */
+     -fx-pref-height: 30px; /* Set a fixed width for all tabs */
+     -fx-alignment: center;
+     -fx-padding: 0 0 2px 0; /* Add 1px padding at the bottom */
+ }
+
+ /* Style for the selected tab */
+ .tab:selected {
+     -fx-background-color: white; /* Keep the background white */
+     -fx-border-color: lightgray; /* Light gray border for the selected tab */
+     -fx-border-width: 1px; /* Thin border for the selected tab */
+     -fx-border-radius: 4px; /* Optional: rounded corners */
+     -fx-padding: 0 0 2px 0; /* Add 1px padding at the bottom */
+ }
+
+ /* General tab label styles */
+ .tab .tab-label {
+     -fx-font-size: 16px; /* Increase font size */
+     -fx-alignment: center; /* Center the text inside the tab */
+     -fx-text-alignment: center; /* Ensures multiline text is also centered */
+         -fx-content-display: center; /* Ensures content inside the tab is centered */
+ }
+
+ /* Ensure the tab headers are aligned properly */
+ .tab-pane > .tab-header-area > .headers-region {
+    -fx-alignment: center; /* Center all the headers in the tab area */
+ }
+
+ /* Optional: Customize the header background */
+ .tab-header-background {
+     -fx-background-color: white; /* White background for the tab header */
+ }

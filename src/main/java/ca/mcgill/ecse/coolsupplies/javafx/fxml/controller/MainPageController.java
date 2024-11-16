@@ -1,0 +1,160 @@
+package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
+
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet2Controller;
+import ca.mcgill.ecse.coolsupplies.model.Student;
+import ca.mcgill.ecse.coolsupplies.model.Parent;
+import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+import java.util.List;
+
+public class MainPageController {
+
+    @FXML private TextField searchTextField;
+    @FXML private TableView<StudentTableRow> studentsTableView;
+
+    @FXML private ToggleButton grade1StudentsButton;
+    @FXML private ToggleButton grade2StudentsButton;
+    @FXML private ToggleButton grade3StudentsButton;
+    @FXML private ToggleButton grade4StudentsButton;
+    @FXML private ToggleButton grade5StudentsButton;
+    @FXML private ToggleButton grade6StudentsButton;
+    @FXML private ToggleButton grade7StudentsButton;
+    @FXML private ToggleButton grade8StudentsButton;
+
+    @FXML private Button deleteStudentsButton;
+
+    @FXML
+    public void initialize() {
+        initializeStudentsTable();
+        // Add listener to enable/disable Delete button
+        studentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            deleteStudentsButton.setDisable(newSelection == null);
+        });
+    }
+
+    private void initializeStudentsTable() {
+        // Clear existing columns
+        studentsTableView.getColumns().clear();
+
+        // Create Select column
+        TableColumn<StudentTableRow, CheckBox> selectColumn = new TableColumn<>("Select");
+        selectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
+
+        // Create Student Name column
+        TableColumn<StudentTableRow, String> studentNameColumn = new TableColumn<>("Student Name");
+        studentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
+
+        // Create Parent Name column
+        TableColumn<StudentTableRow, String> parentNameColumn = new TableColumn<>("Parent Name");
+        parentNameColumn.setCellValueFactory(new PropertyValueFactory<>("parentName"));
+
+        // Add columns to the table
+        studentsTableView.getColumns().addAll(selectColumn, studentNameColumn, parentNameColumn);
+    }
+
+    // Event Listener for Grade Toggle Buttons
+    @FXML
+    public void grade1StudentsClicked(ActionEvent event) {
+        updateStudentsTable("Grade 1");
+    }
+
+    @FXML
+    public void grade2StudentsClicked(ActionEvent event) {
+        updateStudentsTable("Grade 2");
+    }
+
+    @FXML
+    public void grade3StudentsClicked(ActionEvent event) {
+        updateStudentsTable("Grade 3");
+    }
+
+    @FXML
+    public void grade4StudentsClicked(ActionEvent event) {
+        updateStudentsTable("Grade 4");
+    }
+
+    @FXML
+    public void grade5StudentsClicked(ActionEvent event) {
+        updateStudentsTable("Grade 5");
+    }
+
+    @FXML
+    public void grade6StudentsClicked(ActionEvent event) {
+        updateStudentsTable("Grade 6");
+    }
+
+    @FXML
+    public void grade7StudentsClicked(ActionEvent event) {
+        updateStudentsTable("Grade 7");
+    }
+
+    @FXML
+    public void grade8StudentsClicked(ActionEvent event) {
+        updateStudentsTable("Grade 8");
+    }
+
+    // Method to update the students table based on the selected grade
+    private void updateStudentsTable(String gradeLevel) {
+        List<Student> students = CoolSuppliesFeatureSet2Controller.getStudents();
+        List<StudentTableRow> rows = students.stream()
+                .filter(student -> student.getGrade().getLevel().equals(gradeLevel))
+                .map(student -> {
+                    Parent parent = student.getParent();
+                    String parentName = parent != null ? parent.getName() : "N/A";
+                    return new StudentTableRow(new CheckBox(), student.getName(), parentName);
+                })
+                .toList();
+
+        studentsTableView.setItems(FXCollections.observableArrayList(rows));
+    }
+
+    // Event Listener for Delete Button
+    @FXML
+    public void deleteStudentsClicked(ActionEvent event) {
+        // Get selected row
+        StudentTableRow selectedRow = studentsTableView.getSelectionModel().getSelectedItem();
+        if (selectedRow == null) {
+            ViewUtils.showError("Please select a student to delete.");
+            return;
+        }
+
+        // Delete the student
+        String result = CoolSuppliesFeatureSet2Controller.deleteStudent(selectedRow.getStudentName());
+        if (result.isEmpty()) {
+            ViewUtils.showSuccess("Student deleted successfully.");
+            // Refresh the table after deletion
+            studentsTableView.getItems().remove(selectedRow);
+        } else {
+            ViewUtils.showError(result);
+        }
+    }
+
+    // Inner class representing a row in the students table
+    public static class StudentTableRow {
+        private CheckBox selectCheckBox;
+        private String studentName;
+        private String parentName;
+
+        public StudentTableRow(CheckBox selectCheckBox, String studentName, String parentName) {
+            this.selectCheckBox = selectCheckBox;
+            this.studentName = studentName;
+            this.parentName = parentName;
+        }
+
+        public CheckBox getSelectCheckBox() {
+            return selectCheckBox;
+        }
+
+        public String getStudentName() {
+            return studentName;
+        }
+
+        public String getParentName() {
+            return parentName;
+        }
+    }
+}

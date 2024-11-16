@@ -1,0 +1,25 @@
+/* General toggle button styles */
+.toggle-button {
+    -fx-background-color: white; /* White background for all toggle buttons */
+    -fx-border-color: lightgrey; /* Grey border for all toggle buttons */
+    -fx-border-width: 1px; /* Border thickness */
+    -fx-border-radius: 4px; /* Optional: Rounded corners */
+    -fx-padding: 5px 10px; /* Internal padding for the buttons */
+    -fx-font-size: 14px; /* Font size */
+    -fx-font-weight: 500; /* Semi-bold font */
+    -fx-text-fill: black; /* Text color */
+    -fx-alignment: center; /* Center text inside the buttons */
+}
+
+/* Hover effect for toggle buttons */
+.toggle-button:hover {
+    -fx-background-color: #f7f7f7; /* Light grey background on hover */
+    -fx-cursor: hand; /* Change cursor to hand pointer */
+}
+
+/* Selected toggle button styles */
+.toggle-button:selected {
+    -fx-background-color: #dFFF1C2; /* Darker yellow background when selected */
+    -fx-border-color: #a08000; /* Darker border to match yellow tone */
+    -fx-text-fill: white; /* White text when selected */
+}
