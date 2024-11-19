@@ -178,7 +178,11 @@
                 </HBox>
             </content></Tab>
             <Tab text="              Parents" />
-            <Tab text="              Bundles" />
+            <Tab text="              Bundles">
+               <content>
+                  <fx:include source="pages/BundlesTab.fxml" />
+               </content>
+            </Tab>
             <Tab text="              Grades" />
             <Tab text="              All Items" />
         </tabs>

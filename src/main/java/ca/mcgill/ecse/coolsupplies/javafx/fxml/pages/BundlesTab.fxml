@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="20" style="-fx-padding: 10; -fx-background-color: white;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+    <!-- Left Section: Bundles -->
+    <VBox fx:id="bundlesVBox" prefHeight="453.0" prefWidth="200.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFF7E6; -fx-border-color: lightgray;">
+        <Label text="Bundles" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        <Button text="+ Add Bundle" fx:id="addBundleButton" />
+    </VBox>
+    
+    <!-- Right Section: Bundle Items -->
+    <VBox prefHeight="453.0" prefWidth="798.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFDF4; -fx-border-color: lightgray;">
+        <Label text="Bundle Items" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+        <TableView fx:id="bundleItemsTable">
+            <columns>
+                <TableColumn text="Item Name" fx:id="itemColumn" />
+                <TableColumn text="Importance" fx:id="importanceColumn" />
+            </columns>
+        </TableView>
+    </VBox>
+</HBox>
+
+
+
