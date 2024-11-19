@@ -15,9 +15,9 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
-    xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
+
+
     <!-- Header -->
     <HBox alignment="CENTER_LEFT" prefWidth="850.0" spacing="10" style="-fx-padding: 10; -fx-background-color: white;">
         <ImageView fitHeight="68.0" fitWidth="356.0">
@@ -28,18 +28,26 @@
         <TextField prefHeight="25.0" prefWidth="234.0" promptText="Search..." />
         <Button fx:id="adminButton" onAction="#adminClicked" style="-fx-background-color: white; -fx-border-color: #D3D3D3;">
             <graphic>
-                <ImageView fitHeight="24" fitWidth="24">
-               <image>
-                  <Image url="@../../../../../../../../../../../admin.png" />
-               </image></ImageView>
+                <VBox alignment="CENTER" spacing="2">
+                    <ImageView fitHeight="24" fitWidth="24">
+                        <image>
+                            <Image url="@../../../../../../../../../../../admin.png" />
+                        </image>
+                    </ImageView>
+                    <Label style="-fx-font-size: 12px; -fx-text-fill: #333333;" text="Admin" />
+                </VBox>
             </graphic>
         </Button>
         <Button fx:id="ordersButton" onAction="#ordersClicked" style="-fx-border-color: #D3D3D3; -fx-background-color: white;">
             <graphic>
-                <ImageView fitHeight="24" fitWidth="24">
-               <image>
-                  <Image url="@../../../../../../../../../../../basket.png" />
-               </image></ImageView>
+                <VBox alignment="CENTER" spacing="2">
+                    <ImageView fitHeight="24" fitWidth="24">
+                        <image>
+                            <Image url="@../../../../../../../../../../../basket.png" />
+                        </image>
+                    </ImageView>
+                    <Label style="-fx-font-size: 12px; -fx-text-fill: #333333;" text="Order" />
+                </VBox>
             </graphic>
         </Button>
     </HBox>
@@ -88,7 +96,7 @@
                                  </image>
                               </ImageView>
                            </graphic></ToggleButton>
-                        <ToggleButton fx:id="grade5StudentsButton" onAction="#grade5StudentsClicked" layoutX="10.0" layoutY="133.0" text="Grade 5">
+                        <ToggleButton fx:id="grade5StudentsButton" layoutX="10.0" layoutY="133.0" onAction="#grade5StudentsClicked" text="Grade 5">
                            <graphic>
                               <ImageView fitHeight="24" fitWidth="24">
                                  <image>
@@ -97,7 +105,7 @@
                               </ImageView>
                            </graphic>
                         </ToggleButton>
-                        <ToggleButton fx:id="grade6StudentsButton" onAction="#grade6StudentsClicked" layoutX="10.0" layoutY="174.0" text="Grade 6">
+                        <ToggleButton fx:id="grade6StudentsButton" layoutX="10.0" layoutY="174.0" onAction="#grade6StudentsClicked" text="Grade 6">
                            <graphic>
                               <ImageView fitHeight="24" fitWidth="24">
                                  <image>
@@ -106,7 +114,7 @@
                               </ImageView>
                            </graphic>
                         </ToggleButton>
-                        <ToggleButton fx:id="grade7StudentsButton" onAction="#grade7StudentsClicked" layoutX="10.0" layoutY="215.0" text="Grade 7">
+                        <ToggleButton fx:id="grade7StudentsButton" layoutX="10.0" layoutY="215.0" onAction="#grade7StudentsClicked" text="Grade 7">
                            <graphic>
                               <ImageView fitHeight="24" fitWidth="24">
                                  <image>
@@ -115,7 +123,7 @@
                               </ImageView>
                            </graphic>
                         </ToggleButton>
-                        <ToggleButton fx:id="grade8StudentsButton" onAction="#grade8StudentsClicked"  layoutX="10.0" layoutY="256.0" text="Grade 8">
+                        <ToggleButton fx:id="grade8StudentsButton" layoutX="10.0" layoutY="256.0" onAction="#grade8StudentsClicked" text="Grade 8">
                            <graphic>
                               <ImageView fitHeight="24" fitWidth="24">
                                  <image>
@@ -131,8 +139,8 @@
                     <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                         <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Students" />
                         <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
-                        <Button fx:id="editStudentsButton" onAction="#editStudentsClicked" layoutX="10.0" layoutY="10.0" text="+  Add" />
-                            <Button text="Edit">
+                        <Button fx:id="addStudentsButton" layoutX="10.0" layoutY="10.0" onAction="#addStudentsClicked" text="+  Add" />
+                            <Button fx:id="editStudentsButton" onAction="#editStudentsClicked" text="Edit">
                            <graphic>
                               <ImageView fitHeight="15" fitWidth="15">
                                  <image>
@@ -140,7 +148,7 @@
                                  </image>
                               </ImageView>
                            </graphic></Button>
-                        <Button fx:id="deleteStudentsButton" onAction="#deleteStudentsClicked" text="Delete" >
+                        <Button fx:id="deleteStudentsButton" onAction="#deleteStudentsClicked" text="Delete">
                            <graphic>
                               <ImageView fitHeight="15" fitWidth="15">
                                  <image>
@@ -149,7 +157,7 @@
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="sortStudentsButton" onAction="#sortStudentsClicked"  layoutX="747.0" layoutY="10.0" text="Sort">
+                        <Button fx:id="sortStudentsButton" layoutX="747.0" layoutY="10.0" onAction="#sortStudentsClicked" text="Sort">
                            <graphic>
                               <ImageView fitHeight="15" fitWidth="15">
                                  <image>
@@ -161,9 +169,8 @@
                         </HBox>
                         <TableView fx:id="studentsTableView">
                             <columns>
-                                <TableColumn fx:id="selectColumn" prefWidth="50" text="Select" />
-                                <TableColumn fx:id="studentNameColumn" prefWidth="296.0115203857422" text="Name" />
-                                <TableColumn fx:id="parentNameColumn" prefWidth="256.8514404296875" text="Parent" />
+                                <TableColumn fx:id="selectColumn" prefWidth="60.0" text="Select" />
+                                <TableColumn fx:id="studentNameColumn" prefWidth="750.0" text="Name                                                                                                                                                                                             " />
                             </columns>
                         </TableView>
 
