@@ -5,10 +5,12 @@ import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet2Controller;
 
 import ca.mcgill.ecse.coolsupplies.controller.TOStudent;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
 
 import java.util.List;
 
@@ -178,16 +180,111 @@ public class MainPageController {
     }
     @FXML
     public void addStudentsClicked(ActionEvent event) {
+        // Create a custom dialog
+        Dialog<String[]> dialog = new Dialog<>();
+        dialog.setTitle("Add Student");
+        dialog.setHeaderText("Add a New Student");
 
+        // Create fields for input
+        TextField nameField = new TextField();
+        nameField.setPromptText("Enter student name");
+        TextField gradeField = new TextField();
+        gradeField.setPromptText("Enter grade level");
+
+        VBox content = new VBox(new Label("Name:"), nameField, new Label("Grade Level:"), gradeField);
+        content.setSpacing(10);
+        dialog.getDialogPane().setContent(content);
+
+        // Add buttons
+        ButtonType addButtonType = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(addButtonType, cancelButtonType);
+
+        // Process input
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == addButtonType) {
+                return new String[]{nameField.getText(), gradeField.getText()};
+            }
+            return null;
+        });
+
+        dialog.showAndWait().ifPresent(result -> {
+            String name = result[0];
+            String gradeLevel = result[1];
+            String response = CoolSuppliesFeatureSet2Controller.addStudent(name, gradeLevel);
+
+            if (response.isEmpty()) {
+                ViewUtils.showSuccess("Student added successfully.");
+                updateStudentsTable(getSelectedGradeLevel());
+            } else {
+                ViewUtils.showError(response);
+            }
+        });
     }
+
     @FXML
     public void editStudentsClicked(ActionEvent event) {
+        // Create a custom dialog
+        Dialog<String[]> dialog = new Dialog<>();
+        dialog.setTitle("Edit Student");
+        dialog.setHeaderText("Edit an Existing Student");
 
+        // Create fields for input
+        TextField currentNameField = new TextField();
+        currentNameField.setPromptText("Enter current student name");
+        TextField newNameField = new TextField();
+        newNameField.setPromptText("Enter new name");
+        TextField newGradeField = new TextField();
+        newGradeField.setPromptText("Enter new grade level");
+
+        VBox content = new VBox(
+                new Label("Current Name:"), currentNameField,
+                new Label("New Name:"), newNameField,
+                new Label("New Grade Level:"), newGradeField
+        );
+        content.setSpacing(10);
+        dialog.getDialogPane().setContent(content);
+
+        // Add buttons
+        ButtonType editButtonType = new ButtonType("Edit", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(editButtonType, cancelButtonType);
+
+        // Process input
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == editButtonType) {
+                return new String[]{currentNameField.getText(), newNameField.getText(), newGradeField.getText()};
+            }
+            return null;
+        });
+
+        dialog.showAndWait().ifPresent(result -> {
+            String currentName = result[0];
+            String newName = result[1];
+            String newGradeLevel = result[2];
+            String response = CoolSuppliesFeatureSet2Controller.updateStudent(currentName, newName, newGradeLevel);
+
+            if (response.isEmpty()) {
+                ViewUtils.showSuccess("Student updated successfully.");
+                updateStudentsTable(getSelectedGradeLevel());
+            } else {
+                ViewUtils.showError(response);
+            }
+        });
     }
+
     @FXML
     public void sortStudentsClicked(ActionEvent event) {
+        // Get the current items in the table
+        ObservableList<StudentTableRow> rows = studentsTableView.getItems();
 
+        // Sort the rows alphabetically by student name
+        rows.sort((row1, row2) -> row1.getStudentName().compareToIgnoreCase(row2.getStudentName()));
+
+        // Set the sorted list back to the table
+        studentsTableView.setItems(FXCollections.observableArrayList(rows));
     }
+
     @FXML
     public void adminClicked(ActionEvent event) {
 
