@@ -1,9 +1,15 @@
 package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
+import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet2Controller;
 
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet7Controller;
+import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
+
+import ca.mcgill.ecse.coolsupplies.controller.TOGrade;
 import ca.mcgill.ecse.coolsupplies.controller.TOStudent;
+import ca.mcgill.ecse.coolsupplies.model.Grade;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -11,7 +17,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -34,7 +43,7 @@ public class MainPageController {
 
     @FXML private Button deleteStudentsButton;
 
-
+    @FXML private VBox gradesVBox;
 
     @FXML
     public void initialize() {
@@ -43,6 +52,7 @@ public class MainPageController {
         studentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             deleteStudentsButton.setDisable(newSelection == null);
         });
+        updateGradeButtons(); // Populate grade buttons when the page loads
     }
 
     private void initializeStudentsTable() {
@@ -52,47 +62,6 @@ public class MainPageController {
     }
 
 
-
-    // Event Listener for Grade Toggle Buttons
-    @FXML
-    public void grade1StudentsClicked(ActionEvent event) {
-        updateStudentsTable("Grade 1");
-    }
-
-    @FXML
-    public void grade2StudentsClicked(ActionEvent event) {
-        updateStudentsTable("Grade 2");
-    }
-
-    @FXML
-    public void grade3StudentsClicked(ActionEvent event) {
-        updateStudentsTable("Grade 3");
-    }
-
-    @FXML
-    public void grade4StudentsClicked(ActionEvent event) {
-        updateStudentsTable("Grade 4");
-    }
-
-    @FXML
-    public void grade5StudentsClicked(ActionEvent event) {
-        updateStudentsTable("Grade 5");
-    }
-
-    @FXML
-    public void grade6StudentsClicked(ActionEvent event) {
-        updateStudentsTable("Grade 6");
-    }
-
-    @FXML
-    public void grade7StudentsClicked(ActionEvent event) {
-        updateStudentsTable("Grade 7");
-    }
-
-    @FXML
-    public void grade8StudentsClicked(ActionEvent event) {
-        updateStudentsTable("Grade 8");
-    }
 
     // Method to update the students table based on the selected grade
     private void updateStudentsTable(String gradeLevel) {
@@ -118,16 +87,24 @@ public class MainPageController {
             return;
         }
 
+        // Ensure that a grade is selected before proceeding
+        if (selectedGradeLevel == null) {
+            ViewUtils.showError("Please select a grade to view students.");
+            return;
+        }
+
         // Delete the student
         String result = CoolSuppliesFeatureSet2Controller.deleteStudent(selectedRow.getStudentName());
         if (result.isEmpty()) {
             ViewUtils.showSuccess("Student deleted successfully.");
             // Refresh the table after deletion
             studentsTableView.getItems().remove(selectedRow);
+            updateStudentsTable(selectedGradeLevel); // Refresh the table for the specific grade level
         } else {
             ViewUtils.showError(result);
         }
-        // Create a TextInputDialog
+
+        // Create a TextInputDialog to delete by name (if desired)
         TextInputDialog dialog = new TextInputDialog();
         dialog.setTitle("Delete Student");
         dialog.setHeaderText("Delete a Student");
@@ -135,30 +112,66 @@ public class MainPageController {
 
         // Show the dialog and capture the user input
         dialog.showAndWait().ifPresent(name -> {
-            // Call the controller to delete the student
+            // Call the controller to delete the student by name
             String deleteResult = CoolSuppliesFeatureSet2Controller.deleteStudent(name);
 
             if (deleteResult.isEmpty()) {
                 ViewUtils.showSuccess("Student deleted successfully.");
                 // Refresh the table after deletion
-                updateStudentsTable(getSelectedGradeLevel());
+                updateStudentsTable(selectedGradeLevel); // Refresh the table for the specific grade level
             } else {
                 ViewUtils.showError(deleteResult);
             }
         });
+    }
 
+
+
+    public void updateGradeButtons() {
+        gradesVBox.getChildren().clear(); // Clear existing grade buttons
+
+        // Get the list of grades available from the model (no need to modify the feature controller)
+        List<TOGrade> grades = getGradesFromModel();
+
+        // Dynamically create and add a ToggleButton for each grade
+        for (TOGrade grade : grades) {
+            ToggleButton gradeButton = new ToggleButton(grade.getLevel());
+            gradeButton.setOnAction(this::handleGradeButtonClick); // Handle button click
+
+            // Optionally add an image to the button
+            ImageView imageView = new ImageView(new Image("@../../../../../../../../../../../apple.png")); // Adjust image path if necessary
+            imageView.setFitHeight(24);
+            imageView.setFitWidth(24);
+            gradeButton.setGraphic(imageView);
+
+            // Add the grade button to the VBox
+            gradesVBox.getChildren().add(gradeButton);
+        }
     }
-    private String getSelectedGradeLevel() {
-        if (grade1StudentsButton.isSelected()) return "Grade 1";
-        if (grade2StudentsButton.isSelected()) return "Grade 2";
-        if (grade3StudentsButton.isSelected()) return "Grade 3";
-        if (grade4StudentsButton.isSelected()) return "Grade 4";
-        if (grade5StudentsButton.isSelected()) return "Grade 5";
-        if (grade6StudentsButton.isSelected()) return "Grade 6";
-        if (grade7StudentsButton.isSelected()) return "Grade 7";
-        if (grade8StudentsButton.isSelected()) return "Grade 8";
-        return null;
+
+    private String selectedGradeLevel = null; // Variable to track selected grade
+
+    // Event handler for when a grade button is clicked
+    private void handleGradeButtonClick(ActionEvent event) {
+        ToggleButton button = (ToggleButton) event.getSource();
+        selectedGradeLevel = button.getText(); // Store the selected grade
+        updateStudentsTable(selectedGradeLevel); // Update the student table based on the selected grade
     }
+
+    // This method fetches the list of grades from the model (the list is not static)
+    public List<TOGrade> getGradesFromModel() {
+        // Assuming you have a method to fetch grades from the model
+        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
+        List<TOGrade> gradeList = new ArrayList<>();
+        for (Grade grade : coolSupplies.getGrades()) {
+            gradeList.add(new TOGrade(grade.getLevel()));
+        }
+        return gradeList;
+    }
+
+
+
+
     // Inner class representing a row in the students table
     public static class StudentTableRow {
         private CheckBox selectCheckBox;
@@ -215,7 +228,7 @@ public class MainPageController {
 
             if (response.isEmpty()) {
                 ViewUtils.showSuccess("Student added successfully.");
-                updateStudentsTable(getSelectedGradeLevel());
+                updateStudentsTable(selectedGradeLevel);
             } else {
                 ViewUtils.showError(response);
             }
@@ -266,7 +279,7 @@ public class MainPageController {
 
             if (response.isEmpty()) {
                 ViewUtils.showSuccess("Student updated successfully.");
-                updateStudentsTable(getSelectedGradeLevel());
+                updateStudentsTable(selectedGradeLevel);
             } else {
                 ViewUtils.showError(response);
             }
