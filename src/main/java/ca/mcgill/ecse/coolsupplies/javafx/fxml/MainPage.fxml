@@ -8,7 +8,6 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
@@ -22,7 +21,7 @@
     <HBox alignment="CENTER_LEFT" prefWidth="850.0" spacing="10" style="-fx-padding: 10; -fx-background-color: white;">
         <ImageView fitHeight="68.0" fitWidth="356.0">
          <image>
-            <Image url="@../../../../../../../../../../../cool%20supplies%20logo.png" />
+            <Image url="@pictures/cool supplies logo.png" />
          </image></ImageView>
         <Region HBox.hgrow="ALWAYS" />
         <TextField prefHeight="25.0" prefWidth="234.0" promptText="Search..." />
@@ -31,7 +30,7 @@
                 <VBox alignment="CENTER" spacing="2">
                     <ImageView fitHeight="24" fitWidth="24">
                         <image>
-                            <Image url="@../../../../../../../../../../../admin.png" />
+                            <Image url="@pictures/admin.png" />
                         </image>
                     </ImageView>
                     <Label style="-fx-font-size: 12px; -fx-text-fill: #333333;" text="Admin" />
@@ -43,7 +42,7 @@
                 <VBox alignment="CENTER" spacing="2">
                     <ImageView fitHeight="24" fitWidth="24">
                         <image>
-                            <Image url="@../../../../../../../../../../../basket.png" />
+                            <Image url="@pictures/basket.png" />
                         </image>
                     </ImageView>
                     <Label style="-fx-font-size: 12px; -fx-text-fill: #333333;" text="Order" />
@@ -79,7 +78,7 @@
                            <graphic>
                               <ImageView fitHeight="15" fitWidth="15">
                                  <image>
-                                    <Image url="@../../../../../../../../../../../edit.png" />
+                                    <Image url="@pictures/edit.png" />
                                  </image>
                               </ImageView>
                            </graphic></Button>
@@ -87,7 +86,7 @@
                            <graphic>
                               <ImageView fitHeight="15" fitWidth="15">
                                  <image>
-                                    <Image url="@../../../../../../../../../../../delete.png" />
+                                    <Image url="@pictures/delete.png" />
                                  </image>
                               </ImageView>
                            </graphic>
@@ -96,7 +95,7 @@
                            <graphic>
                               <ImageView fitHeight="15" fitWidth="15">
                                  <image>
-                                    <Image url="@../../../../../../../../../../../sort.png" />
+                                    <Image url="@pictures/sort.png" />
                                  </image>
                               </ImageView>
                            </graphic>
