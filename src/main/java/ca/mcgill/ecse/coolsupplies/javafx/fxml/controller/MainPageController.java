@@ -139,7 +139,8 @@ public class MainPageController {
             gradeButton.setOnAction(this::handleGradeButtonClick); // Handle button click
 
             // Optionally add an image to the button
-            ImageView imageView = new ImageView(new Image("@pictures/apple.png")); // Adjust image path if necessary
+            Image image = new Image(getClass().getResource("../pictures/apple.png").toExternalForm());
+            ImageView imageView = new ImageView(image); // Adjust image path if necessary
             imageView.setFitHeight(24);
             imageView.setFitWidth(24);
             gradeButton.setGraphic(imageView);
