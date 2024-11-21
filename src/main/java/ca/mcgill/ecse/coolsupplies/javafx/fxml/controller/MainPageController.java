@@ -3,12 +3,10 @@ package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet2Controller;
-
-import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet7Controller;
 
 import ca.mcgill.ecse.coolsupplies.controller.TOGrade;
 import ca.mcgill.ecse.coolsupplies.controller.TOStudent;
-import ca.mcgill.ecse.coolsupplies.model.Grade;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -138,7 +136,7 @@ public class MainPageController {
         gradesVBox.getChildren().clear(); // Clear existing grade buttons
 
         // Get the list of grades available from the model (no need to modify the feature controller)
-        List<TOGrade> grades = getGradesFromModel();
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
 
         // Dynamically create and add a ToggleButton for each grade
         for (TOGrade grade : grades) {
@@ -165,20 +163,6 @@ public class MainPageController {
         selectedGradeLevel = button.getText(); // Store the selected grade
         updateStudentsTable(selectedGradeLevel); // Update the student table based on the selected grade
     }
-
-    // This method fetches the list of grades from the model (the list is not static)
-    public List<TOGrade> getGradesFromModel() {
-        // Assuming you have a method to fetch grades from the model
-        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-        List<TOGrade> gradeList = new ArrayList<>();
-        for (Grade grade : coolSupplies.getGrades()) {
-            gradeList.add(new TOGrade(grade.getLevel()));
-        }
-        return gradeList;
-    }
-
-
-
 
     // Inner class representing a row in the students table
     public static class StudentTableRow {
@@ -218,7 +202,7 @@ public class MainPageController {
         gradeComboBox.setPromptText("Select grade level");
 
         // Populate ComboBox with available grades
-        List<TOGrade> grades = getGradesFromModel();
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
         for (TOGrade grade : grades) {
             gradeComboBox.getItems().add(grade.getLevel());
         }
@@ -289,7 +273,7 @@ public class MainPageController {
         gradeComboBox.setPromptText("Select new grade level");
 
         // Populate ComboBox with available grades
-        List<TOGrade> grades = getGradesFromModel();
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
         for (TOGrade grade : grades) {
             gradeComboBox.getItems().add(grade.getLevel());
         }
