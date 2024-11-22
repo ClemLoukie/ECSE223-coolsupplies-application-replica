@@ -60,32 +60,79 @@
 
                 <!-- Main Content -->
     <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
-        <!-- Left Section: Grades -->
-        <VBox prefHeight="453.0" prefWidth="162.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray;">
-            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Orders" />
-         <ScrollPane opacity="0.0" prefHeight="248.0" prefWidth="163.0">
-            <content>
-                  <!-- VBox for dynamically added ToggleButtons -->
-                  <VBox fx:id="gradesVBox" prefWidth="107.0" spacing="5">
-                  <children>
-                     <Button mnemonicParsing="false" text="New order" />
-                  </children>
-               </VBox>
-            </content>
-         </ScrollPane>
-         <Line endX="62.0" startX="-100.0" stroke="#909090" />
-         <ToggleButton fx:id="newOrderToggleButton" mnemonicParsing="false" onAction="#newOrderPressed" selected="true" text="New order">
-            <toggleGroup>
-               <ToggleGroup fx:id="toggleGroup1" />
-            </toggleGroup>
-         </ToggleButton>
-        </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0">
+         <children>
+            <VBox prefHeight="93.0" prefWidth="185.0" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray;">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Select Parent">
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <ChoiceBox fx:id="parentBox" prefWidth="150.0" />
+               </children>
+            </VBox>
+              <!-- Left Section: Grades -->
+              <VBox prefHeight="280.0" prefWidth="185.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray;">
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Orders" />
+               <ScrollPane fx:id="ordersVBox" opacity="0.0" prefHeight="248.0" prefWidth="163.0">
+                  <content>
+                        <!-- VBox for dynamically added ToggleButtons -->
+                        <VBox fx:id="ordersVBox" prefWidth="107.0" spacing="5">
+                            <!-- ToggleButtons will be added dynamically here -->
+                        </VBox>
+                  </content>
+               </ScrollPane>
+               <Line endX="62.0" startX="-100.0" stroke="#909090" />
+               <ToggleButton fx:id="newOrderToggleButton" mnemonicParsing="false" onAction="#newOrderPressed" selected="true" text="New order">
+                  <toggleGroup>
+                     <ToggleGroup fx:id="toggleGroup1" />
+                  </toggleGroup>
+               </ToggleButton>
+              </VBox>
+         </children>
+      </VBox>
       <StackPane prefHeight="373.0" prefWidth="799.0">
          <children>
+            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Order Management Menu" />
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Please select a parent, then select &quot;New order&quot; or an existing order to continue.">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Text>
+                     </children>
+                     <padding>
+                        <Insets left="25.0" top="15.0" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </VBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Button fx:id="goBackViewOrdersButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#goBackViewOrdersClicked" text="← Go back">
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets left="25.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
       
       
                           <!-- Right Section: Students -->
-              <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="New Order" />
                <VBox prefHeight="200.0" prefWidth="100.0">
                   <children>
@@ -135,47 +182,10 @@
                </HBox>
       
               </VBox>
-            <VBox layoutX="10.0" layoutY="10.0" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                <children>
-                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Update Purchase Level" />
+                  <Label prefHeight="20.0" prefWidth="84.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="View Order" />
                   <VBox prefHeight="200.0" prefWidth="100.0">
-                     <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Modify the purchase level for this order's grade bundle">
-                           <font>
-                              <Font size="14.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets />
-                           </VBox.margin>
-                        </Text>
-                        <RadioButton mnemonicParsing="false" selected="true" text="Mandatory - only mandatory items">
-                           <VBox.margin>
-                              <Insets top="20.0" />
-                           </VBox.margin>
-                           <font>
-                              <Font size="16.0" />
-                           </font>
-                           <toggleGroup>
-                              <ToggleGroup fx:id="toggleGroup2" />
-                           </toggleGroup>
-                        </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Recommended - include mandatory and recommended items" toggleGroup="$toggleGroup2">
-                           <font>
-                              <Font size="16.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets top="10.0" />
-                           </VBox.margin>
-                        </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="Optional - include mandatory, recommended, and optional items" toggleGroup="$toggleGroup2">
-                           <font>
-                              <Font size="16.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets top="10.0" />
-                           </VBox.margin>
-                        </RadioButton>
-                     </children>
                      <padding>
                         <Insets left="25.0" top="15.0" />
                      </padding>
@@ -190,8 +200,132 @@
                               <Insets top="20.0" />
                            </HBox.margin>
                         </Button>
-                        <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="400.0" />
-                        <Button fx:id="updateOrderItemsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateOrderItemsClicked" text="Update order items →">
+                        <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
+                        <Button fx:id="payOrPickupOrderButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#payOrPickupOrderClicked" text="Pay or pickup order">
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
+                        <Button fx:id="updatePurchaseLevelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#updatePurchaseLevelClicked" text="Update purchase level">
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
+                        <Button fx:id="editOrderItemsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editOrderItemsClicked" text="Edit order items">
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets left="25.0" right="25.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox fx:id="updateStudentAndPurchaseLevelVBox" layoutX="10.0" layoutY="10.0" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Update Student and Purchase Level" />
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Modify the purchase level for this order's grade bundle">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Text>
+                        <RadioButton fx:id="mandatoryRadioButton" mnemonicParsing="false" selected="true" text="Mandatory - only mandatory items">
+                           <VBox.margin>
+                              <Insets top="20.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <toggleGroup>
+                              <ToggleGroup fx:id="toggleGroup2" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="recommendedRadioButton" mnemonicParsing="false" text="Recommended - include mandatory and recommended items" toggleGroup="$toggleGroup2">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </RadioButton>
+                        <RadioButton fx:id="optionalRadioButton" mnemonicParsing="false" text="Optional - include mandatory, recommended, and optional items" toggleGroup="$toggleGroup2">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </RadioButton>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Student:">
+                                 <HBox.margin>
+                                    <Insets right="20.0" />
+                                 </HBox.margin>
+                              </Text>
+                              <ChoiceBox fx:id="studentBox1" prefWidth="150.0" />
+                           </children>
+                           <padding>
+                              <Insets top="20.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets left="25.0" top="15.0" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </VBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Button fx:id="cancelStudentAndPurchaseLevelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#cancelStudentAndPurchaseLevelClicked" text="Cancel">
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="492.0" />
+                        <Button fx:id="saveStudentAndPurchaseLevelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#saveStudentAndPurchaseLevelClicked" text="Save">
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets left="25.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox fx:id="editOrderItemsVBox" prefHeight="453.0" prefWidth="775.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Add or Edit Order Items" />
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <padding>
+                        <Insets left="25.0" top="15.0" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </VBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Button fx:id="cancelEditOrderItemsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#cancelEditOrderItemsClicked" text="Cancel">
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="492.0" />
+                        <Button fx:id="saveOrderItemsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#saveOrderItemsClicked" text="Save">
                            <HBox.margin>
                               <Insets top="20.0" />
                            </HBox.margin>
