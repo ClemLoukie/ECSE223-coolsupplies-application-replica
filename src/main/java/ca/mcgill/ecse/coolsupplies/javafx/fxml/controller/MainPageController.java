@@ -1,7 +1,6 @@
 package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
-import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet2Controller;
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet7Controller;
 
@@ -10,17 +9,18 @@ import ca.mcgill.ecse.coolsupplies.controller.TOStudent;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
+import javafx.scene.input.MouseEvent;
 
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
 
 
 public class MainPageController {
@@ -40,9 +40,57 @@ public class MainPageController {
     @FXML private ToggleButton grade7StudentsButton;
     @FXML private ToggleButton grade8StudentsButton;
 
-    @FXML private Button deleteStudentsButton;
+    @FXML // fx:id="GridPane"
+    private GridPane gridPane; // Value injected by FXMLLoader
 
-    @FXML private VBox gradesVBox;
+
+    @FXML // fx:id="AllItemsTab"
+    private Tab AllItemsTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="BundlesTab"
+    private Tab BundlesTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="GradesTab"
+    private Tab GradesTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="ParentsTab"
+    private Tab ParentsTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="StudentTab"
+    private Tab StudentTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="addGradeButton"
+    private Button addGradeButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="addStudentsButton"
+    private Button addStudentsButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="adminButton"
+    private Button adminButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="deleteStudentsButton"
+    private Button deleteStudentsButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="deleteStudentsButton1"
+    private Button deleteStudentsButton1; // Value injected by FXMLLoader
+
+    @FXML // fx:id="editStudentsButton"
+    private Button editStudentsButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="editStudentsButton1"
+    private Button editStudentsButton1; // Value injected by FXMLLoader
+
+    @FXML // fx:id="gradesVBox"
+    private VBox gradesVBox; // Value injected by FXMLLoader
+
+    @FXML // fx:id="ordersButton"
+    private Button ordersButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="sortStudentsButton"
+    private Button sortStudentsButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="sortStudentsButton1"
+    private Button sortStudentsButton1; // Value injected by FXMLLoader
 
     @FXML
     public void initialize() {
@@ -353,4 +401,94 @@ public class MainPageController {
     public void ordersClicked(ActionEvent event) {
 
     }
+
+    @FXML
+    void selectGradesTab(Event event) {
+        refreshGradeButtons();
+    }
+
+    private void refreshGradeButtons() {
+        gridPane.getChildren().clear();
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+
+        for (int i = 0; i < grades.size(); i++) {
+            String gradeName = grades.get(i).getLevel();
+
+            Button gradeButton = new Button(gradeName);
+            gradeButton.setStyle("-fx-background-color: #FFD700; -fx-text-fill: #000; -fx-font-size: 14px; -fx-font-weight: bold;");
+            gradeButton.setMinWidth(120);
+            gradeButton.setMinHeight(50);
+
+            // Add context menu for update/delete options
+            ContextMenu contextMenu = new ContextMenu();
+            MenuItem updateMenuItem = new MenuItem("Update");
+            updateMenuItem.setOnAction(event -> updateGrade(gradeName, grades));
+            MenuItem deleteMenuItem = new MenuItem("Delete");
+            deleteMenuItem.setOnAction(event -> deleteGrade(gradeName, grades));
+            contextMenu.getItems().addAll(updateMenuItem, deleteMenuItem);
+
+            gradeButton.setOnContextMenuRequested(event -> contextMenu.show(gradeButton, event.getScreenX(), event.getScreenY()));
+
+            gradeButton.setOnMouseClicked((MouseEvent event) -> {
+                if (event.getClickCount() == 1) {
+                    System.out.println("Grade selected: " + gradeName);
+                }
+            });
+
+            gridPane.add(gradeButton, i % 3, i / 3); // Arrange buttons in a grid
+        }
+    }
+
+    private void updateGrade(String gradeName, List<TOGrade> grades) {
+        TextInputDialog dialog = new TextInputDialog(gradeName);
+        dialog.setTitle("Update Grade");
+        dialog.setHeaderText("Edit the name of the grade:");
+        dialog.setContentText("Grade:");
+
+        dialog.showAndWait().ifPresent(newGradeName -> {
+            if (!newGradeName.isEmpty() && CoolSuppliesFeatureSet7Controller.getGrade(gradeName) != null) {
+                CoolSuppliesFeatureSet7Controller.updateGrade(gradeName, newGradeName);
+                refreshGradeButtons();
+            } else {
+                showAlert("Invalid Grade", "The grade name is either empty or already exists.");
+            }
+        });
+    }
+
+    private void deleteGrade(String gradeName, List<TOGrade> grades) {
+        CoolSuppliesFeatureSet7Controller.deleteGrade(gradeName);
+        refreshGradeButtons();
+    }
+
+    private void showAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    @FXML
+    void addNewGrade(ActionEvent event) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Add Grade");
+        dialog.setHeaderText("Enter the name of the new grade:");
+        dialog.setContentText("Grade:");
+
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+        int numberOfGrades = grades.size();
+
+        dialog.showAndWait().ifPresent(gradeName -> {
+            if (!gradeName.isEmpty() && CoolSuppliesFeatureSet7Controller.getGrade(gradeName) == null & numberOfGrades <= 12) {
+                CoolSuppliesFeatureSet7Controller.addGrade(gradeName);
+                refreshGradeButtons();
+            } else if (numberOfGrades > 12) {
+                showAlert("Invalid Grade", "The maximum number of grades hs been reached. Please delete a grade before adding a new one.");
+            }
+            else {
+                showAlert("Invalid Grade", "The grade name is either empty or already exists.");
+            }
+        });
+    }
+
 }
