@@ -1,6 +1,8 @@
 package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.controller.*;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -56,7 +58,7 @@ public class OrderPageController {
   @FXML private Button cancelEditOrderItemsButton;
   @FXML private Button saveOrderItemsButton;
 
-  private VBox currentView = orderManagementMenuVBox;
+  private VBox currentView;
   private TOParent parentSelected;
   private TOOrder orderSelected;
   private String newOrderStudentSelected;
@@ -64,11 +66,22 @@ public class OrderPageController {
 
   @FXML
   public void initialize() {
+    orderManagementMenuVBox.setVisible(true);
+    currentView = orderManagementMenuVBox;
     orderSelected = null;
     parentBox.setOnAction(action -> {
       parentSelected = CoolSuppliesFeatureSet1Controller.getParent(parentBox.getValue());
       updateOrderButtons();
     } );
+    toggleGroup1.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
+      @Override
+      public void changed(ObservableValue<? extends Toggle> observable, Toggle oldToggle, Toggle newToggle) {
+        // Check if no order is selected
+        if (newToggle == null) {
+          currentView = orderManagementMenuVBox;
+        }
+      }
+    });
     updateParentBox();
     updateOrderButtons();
   }
@@ -122,19 +135,10 @@ public class OrderPageController {
 
   private void switchToOrder(TOOrder order) {
     orderSelected = order;
-    String level = order.getLevel();
-
-    if (level.equals("Mandatory")) {
-      mandatoryRadioButton.setSelected(true);
-    } else if (level.equals("Recommended")) {
-      recommendedRadioButton.setSelected(true);
-    } else {
-      optionalRadioButton.setSelected(true);
-    }
 
     currentView.setVisible(false);
-    updateStudentAndPurchaseLevelVBox.setVisible(true);
-    currentView = updateStudentAndPurchaseLevelVBox;
+    viewOrderVBox.setVisible(true);
+    currentView = viewOrderVBox;
   }
 
 
@@ -201,6 +205,16 @@ public class OrderPageController {
 
   @FXML
   void updateStudentAndPurchaseLevelClicked(ActionEvent event) {
+    String level = orderSelected.getLevel();
+
+    if (level.equals("Mandatory")) {
+      mandatoryRadioButton.setSelected(true);
+    } else if (level.equals("Recommended")) {
+      recommendedRadioButton.setSelected(true);
+    } else {
+      optionalRadioButton.setSelected(true);
+    }
+
     updateStudentBox(studentBox1);
 
     // Set the default value
