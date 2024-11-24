@@ -33,10 +33,15 @@ public class MainPageController {
     @FXML private TableColumn<StudentTableRow, CheckBox> selectColumn;
     @FXML private TableColumn<StudentTableRow, String> studentNameColumn;
 
-    // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ might want to remove the two next lines
     @FXML private TableView<ItemTableRow> itemsTableView;
     @FXML private TableColumn<ItemTableRow, CheckBox> itemSelectColumn;
     @FXML private TableColumn<ItemTableRow, String> itemNameColumn;
+    @FXML
+    private TableColumn<ItemTableRow, Integer> itemQuantityColumn;
+    @FXML
+    private TableColumn<ItemTableRow, String> itemImportanceColumn;
+
 
 
     @FXML private ToggleButton grade1StudentsButton;
@@ -137,8 +142,9 @@ public class MainPageController {
     }
 
     private void initializeBundlesTable() {
-        itemSelectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
-        itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
+        itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName")); // Bind to "itemName"
+        itemQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity")); // Bind to "quantity"
+        itemImportanceColumn.setCellValueFactory(new PropertyValueFactory<>("importance")); // Bind to "importance"
     }
     
 
@@ -165,14 +171,15 @@ public class MainPageController {
         // Retrieve the list of items for the selected bundle
         List<TOBundleItem> items = CoolSuppliesFeatureSet5Controller.getBundleItems(bundleName);
     
-        // Convert the list of TOItem objects to ItemTableRow objects
+        // Convert the list of TOBundleItem objects to ItemTableRow objects
         List<ItemTableRow> rows = items.stream()
-                .map(item -> new ItemTableRow(new CheckBox(), item.getItemName()))
+                .map(item -> new ItemTableRow(new CheckBox(), item.getItemName(), item.getQuantity(), item.getLevel()))
                 .toList();
     
         // Update the table with the new rows
         itemsTableView.setItems(FXCollections.observableArrayList(rows));
     }
+    
 
 
     // Event Listener for Delete Button
@@ -366,13 +373,19 @@ public class MainPageController {
         }
     }
 
+
+
     public static class ItemTableRow {
-        private CheckBox selectCheckBox;
-        private String itemName;
+        private final CheckBox selectCheckBox;
+        private final String itemName;
+        private final int quantity;
+        private final String importance;
     
-        public ItemTableRow(CheckBox selectCheckBox, String itemName) {
+        public ItemTableRow(CheckBox selectCheckBox, String itemName, int quantity, String importance) {
             this.selectCheckBox = selectCheckBox;
             this.itemName = itemName;
+            this.quantity = quantity;
+            this.importance = importance;
         }
     
         public CheckBox getSelectCheckBox() {
@@ -381,6 +394,14 @@ public class MainPageController {
     
         public String getItemName() {
             return itemName;
+        }
+    
+        public int getQuantity() {
+            return quantity;
+        }
+    
+        public String getImportance() {
+            return importance;
         }
     }
     
@@ -976,32 +997,134 @@ private void refreshBundleButtons() {
 
 
 
-@FXML
-void addNewBundle(ActionEvent event) {
-    TextInputDialog dialog = new TextInputDialog();
-    dialog.setTitle("Add Bundle");
-    dialog.setHeaderText("Enter the name of the new bundle:");
-    dialog.setContentText("Bundle Name:");
-
-    List<TOGradeBundle> bundles = CoolSuppliesFeatureSet4Controller.getBundles();
-    int maxBundles = 20; // Example limit for the number of bundles
-
-    dialog.showAndWait().ifPresent(bundleName -> {
-        if (bundleName == null || bundleName.trim().isEmpty()) {
-            showAlert("Invalid Bundle", "The bundle name cannot be empty.");
-        } else if (bundles.stream().anyMatch(b -> b.getName().equalsIgnoreCase(bundleName))) {
-            showAlert("Invalid Bundle", "A bundle with this name already exists.");
-        } else if (bundles.size() >= maxBundles) {
-            showAlert("Invalid Bundle", "The maximum number of bundles has been reached. Please delete a bundle before adding a new one.");
-        } else {
-            CoolSuppliesFeatureSet4Controller.addBundle(bundleName, 0, ""); // Add with default discount and grade (adjust as needed)
-            ViewUtils.showSuccess("Bundle added successfully.");
-
-            // Dynamically add the new bundle button
-            addBundleButtonToUI(bundleName);
+    @FXML
+    void addNewBundle(ActionEvent event) {
+        // Create a custom dialog for adding a bundle
+        Dialog<String[]> dialog = new Dialog<>();
+        dialog.setTitle("Add Bundle");
+        dialog.setHeaderText("Enter the details of the new bundle:");
+    
+        // Apply yellow background to the dialog pane for better visibility
+        dialog.getDialogPane().setStyle("-fx-background-color: #FEDC67;");
+    
+        // Create input fields for bundle details
+        TextField nameField = new TextField();
+        nameField.setPromptText("Enter bundle name");
+    
+        TextField discountField = new TextField();
+        discountField.setPromptText("Enter discount percentage (0-100)");
+    
+        ComboBox<String> gradeLevelComboBox = new ComboBox<>();
+        gradeLevelComboBox.setPromptText("Select grade level");
+    
+        // Populate grade levels from the backend
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+        for (TOGrade grade : grades) {
+            gradeLevelComboBox.getItems().add(grade.getLevel());
         }
-    });
+    
+        // Create labels with bold styling for each field
+        Label nameLabel = new Label("Bundle Name:");
+        nameLabel.setStyle("-fx-font-weight: bold;");
+        Label discountLabel = new Label("Discount:");
+        discountLabel.setStyle("-fx-font-weight: bold;");
+        Label gradeLevelLabel = new Label("Grade Level:");
+        gradeLevelLabel.setStyle("-fx-font-weight: bold;");
+    
+        // Layout the input fields and labels
+        VBox content = new VBox(
+                nameLabel, nameField,
+                discountLabel, discountField,
+                gradeLevelLabel, gradeLevelComboBox
+        );
+        content.setSpacing(10);
+        dialog.getDialogPane().setContent(content);
+    
+        // Add "Add" button to the dialog
+        ButtonType addButtonType = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(addButtonType);
+    
+        // Process user input when "Add" button is clicked
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == addButtonType) {
+                String name = nameField.getText();
+                String discountText = discountField.getText();
+                String gradeLevel = gradeLevelComboBox.getValue();
+    
+                // Validate inputs
+                if (name == null || name.trim().isEmpty()) {
+                    ViewUtils.showError("Bundle name cannot be empty.");
+                    return null;
+                }
+    
+                if (discountText == null || discountText.trim().isEmpty()) {
+                    ViewUtils.showError("Discount percentage cannot be empty.");
+                    return null;
+                }
+    
+                try {
+                    int discount = Integer.parseInt(discountText);
+                    if (discount < 0 || discount > 100) {
+                        ViewUtils.showError("Discount must be between 0 and 100.");
+                        return null;
+                    }
+                } catch (NumberFormatException e) {
+                    ViewUtils.showError("Discount must be a valid integer.");
+                    return null;
+                }
+    
+                if (gradeLevel == null || gradeLevel.trim().isEmpty()) {
+                    ViewUtils.showError("Grade level must be selected.");
+                    return null;
+                }
+    
+                return new String[]{name, discountText, gradeLevel};
+            }
+            return null;
+        });
+    
+        dialog.showAndWait().ifPresent(result -> {
+            String name = result[0];
+            int discount = Integer.parseInt(result[1]);
+            String gradeLevel = result[2];
+    
+            // Add the bundle via the controller
+            String response = CoolSuppliesFeatureSet4Controller.addBundle(name, discount, gradeLevel);
+    
+            if (response.isEmpty()) {
+                ViewUtils.showSuccess("Bundle added successfully.");
+                refreshBundleButtons(); // Refresh UI to show the new bundle
+            } else {
+                ViewUtils.showError("Failed to add bundle: " + response);
+            }
+        });
+    }
+    
+    
+
+@FXML
+public void removeBundle(ActionEvent event) {
+    // Ensure a bundle is selected
+    if (selectedBundle == null) {
+        ViewUtils.showError("Please select a bundle to remove.");
+        return;
+    }
+
+    // Attempt to remove the bundle
+    String response = CoolSuppliesFeatureSet4Controller.deleteBundle(selectedBundle);
+
+    if (response.isEmpty()) {
+        // Display success message
+        ViewUtils.showSuccess("Bundle removed successfully.");
+        
+        // Refresh the UI dynamically
+        refreshBundleButtons();
+    } else {
+        // Display error message
+        ViewUtils.showError(response);
+    }
 }
+
 
 private void addBundleButtonToUI(String bundleName) {
     // Create a button for the new bundle
@@ -1011,9 +1134,4 @@ private void addBundleButtonToUI(String bundleName) {
     // Add the button to the VBox
     bundlesVBox.getChildren().add(bundleButton);
 }
-
-    
-    
-
-
 }
