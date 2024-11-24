@@ -1,16 +1,100 @@
 {
   "CoolSupplies": {
     "students": [
-      ""
+      {
+        "Student": {
+          "name": "cassa",
+          "coolSupplies": {
+            "@reference": "../../.."
+          },
+          "orders": [
+            ""
+          ],
+          "grade": {
+            "level": "10th",
+            "bundle": {
+              "name": "cs",
+              "orderItems": [
+                ""
+              ],
+              "discount": 20,
+              "coolSupplies": {
+                "@reference": "../../../../.."
+              },
+              "grade": {
+                "@reference": "../.."
+              },
+              "bundleItems": [
+                ""
+              ]
+            },
+            "students": [
+              {
+                "Student": {
+                  "@reference": "../../.."
+                }
+              }
+            ],
+            "coolSupplies": {
+              "@reference": "../../../.."
+            }
+          }
+        }
+      }
     ],
     "parents": [
       ""
     ],
     "items": [
-      ""
+      {
+        "Item": {
+          "name": "crayon",
+          "orderItems": [
+            ""
+          ],
+          "price": 2,
+          "coolSupplies": {
+            "@reference": "../../.."
+          },
+          "bundleItems": [
+            ""
+          ]
+        }
+      }
     ],
     "bundles": [
-      ""
+      {
+        "GradeBundle": [
+          {
+            "@reference": "../../students/Student/grade/bundle"
+          },
+          {
+            "name": "vdsdv",
+            "orderItems": [
+              ""
+            ],
+            "discount": 10,
+            "coolSupplies": {
+              "@reference": "../../.."
+            },
+            "grade": {
+              "level": "5th",
+              "bundle": {
+                "@reference": "../.."
+              },
+              "students": [
+                ""
+              ],
+              "coolSupplies": {
+                "@reference": "../../../.."
+              }
+            },
+            "bundleItems": [
+              ""
+            ]
+          }
+        ]
+      }
     ],
     "bundleItems": [
       ""
@@ -25,22 +109,10 @@
       {
         "Grade": [
           {
-            "level": "5th",
-            "students": [
-              ""
-            ],
-            "coolSupplies": {
-              "@reference": "../../.."
-            }
+            "@reference": "../../bundles/GradeBundle[2]/grade"
           },
           {
-            "level": "10th",
-            "students": [
-              ""
-            ],
-            "coolSupplies": {
-              "@reference": "../../.."
-            }
+            "@reference": "../../students/Student/grade"
           },
           {
             "level": "17th",

@@ -114,8 +114,70 @@
                     </VBox>
                 </HBox>
             </content></Tab>
-            <Tab fx:id="ParentsTab" text="              Parents" />
-            <Tab fx:id="BundlesTab" text="              Bundles" />
+                        <Tab fx:id="ParentsTab" text="              Parents" />
+                        <Tab fx:id="BundlesTab" text="              Bundles">
+    <content>
+        <!-- Main Content -->
+        <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
+            <!-- Left Section: Bundles -->
+            <VBox prefHeight="453.0" prefWidth="162.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray;">
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles" />
+                     <Button fx:id="addBundlesButton" mnemonicParsing="false" onAction="#addNewBundle" text="add +" />
+                <!-- VBox for dynamically added ToggleButtons -->
+                <VBox fx:id="bundlesVBox" spacing="5">
+                    <!-- ToggleButtons for bundles will be added dynamically here -->
+                </VBox>
+            </VBox>
+
+            <!-- Right Section: Items in Bundle -->
+            <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in current Bundle" />
+                <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
+                    <Button fx:id="addItemsButton" layoutX="10.0" layoutY="10.0" onAction="#addItemsClicked" text="+  Add" />
+                    <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Edit">
+                        <graphic>
+                            <ImageView fitHeight="15" fitWidth="15">
+                                <image>
+                                    <Image url="@pictures/edit.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="deleteItemsButton" onAction="#deleteItemsClicked" text="Delete">
+                        <graphic>
+                            <ImageView fitHeight="15" fitWidth="15">
+                                <image>
+                                    <Image url="@pictures/delete.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="sortItemsButton" layoutX="747.0" layoutY="10.0" onAction="#sortItemsClicked" text="Sort">
+                        <graphic>
+                            <ImageView fitHeight="15" fitWidth="15">
+                                <image>
+                                    <Image url="@pictures/sort.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+                <TableView fx:id="itemsTableView">
+                    <columns>
+                        <TableColumn fx:id="itemSelectColumn" prefWidth="60.0" text="Select" />
+                        <TableColumn fx:id="itemNameColumn" prefWidth="750.0" text="Name" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </content>
+</Tab>
+
+
+
+
+
+            
             <Tab fx:id="GradesTab" onSelectionChanged="#selectGradesTab" text="              Grades">
             <content>
                <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
@@ -146,6 +208,8 @@
                   </children>
                </HBox>
             </content></Tab>
+
+            
             <Tab fx:id="AllItemsTab" text="              All Items" />
         </tabs>
       <padding>
