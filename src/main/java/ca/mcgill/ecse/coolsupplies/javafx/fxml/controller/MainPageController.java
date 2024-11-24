@@ -397,7 +397,24 @@ public class MainPageController {
 
   @FXML
   public void adminClicked(ActionEvent event) {
+    try {
+      // Load the ListOfOrdersPage.fxml
+      FXMLLoader loader = new FXMLLoader(
+              getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/ChangeAdminPassword.fxml"));
+      Parent listOfOrdersPage = loader.load();
 
+      // Get the current stage
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Set the new scene
+      stage.setScene(new Scene(listOfOrdersPage));
+      stage.show();
+
+    } catch (IOException e) {
+      // Handle the exception
+      e.printStackTrace();
+      ViewUtils.showError("Unable to load the Admin Password Change page.");
+    }
   }
 
   @FXML
