@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<HBox spacing="20" style="-fx-padding: 10; -fx-background-color: white;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<!-- Left Section: Bundles -->
+<VBox prefHeight="453.0" prefWidth="200.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFF7E6; -fx-border-color: lightgray;">
+    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles" />
+    <Button fx:id="addBundleButton" text="+ Add Bundle" onAction="#addBundleClicked" style="-fx-background-color: #FFF7E6; -fx-border-color: lightgray;" />
+    <VBox spacing="5">
+        <ToggleButton fx:id="grade1BundleButton" text="Grade 1" onAction="#grade1BundleClicked" style="-fx-font-size: 14px;" />
+        <ToggleButton fx:id="grade2BundleButton" text="Grade 2" onAction="#grade2BundleClicked" style="-fx-font-size: 14px;" />
+        <ToggleButton fx:id="grade3BundleButton" text="Grade 3" onAction="#grade3BundleClicked" style="-fx-font-size: 14px;" />
+        <ToggleButton fx:id="grade4BundleButton" text="Grade 4" onAction="#grade4BundleClicked" style="-fx-font-size: 14px;" />
+        <ToggleButton fx:id="grade5BundleButton" text="Grade 5" onAction="#grade5BundleClicked" style="-fx-font-size: 14px;" />
+    </VBox>
+</VBox>
+
+<!-- Right Section: Bundle Items -->
+<VBox prefHeight="453.0" prefWidth="798.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFDF4; -fx-border-color: lightgray;">
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="bundleTitleLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Bundle Items" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="editBundleButton" text="Edit Bundle" onAction="#editBundleClicked" style="-fx-background-color: #FFFDF4; -fx-border-color: lightgray;" />
+        <Button fx:id="sortItemsButton" text="Sort Items" onAction="#sortItemsClicked" style="-fx-background-color: #FFFDF4; -fx-border-color: lightgray;" />
+    </HBox>
+
+    <TableView fx:id="bundleItemsTable" prefHeight="400.0">
+        <columns>
+            <TableColumn fx:id="selectColumn" prefWidth="60.0" text="Select" />
+            <TableColumn fx:id="itemColumn" prefWidth="600.0" text="Items" />
+            <TableColumn fx:id="importanceColumn" prefWidth="100.0" text="Importance" />
+        </columns>
+    </TableView>
+</VBox>
+</HBox>

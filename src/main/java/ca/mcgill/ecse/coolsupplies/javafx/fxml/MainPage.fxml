@@ -114,8 +114,87 @@
                     </VBox>
                 </HBox>
             </content></Tab>
-            <Tab fx:id="ParentsTab" text="              Parents" />
-            <Tab fx:id="BundlesTab" text="              Bundles" />
+                        <Tab fx:id="ParentsTab" text="              Parents" />
+<Tab fx:id="BundlesTab" text="              Bundles">
+    <content>
+        <!-- Main Content -->
+        <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
+            <!-- Left Section: Bundles -->
+            <VBox prefHeight="436.0" prefWidth="382.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray;">
+                <children>
+                    <HBox spacing="10">
+                        <children>
+                            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles" />
+                            <Button fx:id="addBundlesButton" mnemonicParsing="false" onAction="#addNewBundle" text="Add +" />
+                            <Button fx:id="removeBundleButton" onAction="#removeBundle" text="Delete">
+                                <graphic>
+                                    <ImageView fitHeight="15" fitWidth="15">
+                                        <image>
+                                            <Image url="@pictures/delete.png" />
+                                        </image>
+                                    </ImageView>
+                                </graphic>
+                            </Button>
+                        </children>
+                    </HBox>
+                    <!-- VBox for dynamically added ToggleButtons -->
+                    <VBox fx:id="bundlesVBox" spacing="5">
+                        <!-- ToggleButtons for bundles will be added dynamically here -->
+                    </VBox>
+                </children>
+            </VBox>
+
+            <!-- Right Section: Items in Bundle -->
+            <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+                <children>
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Current Bundle" />
+                    <HBox alignment="TOP_RIGHT" spacing="5">
+                        <children>
+                            <Button fx:id="addItemsButton" onAction="#addItemsClicked" text="Add +" />
+                            <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Edit">
+                                <graphic>
+                                    <ImageView fitHeight="15" fitWidth="15">
+                                        <image>
+                                            <Image url="@pictures/edit.png" />
+                                        </image>
+                                    </ImageView>
+                                </graphic>
+                            </Button>
+                            <Button fx:id="deleteItemsButton" onAction="#deleteItemsClicked" text="Delete">
+                                <graphic>
+                                    <ImageView fitHeight="15" fitWidth="15">
+                                        <image>
+                                            <Image url="@pictures/delete.png" />
+                                        </image>
+                                    </ImageView>
+                                </graphic>
+                            </Button>
+                        </children>
+                    </HBox>
+                    <TableView fx:id="itemsTableView" prefHeight="346.0" prefWidth="750.0">
+                        <columns>
+                            <!-- Name Column -->
+                            <TableColumn fx:id="itemNameColumn" prefWidth="300.0" text="Name" />
+                            <!-- Quantity Column -->
+                            <TableColumn fx:id="itemQuantityColumn" prefWidth="200.0" text="Quantity" />
+                            <!-- Importance Column -->
+                            <TableColumn fx:id="itemImportanceColumn" prefWidth="250.0" text="Importance" />
+                        </columns>
+                    </TableView>
+                </children>
+            </VBox>
+        </HBox>
+    </content>
+</Tab>
+
+
+
+
+
+
+
+
+            
             <Tab fx:id="GradesTab" onSelectionChanged="#selectGradesTab" text="              Grades">
             <content>
                <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
@@ -146,6 +225,8 @@
                   </children>
                </HBox>
             </content></Tab>
+
+            
             <Tab fx:id="AllItemsTab" text="              All Items" />
         </tabs>
       <padding>
