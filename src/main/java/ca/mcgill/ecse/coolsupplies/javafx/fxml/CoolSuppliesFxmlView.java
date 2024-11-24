@@ -24,7 +24,7 @@ public class CoolSuppliesFxmlView extends Application {
         instance = this;
         try {
             // Load the main FXML layout file
-            var root = (Pane) FXMLLoader.load(getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/MainPage.fxml"));
+            var root = (Pane) FXMLLoader.load(getClass().getResource("MainPage.fxml"));
 
 
 

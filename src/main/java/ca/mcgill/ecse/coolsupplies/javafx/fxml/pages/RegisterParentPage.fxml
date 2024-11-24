@@ -1,14 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.pages.RegisterParentPage"
-            prefHeight="400.0" prefWidth="600.0">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: FFFCF2;" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.RegisterParentController">
+   <children>
+      <VBox layoutX="92.0" layoutY="48.0" prefHeight="291.0" prefWidth="251.0">
+         <children>
+            <!-- Logo Image -->
+            <ImageView fitHeight="93.0" fitWidth="417.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../pictures/cool%20supplies%20clear.png" />
+               </image>
+            </ImageView>
 
+            <!-- Empty HBox for spacing -->
+            <HBox prefHeight="100.0" prefWidth="200.0" />
+
+            <!-- HBox to Center the TextFlow -->
+            <HBox alignment="CENTER" prefHeight="181.0" prefWidth="429.0" spacing="5">
+               <!-- TextFlow containing two Text nodes -->
+               <TextFlow lineSpacing="4" textAlignment="CENTER">
+                  <!-- Bold text part -->
+                  <Text style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Register for a Parent Account" />
+                  <!-- Regular text part -->
+                  <Text style="-fx-font-size: 12px;" text="&#10;Enter your details below to sign up for the app and&#10;keep track of your kids supplies!" />
+               </TextFlow>
+            </HBox>
+
+            <!-- Form fields -->
+            <TextField fx:id="emailField" promptText="Email Address...">
+               <VBox.margin>
+                  <Insets left="80.0" right="80.0" />
+               </VBox.margin>
+            </TextField>
+            <PasswordField fx:id="passwordField" promptText="Password...">
+               <VBox.margin>
+                  <Insets left="80.0" right="80.0" />
+               </VBox.margin>
+            </PasswordField>
+            <TextField fx:id="nameField" promptText="Name...">
+               <VBox.margin>
+                  <Insets left="80.0" right="80.0" />
+               </VBox.margin>
+            </TextField>
+            <TextField fx:id="phoneField" promptText="Phone number (optional)...">
+               <VBox.margin>
+                  <Insets left="80.0" right="80.0" />
+               </VBox.margin>
+            </TextField>
+
+            <!-- Button to register -->
+            <Button fx:id="getStartedButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="308.0" text="Get Started!">
+               <VBox.margin>
+                  <Insets left="120.0" right="120.0" />
+               </VBox.margin>
+            </Button>
+
+            <!-- Legal text -->
+            <TextFlow lineSpacing="4" textAlignment="CENTER">
+               <!-- Regular text before bold -->
+               <Text style="-fx-font-size: 12px;" text="By clicking continue, you agree to our&#10;" wrappingWidth="418.47265625" />
+               <!-- Bold text: Terms of Service -->
+               <Text style="-fx-font-size: 12px; -fx-font-weight: bold;" text="Terms of Service" />
+               <!-- Regular text: and -->
+               <Text style="-fx-font-size: 12px;" text=" and " />
+               <!-- Bold text: Privacy Policy -->
+               <Text style="-fx-font-size: 12px; -fx-font-weight: bold;" text="Privacy Policy" />
+            </TextFlow>
+         </children>
+      </VBox>
+   </children>
 </AnchorPane>

@@ -1,26 +1,25 @@
 package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
-import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet2Controller;
-
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet7Controller;
-import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 
 import ca.mcgill.ecse.coolsupplies.controller.TOGrade;
 import ca.mcgill.ecse.coolsupplies.controller.TOStudent;
-import ca.mcgill.ecse.coolsupplies.model.Grade;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
+import javafx.scene.input.MouseEvent;
 
-import java.util.ArrayList;
+
 import java.util.List;
 
 
@@ -41,9 +40,57 @@ public class MainPageController {
     @FXML private ToggleButton grade7StudentsButton;
     @FXML private ToggleButton grade8StudentsButton;
 
-    @FXML private Button deleteStudentsButton;
+    @FXML // fx:id="GridPane"
+    private GridPane gridPane; // Value injected by FXMLLoader
 
-    @FXML private VBox gradesVBox;
+
+    @FXML // fx:id="AllItemsTab"
+    private Tab AllItemsTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="BundlesTab"
+    private Tab BundlesTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="GradesTab"
+    private Tab GradesTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="ParentsTab"
+    private Tab ParentsTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="StudentTab"
+    private Tab StudentTab; // Value injected by FXMLLoader
+
+    @FXML // fx:id="addGradeButton"
+    private Button addGradeButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="addStudentsButton"
+    private Button addStudentsButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="adminButton"
+    private Button adminButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="deleteStudentsButton"
+    private Button deleteStudentsButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="deleteStudentsButton1"
+    private Button deleteStudentsButton1; // Value injected by FXMLLoader
+
+    @FXML // fx:id="editStudentsButton"
+    private Button editStudentsButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="editStudentsButton1"
+    private Button editStudentsButton1; // Value injected by FXMLLoader
+
+    @FXML // fx:id="gradesVBox"
+    private VBox gradesVBox; // Value injected by FXMLLoader
+
+    @FXML // fx:id="ordersButton"
+    private Button ordersButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="sortStudentsButton"
+    private Button sortStudentsButton; // Value injected by FXMLLoader
+
+    @FXML // fx:id="sortStudentsButton1"
+    private Button sortStudentsButton1; // Value injected by FXMLLoader
 
     @FXML
     public void initialize() {
@@ -80,50 +127,56 @@ public class MainPageController {
     // Event Listener for Delete Button
     @FXML
     public void deleteStudentsClicked(ActionEvent event) {
-        // Get selected row
-        StudentTableRow selectedRow = studentsTableView.getSelectionModel().getSelectedItem();
-        if (selectedRow == null) {
-            ViewUtils.showError("Please select a student to delete.");
-            return;
-        }
-
-        // Ensure that a grade is selected before proceeding
+        // Check if a grade is selected
         if (selectedGradeLevel == null) {
             ViewUtils.showError("Please select a grade to view students.");
             return;
         }
 
-        // Delete the student
-        String result = CoolSuppliesFeatureSet2Controller.deleteStudent(selectedRow.getStudentName());
-        if (result.isEmpty()) {
-            ViewUtils.showSuccess("Student deleted successfully.");
-            // Refresh the table after deletion
-            studentsTableView.getItems().remove(selectedRow);
-            updateStudentsTable(selectedGradeLevel); // Refresh the table for the specific grade level
+        // Try to get the name from the selected table row
+        StudentTableRow selectedRow = studentsTableView.getSelectionModel().getSelectedItem();
+        String studentNameToDelete = null;
+
+        if (selectedRow != null) {
+            // If a table row is selected, use the student's name
+            studentNameToDelete = selectedRow.getStudentName();
         } else {
-            ViewUtils.showError(result);
+            // If no row is selected, prompt the user for the name
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.setTitle("Delete Student");
+            dialog.setHeaderText("Delete a Student");
+            dialog.setContentText("Please enter the student's name:");
+
+            // Apply yellow background to the entire dialog pane
+            dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+            // Get the input from the dialog
+            studentNameToDelete = dialog.showAndWait().orElse(null);
+
+            // Validate the input
+            if (studentNameToDelete != null) {
+                studentNameToDelete = studentNameToDelete.trim();
+            }
         }
 
-        // Create a TextInputDialog to delete by name (if desired)
-        TextInputDialog dialog = new TextInputDialog();
-        dialog.setTitle("Delete Student");
-        dialog.setHeaderText("Delete a Student");
-        dialog.setContentText("Please enter the student's name:");
+        // Proceed only if a valid name is provided
+        if (studentNameToDelete != null && !studentNameToDelete.isEmpty()) {
+            // Attempt to delete the student
+            String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete);
 
-        // Show the dialog and capture the user input
-        dialog.showAndWait().ifPresent(name -> {
-            // Call the controller to delete the student by name
-            String deleteResult = CoolSuppliesFeatureSet2Controller.deleteStudent(name);
-
-            if (deleteResult.isEmpty()) {
+            if (result.isEmpty()) {
                 ViewUtils.showSuccess("Student deleted successfully.");
-                // Refresh the table after deletion
-                updateStudentsTable(selectedGradeLevel); // Refresh the table for the specific grade level
+                // Refresh the table for the specific grade level
+                updateStudentsTable(selectedGradeLevel);
             } else {
-                ViewUtils.showError(deleteResult);
+                ViewUtils.showError(result);
             }
-        });
+        } else {
+            ViewUtils.showError("No student name was provided or selected.");
+        }
     }
+
+
 
 
 
@@ -131,7 +184,7 @@ public class MainPageController {
         gradesVBox.getChildren().clear(); // Clear existing grade buttons
 
         // Get the list of grades available from the model (no need to modify the feature controller)
-        List<TOGrade> grades = getGradesFromModel();
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
 
         // Dynamically create and add a ToggleButton for each grade
         for (TOGrade grade : grades) {
@@ -139,7 +192,8 @@ public class MainPageController {
             gradeButton.setOnAction(this::handleGradeButtonClick); // Handle button click
 
             // Optionally add an image to the button
-            ImageView imageView = new ImageView(new Image("@../../../../../../../../../../../apple.png")); // Adjust image path if necessary
+            Image image = new Image(getClass().getResource("../pictures/apple.png").toExternalForm());
+            ImageView imageView = new ImageView(image); // Adjust image path if necessary
             imageView.setFitHeight(24);
             imageView.setFitWidth(24);
             gradeButton.setGraphic(imageView);
@@ -157,20 +211,6 @@ public class MainPageController {
         selectedGradeLevel = button.getText(); // Store the selected grade
         updateStudentsTable(selectedGradeLevel); // Update the student table based on the selected grade
     }
-
-    // This method fetches the list of grades from the model (the list is not static)
-    public List<TOGrade> getGradesFromModel() {
-        // Assuming you have a method to fetch grades from the model
-        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-        List<TOGrade> gradeList = new ArrayList<>();
-        for (Grade grade : coolSupplies.getGrades()) {
-            gradeList.add(new TOGrade(grade.getLevel()));
-        }
-        return gradeList;
-    }
-
-
-
 
     // Inner class representing a row in the students table
     public static class StudentTableRow {
@@ -198,25 +238,48 @@ public class MainPageController {
         dialog.setTitle("Add Student");
         dialog.setHeaderText("Add a New Student");
 
+        // Apply yellow background to the entire dialog pane
+        dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
         // Create fields for input
         TextField nameField = new TextField();
         nameField.setPromptText("Enter student name");
-        TextField gradeField = new TextField();
-        gradeField.setPromptText("Enter grade level");
 
-        VBox content = new VBox(new Label("Name:"), nameField, new Label("Grade Level:"), gradeField);
+        // Create a ComboBox for grade selection
+        ComboBox<String> gradeComboBox = new ComboBox<>();
+        gradeComboBox.setPromptText("Select grade level");
+
+        // Populate ComboBox with available grades
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+        for (TOGrade grade : grades) {
+            gradeComboBox.getItems().add(grade.getLevel());
+        }
+
+        // Create labels with bold text
+        Label nameLabel = new Label("Name:");
+        nameLabel.setStyle("-fx-font-weight: bold;"); // Make "Name" label bold
+        Label gradeLabel = new Label("Grade Level:");
+        gradeLabel.setStyle("-fx-font-weight: bold;"); // Make "Grade Level" label bold
+
+        // Layout
+        VBox content = new VBox(nameLabel, nameField, gradeLabel, gradeComboBox);
         content.setSpacing(10);
         dialog.getDialogPane().setContent(content);
 
         // Add buttons
         ButtonType addButtonType = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
-        ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
-        dialog.getDialogPane().getButtonTypes().addAll(addButtonType, cancelButtonType);
+        dialog.getDialogPane().getButtonTypes().addAll(addButtonType);
 
         // Process input
         dialog.setResultConverter(dialogButton -> {
             if (dialogButton == addButtonType) {
-                return new String[]{nameField.getText(), gradeField.getText()};
+                String name = nameField.getText();
+                String gradeLevel = gradeComboBox.getValue(); // Retrieve selected grade
+                if (name == null || name.isEmpty() || gradeLevel == null || gradeLevel.isEmpty()) {
+                    ViewUtils.showError("Name and grade level are required.");
+                    return null;
+                }
+                return new String[]{name, gradeLevel};
             }
             return null;
         });
@@ -235,6 +298,8 @@ public class MainPageController {
         });
     }
 
+
+
     @FXML
     public void editStudentsClicked(ActionEvent event) {
         // Create a custom dialog
@@ -242,31 +307,60 @@ public class MainPageController {
         dialog.setTitle("Edit Student");
         dialog.setHeaderText("Edit an Existing Student");
 
+        // Apply yellow background to the entire dialog pane
+        dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
         // Create fields for input
         TextField currentNameField = new TextField();
         currentNameField.setPromptText("Enter current student name");
         TextField newNameField = new TextField();
         newNameField.setPromptText("Enter new name");
-        TextField newGradeField = new TextField();
-        newGradeField.setPromptText("Enter new grade level");
 
+        // Create a ComboBox for grade selection
+        ComboBox<String> gradeComboBox = new ComboBox<>();
+        gradeComboBox.setPromptText("Select new grade level");
+
+        // Populate ComboBox with available grades
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+        for (TOGrade grade : grades) {
+            gradeComboBox.getItems().add(grade.getLevel());
+        }
+
+        // Create labels
+        Label currentNameLabel = new Label("Current Name:");
+        currentNameLabel.setStyle("-fx-font-weight: bold;");
+        Label newNameLabel = new Label("New Name:");
+        newNameLabel.setStyle("-fx-font-weight: bold;");
+        Label gradeLabel = new Label("New Grade Level:");
+        gradeLabel.setStyle("-fx-font-weight: bold;");
+
+        // Layout
         VBox content = new VBox(
-                new Label("Current Name:"), currentNameField,
-                new Label("New Name:"), newNameField,
-                new Label("New Grade Level:"), newGradeField
+                currentNameLabel, currentNameField,
+                newNameLabel, newNameField,
+                gradeLabel, gradeComboBox
         );
         content.setSpacing(10);
         dialog.getDialogPane().setContent(content);
 
         // Add buttons
         ButtonType editButtonType = new ButtonType("Edit", ButtonBar.ButtonData.OK_DONE);
-        ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
-        dialog.getDialogPane().getButtonTypes().addAll(editButtonType, cancelButtonType);
+        dialog.getDialogPane().getButtonTypes().addAll(editButtonType);
 
         // Process input
         dialog.setResultConverter(dialogButton -> {
             if (dialogButton == editButtonType) {
-                return new String[]{currentNameField.getText(), newNameField.getText(), newGradeField.getText()};
+                String currentName = currentNameField.getText();
+                String newName = newNameField.getText();
+                String newGradeLevel = gradeComboBox.getValue(); // Retrieve selected grade
+
+                if (currentName == null || currentName.isEmpty() ||
+                        newName == null || newName.isEmpty() ||
+                        newGradeLevel == null || newGradeLevel.isEmpty()) {
+                    ViewUtils.showError("All fields are required.");
+                    return null;
+                }
+                return new String[]{currentName, newName, newGradeLevel};
             }
             return null;
         });
@@ -285,6 +379,7 @@ public class MainPageController {
             }
         });
     }
+
 
     @FXML
     public void sortStudentsClicked(ActionEvent event) {
@@ -306,4 +401,94 @@ public class MainPageController {
     public void ordersClicked(ActionEvent event) {
 
     }
+
+    @FXML
+    void selectGradesTab(Event event) {
+        refreshGradeButtons();
+    }
+
+    private void refreshGradeButtons() {
+        gridPane.getChildren().clear();
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+
+        for (int i = 0; i < grades.size(); i++) {
+            String gradeName = grades.get(i).getLevel();
+
+            Button gradeButton = new Button(gradeName);
+            gradeButton.setStyle("-fx-background-color: #FFD700; -fx-text-fill: #000; -fx-font-size: 14px; -fx-font-weight: bold;");
+            gradeButton.setMinWidth(120);
+            gradeButton.setMinHeight(50);
+
+            // Add context menu for update/delete options
+            ContextMenu contextMenu = new ContextMenu();
+            MenuItem updateMenuItem = new MenuItem("Update");
+            updateMenuItem.setOnAction(event -> updateGrade(gradeName, grades));
+            MenuItem deleteMenuItem = new MenuItem("Delete");
+            deleteMenuItem.setOnAction(event -> deleteGrade(gradeName, grades));
+            contextMenu.getItems().addAll(updateMenuItem, deleteMenuItem);
+
+            gradeButton.setOnContextMenuRequested(event -> contextMenu.show(gradeButton, event.getScreenX(), event.getScreenY()));
+
+            gradeButton.setOnMouseClicked((MouseEvent event) -> {
+                if (event.getClickCount() == 1) {
+                    System.out.println("Grade selected: " + gradeName);
+                }
+            });
+
+            gridPane.add(gradeButton, i % 3, i / 3); // Arrange buttons in a grid
+        }
+    }
+
+    private void updateGrade(String gradeName, List<TOGrade> grades) {
+        TextInputDialog dialog = new TextInputDialog(gradeName);
+        dialog.setTitle("Update Grade");
+        dialog.setHeaderText("Edit the name of the grade:");
+        dialog.setContentText("Grade:");
+
+        dialog.showAndWait().ifPresent(newGradeName -> {
+            if (!newGradeName.isEmpty() && CoolSuppliesFeatureSet7Controller.getGrade(gradeName) != null) {
+                CoolSuppliesFeatureSet7Controller.updateGrade(gradeName, newGradeName);
+                refreshGradeButtons();
+            } else {
+                showAlert("Invalid Grade", "The grade name is either empty or already exists.");
+            }
+        });
+    }
+
+    private void deleteGrade(String gradeName, List<TOGrade> grades) {
+        CoolSuppliesFeatureSet7Controller.deleteGrade(gradeName);
+        refreshGradeButtons();
+    }
+
+    private void showAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    @FXML
+    void addNewGrade(ActionEvent event) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Add Grade");
+        dialog.setHeaderText("Enter the name of the new grade:");
+        dialog.setContentText("Grade:");
+
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+        int numberOfGrades = grades.size();
+
+        dialog.showAndWait().ifPresent(gradeName -> {
+            if (!gradeName.isEmpty() && CoolSuppliesFeatureSet7Controller.getGrade(gradeName) == null & numberOfGrades <= 12) {
+                CoolSuppliesFeatureSet7Controller.addGrade(gradeName);
+                refreshGradeButtons();
+            } else if (numberOfGrades > 12) {
+                showAlert("Invalid Grade", "The maximum number of grades hs been reached. Please delete a grade before adding a new one.");
+            }
+            else {
+                showAlert("Invalid Grade", "The grade name is either empty or already exists.");
+            }
+        });
+    }
+
 }
