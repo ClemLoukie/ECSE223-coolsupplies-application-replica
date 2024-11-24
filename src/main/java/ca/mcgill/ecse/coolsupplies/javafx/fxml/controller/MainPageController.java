@@ -459,6 +459,7 @@ public class MainPageController {
 
       gridPane.add(gradeButton, i % 3, i / 3); // Arrange buttons in a grid
     }
+    updateGradeButtons();
   }
 
   private void updateGrade(String gradeName, List<TOGrade> grades) {
