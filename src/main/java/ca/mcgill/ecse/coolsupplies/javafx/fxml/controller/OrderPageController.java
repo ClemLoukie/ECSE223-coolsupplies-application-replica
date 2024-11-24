@@ -1,5 +1,6 @@
 package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
+import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.controller.*;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -9,7 +10,14 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.collections.ObservableList;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.scene.Node;
+import java.io.IOException;
 
+import java.io.IOException;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
@@ -17,46 +25,75 @@ import java.util.List;
 public class OrderPageController {
 
   // Shared between views
-  @FXML private Button adminButton;
-  @FXML private Button ordersButton;
-  @FXML private Button returnHomeButton;
+  @FXML
+  private Button adminButton;
+  @FXML
+  private Button ordersButton;
+  @FXML
+  private Button returnHomeButton;
   // Persistent sidebar
-  @FXML private ChoiceBox<String> parentBox;
-  @FXML private VBox ordersVBox;
-  @FXML private ToggleGroup toggleGroup1;
-  @FXML private ToggleButton newOrderToggleButton;
+  @FXML
+  private ChoiceBox<String> parentBox;
+  @FXML
+  private VBox ordersVBox;
+  @FXML
+  private ToggleGroup toggleGroup1;
+  @FXML
+  private ToggleButton newOrderToggleButton;
 
   // Order management welcome view
-  @FXML private VBox orderManagementMenuVBox;
-  @FXML private Button goBackViewOrdersButton;
+  @FXML
+  private VBox orderManagementMenuVBox;
+  @FXML
+  private Button goBackViewOrdersButton;
 
   // New order view
-  @FXML private VBox newOrderVBox;
-  @FXML private ChoiceBox<String> studentBox;
-  @FXML private ChoiceBox<String> purchaseLevelBox;
-  @FXML private Button continueButton;
+  @FXML
+  private VBox newOrderVBox;
+  @FXML
+  private ChoiceBox<String> studentBox;
+  @FXML
+  private ChoiceBox<String> purchaseLevelBox;
+  @FXML
+  private Button continueButton;
 
   // View order view
-  @FXML private VBox viewOrderVBox;
-  @FXML private Button cancelOrderButton;
-  @FXML private Button payOrPickupOrderButton;
-  @FXML private Button updateStudentAndPurchaseLevelButton;
-  @FXML private Button editOrderItemsButton;
+  @FXML
+  private VBox viewOrderVBox;
+  @FXML
+  private Button cancelOrderButton;
+  @FXML
+  private Button payOrPickupOrderButton;
+  @FXML
+  private Button updateStudentAndPurchaseLevelButton;
+  @FXML
+  private Button editOrderItemsButton;
 
   // Update student and purchase level view
-  @FXML private VBox updateStudentAndPurchaseLevelVBox;
-  @FXML private ToggleGroup toggleGroup2;
-  @FXML private RadioButton mandatoryRadioButton;
-  @FXML private RadioButton optionalRadioButton;
-  @FXML private RadioButton recommendedRadioButton;
-  @FXML private ChoiceBox<String> studentBox1;
-  @FXML private Button cancelPurchaseLevelButton;
-  @FXML private Button savePurchaseLevelButton;
+  @FXML
+  private VBox updateStudentAndPurchaseLevelVBox;
+  @FXML
+  private ToggleGroup toggleGroup2;
+  @FXML
+  private RadioButton mandatoryRadioButton;
+  @FXML
+  private RadioButton optionalRadioButton;
+  @FXML
+  private RadioButton recommendedRadioButton;
+  @FXML
+  private ChoiceBox<String> studentBox1;
+  @FXML
+  private Button cancelPurchaseLevelButton;
+  @FXML
+  private Button savePurchaseLevelButton;
 
   // Edit order items view
-  @FXML private VBox editOrderItemsVBox;
-  @FXML private Button cancelEditOrderItemsButton;
-  @FXML private Button saveOrderItemsButton;
+  @FXML
+  private VBox editOrderItemsVBox;
+  @FXML
+  private Button cancelEditOrderItemsButton;
+  @FXML
+  private Button saveOrderItemsButton;
 
   private VBox currentView;
   private TOParent parentSelected;
@@ -72,7 +109,7 @@ public class OrderPageController {
     parentBox.setOnAction(action -> {
       parentSelected = CoolSuppliesFeatureSet1Controller.getParent(parentBox.getValue());
       updateOrderButtons();
-    } );
+    });
     toggleGroup1.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
       @Override
       public void changed(ObservableValue<? extends Toggle> observable, Toggle oldToggle, Toggle newToggle) {
@@ -94,13 +131,48 @@ public class OrderPageController {
   }
 
   @FXML
-  void ordersClicked(ActionEvent event) {
+  public void ordersClicked(ActionEvent event) {
     // Go back to view orders page
+    try {
+      // Load the ListOfOrdersPage.fxml
+      FXMLLoader loader = new FXMLLoader(
+          getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/ListOfOrdersPage.fxml"));
+      Parent listOfOrdersPage = loader.load();
+
+      // Get the current stage
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Set the new scene
+      stage.setScene(new Scene(listOfOrdersPage));
+      stage.show();
+
+    } catch (IOException e) {
+      // Handle the exception
+      e.printStackTrace();
+      ViewUtils.showError("Unable to load the List of Orders page.");
+    }
   }
 
   @FXML
   void returnHomeClicked(ActionEvent event) {
+    try {
+      // Load the MainPage.fxml
+      FXMLLoader loader = new FXMLLoader(
+          getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
+      Parent listOfOrdersPage = loader.load();
 
+      // Get the current stage
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Set the new scene
+      stage.setScene(new Scene(listOfOrdersPage));
+      stage.show();
+
+    } catch (IOException e) {
+      // Handle the exception
+      e.printStackTrace();
+      ViewUtils.showError("Unable to load the List of Orders page.");
+    }
   }
 
   // Persistent sidebar
@@ -120,13 +192,18 @@ public class OrderPageController {
 
   private void updateOrderButtons() {
     ordersVBox.getChildren().clear();
+
+    if (parentSelected == null) {
+      return;
+    }
+
     String parentEmail = parentSelected.getEmail();
     List<TOOrder> allOrders = CoolSuppliesFeatureOrderController.viewOrders();
 
     for (TOOrder order : allOrders) {
       if (order.getParentName().equals(parentEmail)) {
-        ToggleButton buttonToAdd = new ToggleButton(String.format("Order #%d (%s)", order.getOrderNumber(),
-                order.getStudentName()));
+        ToggleButton buttonToAdd = new ToggleButton(
+            String.format("Order #%d (%s)", order.getOrderNumber(), order.getStudentName()));
         buttonToAdd.setOnAction(action -> switchToOrder(order));
         ordersVBox.getChildren().add(buttonToAdd);
       }
@@ -141,7 +218,6 @@ public class OrderPageController {
     currentView = viewOrderVBox;
   }
 
-
   @FXML
   void newOrderPressed(ActionEvent event) {
     orderSelected = null;
@@ -149,14 +225,16 @@ public class OrderPageController {
 
     // Set up choice boxes
     updateStudentBox(studentBox);
-    purchaseLevelBox.setItems(FXCollections.observableArrayList("Mandatory","Recommended","Optional"));
+    purchaseLevelBox.setItems(FXCollections.observableArrayList("Mandatory", "Recommended", "Optional"));
 
     // Enable continue button once both boxes selected
     studentBox.setOnAction(action -> {
-      if (purchaseLevelBox.getValue().equals("")) continueButton.setDisable(false);
+      if (purchaseLevelBox.getValue().equals(""))
+        continueButton.setDisable(false);
     });
     purchaseLevelBox.setOnAction(action -> {
-      if (studentBox.getValue().equals("")) continueButton.setDisable(false);
+      if (studentBox.getValue().equals(""))
+        continueButton.setDisable(false);
     });
 
     currentView.setVisible(false);
@@ -166,7 +244,11 @@ public class OrderPageController {
 
   private void updateStudentBox(ChoiceBox<String> box) {
     box.getItems().clear();
-
+    
+    if (parentSelected == null) {
+      return;
+    }
+    
     List<TOStudent> studentsOfParent = CoolSuppliesFeatureSet6Controller.getStudentsOfParent(parentSelected.getEmail());
     ObservableList<String> boxItems = FXCollections.observableArrayList();
 
@@ -230,6 +312,16 @@ public class OrderPageController {
     switchToItemEditor();
   }
 
+  @FXML
+  void saveOrderItemsClicked(ActionEvent event) {
+
+  }
+
+  @FXML
+  void cancelEditOrderItemsClicked(ActionEvent event) {
+
+  }
+
   // Update purchase level view
 
   @FXML
@@ -239,9 +331,19 @@ public class OrderPageController {
 
   @FXML
   void saveStudentAndPurchaseLevelClicked(ActionEvent event) {
+    
+    if (orderSelected == null) {
+      return;
+    }
+    
     CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevelBox.getValue(),
-            studentBox1.getValue());
+        studentBox1.getValue());
     switchBackToViewOrder();
+  }
+
+  @FXML
+  void updatePurchaseLevelClicked(ActionEvent event) {
+
   }
 
   private void switchBackToViewOrder() {
@@ -262,7 +364,7 @@ public class OrderPageController {
     if (isNewOrder) {
       int newOrderNumber = 1234;
       CoolSuppliesFeatureSet6Controller.startOrder(newOrderNumber, Date.valueOf(LocalDate.now()), newOrderPurchaseLevel,
-              parentSelected.getEmail(), newOrderStudentSelected);
+          parentSelected.getEmail(), newOrderStudentSelected);
     }
 
     currentView.setVisible(false);

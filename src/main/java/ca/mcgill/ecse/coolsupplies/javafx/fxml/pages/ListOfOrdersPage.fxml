@@ -9,6 +9,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
@@ -51,8 +52,8 @@
     </HBox>
 
                 <!-- Main Content -->
-    <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
-      <VBox fx:id="orderManagementMenuVBox" prefHeight="373.0" prefWidth="1001.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+    <HBox prefHeight="453.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
+      <VBox fx:id="orderManagementMenuVBox" prefHeight="426.0" prefWidth="980.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
          <children>
             <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Orders" />
             <TableView fx:id="orderTableView" prefHeight="368.0" prefWidth="958.0">
@@ -71,16 +72,25 @@
          </children>
       </VBox>
     </HBox>
-   <Button fx:id="returnHomeButton" contentDisplay="RIGHT" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#returnHomeClicked" text="Return home">
-      <VBox.margin>
-         <Insets left="20.0" />
-      </VBox.margin>
-      <graphic>
-         <VBox alignment="CENTER_LEFT" prefHeight="17.0" prefWidth="20.0">
+   <HBox prefHeight="64.0" prefWidth="1000.0">
+      <children>
+         <Pane minHeight="1.0" minWidth="10.0" prefHeight="62.0" prefWidth="950.0">
             <children>
-               <SVGPath content="M19 9.3V4h-3v2.6L12 3 2 12h3v8h5v-6h4v6h5v-8h3zm-9 .7c0-1.1.9-2 2-2s2 .9 2 2z" />
+               <Button fx:id="returnHomeButton" contentDisplay="RIGHT" layoutY="2.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#returnHomeClicked" text="Return home">
+                  <graphic>
+                     <VBox alignment="CENTER_LEFT" prefHeight="17.0" prefWidth="20.0">
+                        <children>
+                           <SVGPath content="M19 9.3V4h-3v2.6L12 3 2 12h3v8h5v-6h4v6h5v-8h3zm-9 .7c0-1.1.9-2 2-2s2 .9 2 2z" />
+                        </children>
+                     </VBox>
+                  </graphic>
+               </Button>
+               <Button fx:id="manageOrdersButton" layoutX="851.0" layoutY="2.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#manageOrdersClicked" text="Manage Orders" />
             </children>
-         </VBox>
-      </graphic>
-   </Button>
+         </Pane>
+      </children>
+      <padding>
+         <Insets left="25.0" />
+      </padding>
+   </HBox>
 </VBox>

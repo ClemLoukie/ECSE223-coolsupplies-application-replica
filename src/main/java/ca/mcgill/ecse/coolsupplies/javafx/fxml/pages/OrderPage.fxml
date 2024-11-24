@@ -21,7 +21,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
 
 
     <!-- Header -->
@@ -75,7 +75,7 @@
               <!-- Left Section: Grades -->
               <VBox prefHeight="280.0" prefWidth="185.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray;">
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Orders" />
-               <ScrollPane fx:id="ordersVBox" opacity="0.0" prefHeight="248.0" prefWidth="163.0">
+               <ScrollPane opacity="0.0" prefHeight="248.0" prefWidth="163.0">
                   <content>
                         <!-- VBox for dynamically added ToggleButtons -->
                         <VBox fx:id="ordersVBox" prefWidth="107.0" spacing="5">

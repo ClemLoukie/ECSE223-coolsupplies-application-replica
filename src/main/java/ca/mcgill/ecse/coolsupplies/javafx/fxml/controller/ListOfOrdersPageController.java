@@ -41,6 +41,9 @@ public class ListOfOrdersPageController {
   @FXML // fx:id="levelColumn"
   private TableColumn<OrderTableRow, String> levelColumn; // Value injected by FXMLLoader
 
+  @FXML // fx:id="manageOrdersButton"
+  private Button manageOrdersButton; // Value injected by FXMLLoader
+
   @FXML // fx:id="numberColumn"
   private TableColumn<OrderTableRow, String> numberColumn; // Value injected by FXMLLoader
 
@@ -106,6 +109,27 @@ public class ListOfOrdersPageController {
   @FXML
   void adminClicked(ActionEvent event) {
 
+  }
+
+  @FXML
+  void manageOrdersClicked(ActionEvent event) {
+    try {
+      // Load the OrderPage.fxml
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/OrderPage.fxml"));
+      Parent orderPage = loader.load();
+
+      // Get the current stage
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Set the new scene
+      stage.setScene(new Scene(orderPage));
+      stage.show();
+
+    } catch (IOException e) {
+      // Handle the exception
+      e.printStackTrace();
+      ViewUtils.showError("Unable to load the Order Management page.");
+    }
   }
 
   @FXML
