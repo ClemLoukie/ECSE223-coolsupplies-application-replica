@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.ListOfOrdersPageController">
+
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" prefWidth="850.0" spacing="10" style="-fx-padding: 10; -fx-background-color: white;">
+        <ImageView fitHeight="68.0" fitWidth="356.0">
+         <image>
+            <Image url="@../pictures/cool%20supplies%20logo.png" />
+         </image></ImageView>
+        <Region HBox.hgrow="ALWAYS" />
+        <TextField prefHeight="25.0" prefWidth="234.0" promptText="Search..." />
+        <Button fx:id="adminButton" onAction="#adminClicked" style="-fx-background-color: white; -fx-border-color: #D3D3D3;">
+            <graphic>
+                <VBox alignment="CENTER" spacing="2">
+                    <ImageView fitHeight="24" fitWidth="24">
+                        <image>
+                            <Image url="@../pictures/admin.png" />
+                        </image>
+                    </ImageView>
+                    <Label style="-fx-font-size: 12px; -fx-text-fill: #333333;" text="Admin" />
+                </VBox>
+            </graphic>
+        </Button>
+        <Button fx:id="ordersButton" onAction="#ordersClicked" style="-fx-border-color: #D3D3D3; -fx-background-color: white;">
+            <graphic>
+                <VBox alignment="CENTER" spacing="2">
+                    <ImageView fitHeight="24" fitWidth="24">
+                        <image>
+                            <Image url="@../pictures/basket.png" />
+                        </image>
+                    </ImageView>
+                    <Label style="-fx-font-size: 12px; -fx-text-fill: #333333;" text="Order" />
+                </VBox>
+            </graphic>
+        </Button>
+    </HBox>
+
+                <!-- Main Content -->
+    <HBox prefHeight="453.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
+      <VBox fx:id="orderManagementMenuVBox" prefHeight="426.0" prefWidth="980.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+         <children>
+            <HBox prefHeight="22.0" prefWidth="958.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="80.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Orders" />
+                  <Pane prefHeight="25.0" prefWidth="821.0" />
+                  <Button fx:id="sortOrdersButton" onAction="#sortOrdersClicked" text="Sort">
+                     <graphic>
+                        <ImageView fitHeight="15" fitWidth="15">
+                           <image>
+                              <Image url="@../pictures/sort.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </HBox>
+            <TableView fx:id="orderTableView" prefHeight="368.0" prefWidth="958.0">
+              <columns>
+                <TableColumn fx:id="parentEmailColumn" prefWidth="175.0" text="Parent Email" />
+                <TableColumn fx:id="studentNameColumn" minWidth="7.5" prefWidth="175.0" text="Student Name" />
+                  <TableColumn fx:id="statusColumn" minWidth="7.5" prefWidth="75.0" text="Status" />
+                  <TableColumn fx:id="numberColumn" minWidth="7.5" prefWidth="75.0" text="Number" />
+                  <TableColumn fx:id="dateColumn" minWidth="7.5" prefWidth="90.0" text="Date" />
+                  <TableColumn fx:id="levelColumn" minWidth="7.5" prefWidth="90.0" text="Level" />
+                  <TableColumn fx:id="authCodeColumn" minWidth="7.5" prefWidth="100.0" text="Auth Code" />
+                  <TableColumn fx:id="penaltyCodeColumn" minWidth="7.5" prefWidth="100.0" text="Penalty Code" />
+                  <TableColumn fx:id="totalPriceColumn" minWidth="7.5" prefWidth="75.0" text="Total Price" />
+              </columns>
+            </TableView>
+         </children>
+      </VBox>
+    </HBox>
+   <HBox prefHeight="64.0" prefWidth="1000.0">
+      <children>
+         <Pane minHeight="1.0" minWidth="10.0" prefHeight="62.0" prefWidth="950.0">
+            <children>
+               <Button fx:id="returnHomeButton" contentDisplay="RIGHT" layoutY="2.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#returnHomeClicked" text="Return home">
+                  <graphic>
+                     <VBox alignment="CENTER_LEFT" prefHeight="17.0" prefWidth="20.0">
+                        <children>
+                           <SVGPath content="M19 9.3V4h-3v2.6L12 3 2 12h3v8h5v-6h4v6h5v-8h3zm-9 .7c0-1.1.9-2 2-2s2 .9 2 2z" />
+                        </children>
+                     </VBox>
+                  </graphic>
+               </Button>
+               <Button fx:id="manageOrdersButton" layoutX="851.0" layoutY="2.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#manageOrdersClicked" text="Manage Orders" />
+            </children>
+         </Pane>
+      </children>
+      <padding>
+         <Insets left="25.0" />
+      </padding>
+   </HBox>
+</VBox>

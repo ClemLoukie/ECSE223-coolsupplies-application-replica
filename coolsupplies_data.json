@@ -1,30 +1,7 @@
 {
   "CoolSupplies": {
     "students": [
-      {
-        "Student": {
-          "name": "Barbara",
-          "coolSupplies": {
-            "@reference": "../../.."
-          },
-          "orders": [
-            ""
-          ],
-          "grade": {
-            "level": "6th",
-            "students": [
-              {
-                "Student": {
-                  "@reference": "../../.."
-                }
-              }
-            ],
-            "coolSupplies": {
-              "@reference": "../../../.."
-            }
-          }
-        }
-      }
+      ""
     ],
     "parents": [
       ""
@@ -57,7 +34,22 @@
             }
           },
           {
-            "@reference": "../../students/Student/grade"
+            "level": "10th",
+            "students": [
+              ""
+            ],
+            "coolSupplies": {
+              "@reference": "../../.."
+            }
+          },
+          {
+            "level": "17th",
+            "students": [
+              ""
+            ],
+            "coolSupplies": {
+              "@reference": "../../.."
+            }
           }
         ]
       }
