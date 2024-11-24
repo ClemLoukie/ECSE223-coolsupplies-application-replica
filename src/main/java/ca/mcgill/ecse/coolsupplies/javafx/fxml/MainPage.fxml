@@ -120,9 +120,14 @@
         <!-- Main Content -->
         <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
             <!-- Left Section: Bundles -->
-            <VBox prefHeight="453.0" prefWidth="162.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray;">
-                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles" />
-                     <Button fx:id="addBundlesButton" mnemonicParsing="false" onAction="#addNewBundle" text="add +" />
+            <VBox prefHeight="436.0" prefWidth="368.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray;">
+                     <HBox prefHeight="33.0" prefWidth="109.0">
+                        <children>
+                      <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles " />
+                           <Button fx:id="addBundlesButton" depthTest="DISABLE" mnemonicParsing="false" onAction="#addNewBundle" text="Add" />
+                           <Button fx:id="removeBundleButton" mnemonicParsing="false" onAction="#removeBundle" text="Remove" />
+                        </children>
+                     </HBox>
                 <!-- VBox for dynamically added ToggleButtons -->
                 <VBox fx:id="bundlesVBox" spacing="5">
                     <!-- ToggleButtons for bundles will be added dynamically here -->

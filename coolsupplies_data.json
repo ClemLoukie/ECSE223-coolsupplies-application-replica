@@ -57,7 +57,50 @@
             "@reference": "../../.."
           },
           "bundleItems": [
-            ""
+            {
+              "BundleItem": {
+                "quantity": 1,
+                "level": "Recommended",
+                "coolSupplies": {
+                  "@reference": "../../../../.."
+                },
+                "bundle": {
+                  "name": "vdsdv",
+                  "orderItems": [
+                    ""
+                  ],
+                  "discount": 10,
+                  "coolSupplies": {
+                    "@reference": "../../../../../.."
+                  },
+                  "grade": {
+                    "level": "5th",
+                    "bundle": {
+                      "@reference": "../.."
+                    },
+                    "students": [
+                      ""
+                    ],
+                    "coolSupplies": {
+                      "@reference": "../../../../../../.."
+                    }
+                  },
+                  "bundleItems": [
+                    {
+                      "BundleItem": {
+                        "@reference": "../../.."
+                      }
+                    }
+                  ]
+                },
+                "item": {
+                  "@reference": "../../.."
+                },
+                "cachedHashCode": -1,
+                "canSetBundle": true,
+                "canSetItem": true
+              }
+            }
           ]
         }
       }
@@ -69,35 +112,17 @@
             "@reference": "../../students/Student/grade/bundle"
           },
           {
-            "name": "vdsdv",
-            "orderItems": [
-              ""
-            ],
-            "discount": 10,
-            "coolSupplies": {
-              "@reference": "../../.."
-            },
-            "grade": {
-              "level": "5th",
-              "bundle": {
-                "@reference": "../.."
-              },
-              "students": [
-                ""
-              ],
-              "coolSupplies": {
-                "@reference": "../../../.."
-              }
-            },
-            "bundleItems": [
-              ""
-            ]
+            "@reference": "../../items/Item/bundleItems/BundleItem/bundle"
           }
         ]
       }
     ],
     "bundleItems": [
-      ""
+      {
+        "BundleItem": {
+          "@reference": "../../items/Item/bundleItems/BundleItem"
+        }
+      }
     ],
     "orders": [
       ""
@@ -109,7 +134,7 @@
       {
         "Grade": [
           {
-            "@reference": "../../bundles/GradeBundle[2]/grade"
+            "@reference": "../../items/Item/bundleItems/BundleItem/bundle/grade"
           },
           {
             "@reference": "../../students/Student/grade"
