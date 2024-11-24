@@ -55,7 +55,21 @@
     <HBox prefHeight="453.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
       <VBox fx:id="orderManagementMenuVBox" prefHeight="426.0" prefWidth="980.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
          <children>
-            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Orders" />
+            <HBox prefHeight="22.0" prefWidth="958.0">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Orders" />
+                  <Pane prefHeight="25.0" prefWidth="826.0" />
+                  <Button fx:id="sortOrdersButton" onAction="#sortOrdersClicked" text="Sort">
+                     <graphic>
+                        <ImageView fitHeight="15" fitWidth="15">
+                           <image>
+                              <Image url="@../pictures/sort.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </HBox>
             <TableView fx:id="orderTableView" prefHeight="368.0" prefWidth="958.0">
               <columns>
                 <TableColumn fx:id="parentEmailColumn" prefWidth="175.0" text="Parent Email" />

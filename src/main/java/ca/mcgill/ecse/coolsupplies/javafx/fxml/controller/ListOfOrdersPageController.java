@@ -65,6 +65,9 @@ public class ListOfOrdersPageController {
   @FXML // fx:id="returnHomeButton"
   private Button returnHomeButton; // Value injected by FXMLLoader
 
+  @FXML // fx:id="sortOrdersButton"
+  private Button sortOrdersButton; // Value injected by FXMLLoader
+
   @FXML // fx:id="statusColumn"
   private TableColumn<OrderTableRow, String> statusColumn; // Value injected by FXMLLoader
 
@@ -115,7 +118,8 @@ public class ListOfOrdersPageController {
   void manageOrdersClicked(ActionEvent event) {
     try {
       // Load the OrderPage.fxml
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/OrderPage.fxml"));
+      FXMLLoader loader = new FXMLLoader(
+          getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/OrderPage.fxml"));
       Parent orderPage = loader.load();
 
       // Get the current stage
@@ -157,6 +161,18 @@ public class ListOfOrdersPageController {
       e.printStackTrace();
       ViewUtils.showError("Unable to load the List of Orders page.");
     }
+  }
+
+  @FXML
+  void sortOrdersClicked(ActionEvent event) {
+    // Get the current orders in the table
+    ObservableList<OrderTableRow> rows = orderTableView.getItems();
+
+    // Sort the rows by increasing order number
+    rows.sort((row1, row2) -> Integer.compare(Integer.parseInt(row1.getNumber()), Integer.parseInt(row2.getNumber())));
+
+    // Set the sorted list back to the table
+    orderTableView.setItems(FXCollections.observableArrayList(rows));
   }
 
   // Inner class representing a row in the orders table
