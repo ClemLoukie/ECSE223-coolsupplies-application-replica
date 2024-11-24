@@ -27,8 +27,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.Node;
 import java.io.IOException;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.TableView;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
 
 public class MainPageController {
 
@@ -195,54 +199,65 @@ public class MainPageController {
   // Event Listener for Delete Button
   @FXML
   public void deleteStudentsClicked(ActionEvent event) {
-    // Check if a grade is selected
-    if (selectedGradeLevel == null) {
-      ViewUtils.showError("Please select a grade to view students.");
-      return;
-    }
-
-    // Try to get the name from the selected table row
-    StudentTableRow selectedRow = studentsTableView.getSelectionModel().getSelectedItem();
-    String studentNameToDelete = null;
-
-    if (selectedRow != null) {
-      // If a table row is selected, use the student's name
-      studentNameToDelete = selectedRow.getStudentName();
-    } else {
-      // If no row is selected, prompt the user for the name
-      TextInputDialog dialog = new TextInputDialog();
-      dialog.setTitle("Delete Student");
-      dialog.setHeaderText("Delete a Student");
-      dialog.setContentText("Please enter the student's name:");
-
-      // Apply yellow background to the entire dialog pane
-      dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
-
-      // Get the input from the dialog
-      studentNameToDelete = dialog.showAndWait().orElse(null);
-
-      // Validate the input
-      if (studentNameToDelete != null) {
-        studentNameToDelete = studentNameToDelete.trim();
+      // Check if a grade is selected
+      if (selectedGradeLevel == null) {
+          ViewUtils.showError("Please select a grade to view students.");
+          return;
       }
-    }
 
-    // Proceed only if a valid name is provided
-    if (studentNameToDelete != null && !studentNameToDelete.isEmpty()) {
-      // Attempt to delete the student
-      String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete);
+      // Try to get the list of selected rows (where checkboxes are ticked)
+      ObservableList<StudentTableRow> selectedRows = FXCollections.observableArrayList();
 
-            if (result.isEmpty()) {
-                ViewUtils.showSuccess("Student deleted successfully.");
-                // Refresh the table for the specific grade level
-                updateStudentsTable(selectedGradeLevel);
-            } else {
-                ViewUtils.showError(result);
-            }
-        } else {
-            ViewUtils.showError("No student name was provided or selected.");
-        }
-    }
+      // Loop through the items in the table view and add the selected rows to the ObservableList
+      for (StudentTableRow row : studentsTableView.getItems()) {
+          if (row.isSelected()) {
+              selectedRows.add(row);
+          }
+      }
+
+      // If no row is selected via checkbox, show a dialog to manually enter a student name
+      if (selectedRows.isEmpty()) {
+          TextInputDialog dialog = new TextInputDialog();
+          dialog.setTitle("Delete Student");
+          dialog.setHeaderText("Delete a Student");
+          dialog.setContentText("Please enter the student's name:");
+
+          // Apply yellow background to the entire dialog pane
+          dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+          String studentNameToDelete = dialog.showAndWait().orElse(null);
+          if (studentNameToDelete != null && !studentNameToDelete.trim().isEmpty()) {
+              // Proceed with deleting the student by name
+              String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete.trim());
+              if (result.isEmpty()) {
+                  ViewUtils.showSuccess("Student deleted successfully.");
+                  // Refresh the table for the specific grade level
+                  updateStudentsTable(selectedGradeLevel);
+              } else {
+                  ViewUtils.showError(result);
+              }
+          } else {
+              ViewUtils.showError("No student name was provided.");
+          }
+      } else {
+          // If rows are selected via checkbox, proceed to delete selected students
+          for (StudentTableRow selectedRow : selectedRows) {
+              String studentNameToDelete = selectedRow.getStudentName();
+              String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete);
+
+              if (result.isEmpty()) {
+                  ViewUtils.showSuccess(studentNameToDelete + " deleted successfully.");
+              } else {
+                  ViewUtils.showError("Error deleting " + studentNameToDelete + ": " + result);
+              }
+          }
+
+          // Refresh the table after deletion
+          updateStudentsTable(selectedGradeLevel);
+      }
+  }
+
+
     @FXML
     public void deleteItemsClicked(ActionEvent event) {
         // Check if a bundle is selected
@@ -364,23 +379,39 @@ public class MainPageController {
     updateStudentsTable(selectedGradeLevel); // Update the student table based on the selected grade
   }
 
-  // Inner class representing a row in the students table
-  public static class StudentTableRow {
-    private CheckBox selectCheckBox;
-    private String studentName;
+    public static class StudentTableRow {
+        private CheckBox selectCheckBox;
+        private String studentName;
+        private boolean isSelected;
 
-    public StudentTableRow(CheckBox selectCheckBox, String studentName) {
-      this.selectCheckBox = selectCheckBox;
-      this.studentName = studentName;
-    }
+        public StudentTableRow(CheckBox selectCheckBox, String studentName) {
+            this.selectCheckBox = selectCheckBox;
+            this.studentName = studentName;
 
-    public CheckBox getSelectCheckBox() {
-      return selectCheckBox;
-    }
+            // Add listener to checkbox to update selection when the checkbox is checked or unchecked
+            selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+                setSelected(newValue); // Update the row's selection state
+            });
 
-    public String getStudentName() {
-      return studentName;
+            // Initialize selection state
+            setSelected(selectCheckBox.isSelected());
+        }
 
+        public CheckBox getSelectCheckBox() {
+            return selectCheckBox;
+        }
+
+        public String getStudentName() {
+            return studentName;
+        }
+
+        public boolean isSelected() {
+            return isSelected;
+        }
+
+        // Update the selection status of the row
+        private void setSelected(boolean selected) {
+            this.isSelected = selected;
         }
     }
 
