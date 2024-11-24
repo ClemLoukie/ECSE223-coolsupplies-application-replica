@@ -103,6 +103,10 @@ public class OrderPageController {
 
   @FXML
   public void initialize() {
+    newOrderVBox.setVisible(false);
+    viewOrderVBox.setVisible(false);
+    updateStudentAndPurchaseLevelVBox.setVisible(false);
+    editOrderItemsVBox.setVisible(false);
     orderManagementMenuVBox.setVisible(true);
     currentView = orderManagementMenuVBox;
     orderSelected = null;
