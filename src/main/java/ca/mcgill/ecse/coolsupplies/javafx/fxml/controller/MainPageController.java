@@ -112,7 +112,6 @@ public class MainPageController {
     // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
     @FXML private Button addBundlesButton;
     @FXML private Button editBundlesButton; 
-    @FXML private Button deleteBundlesButton;
     @FXML private Button sortBundlesButton;
 
     @FXML
@@ -123,10 +122,6 @@ public class MainPageController {
         // Add listeners for enabling/disabling delete buttons
         studentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             deleteStudentsButton.setDisable(newSelection == null);
-        });
-    
-        itemsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-            deleteBundlesButton.setDisable(newSelection == null);
         });
     
         updateGradeButtons(); // Populate grade buttons when the page loads
@@ -810,44 +805,18 @@ void selectBundlesTab(Event event) {
 }
 
 private void refreshBundleButtons() {
-    gridPane.getChildren().clear(); // Clear existing buttons
+    bundlesVBox.getChildren().clear(); // Clear existing buttons
 
-    // Retrieve the list of bundles
     List<TOGradeBundle> bundles = CoolSuppliesFeatureSet4Controller.getBundles();
 
-    for (int i = 0; i < bundles.size(); i++) {
-        String bundleName = bundles.get(i).getName();
+    for (TOGradeBundle bundle : bundles) {
+        ToggleButton bundleButton = new ToggleButton(bundle.getName());
+        bundleButton.setOnAction(this::handleBundleButtonClick); // Link button to handler
 
-        // Create a button for each bundle
-        Button bundleButton = new Button(bundleName);
-        bundleButton.setStyle("-fx-background-color: #FFD700; -fx-text-fill: #000; -fx-font-size: 14px; -fx-font-weight: bold;");
-        bundleButton.setMinWidth(120);
-        bundleButton.setMinHeight(50);
-
-        // Add context menu for update/delete options
-        ContextMenu contextMenu = new ContextMenu();
-        MenuItem updateMenuItem = new MenuItem("Update");
-        updateMenuItem.setOnAction(event -> updateBundle(bundleName, bundles));
-        MenuItem deleteMenuItem = new MenuItem("Delete");
-        deleteMenuItem.setOnAction(event -> deleteBundle(bundleName, bundles));
-        contextMenu.getItems().addAll(updateMenuItem, deleteMenuItem);
-
-        // Show context menu on right-click
-        bundleButton.setOnContextMenuRequested(event -> contextMenu.show(bundleButton, event.getScreenX(), event.getScreenY()));
-
-        // Handle bundle button click (e.g., select the bundle)
-        bundleButton.setOnMouseClicked((MouseEvent event) -> {
-            if (event.getClickCount() == 1) {
-                selectedBundle = bundleName; // Update the selected bundle
-                System.out.println("Bundle selected: " + bundleName);
-                updateItemsTable(bundleName); // Update the items table for the selected bundle
-            }
-        });
-
-        // Arrange buttons in a grid
-        gridPane.add(bundleButton, i % 3, i / 3);
+        bundlesVBox.getChildren().add(bundleButton); // Add to UI
     }
 }
+
 
 
     private void updateGrade(String gradeName, List<TOGrade> grades) {
@@ -995,19 +964,14 @@ private void refreshBundleButtons() {
         });
     }
 
-
-
     @FXML
     void addNewBundle(ActionEvent event) {
-        // Create a custom dialog for adding a bundle
         Dialog<String[]> dialog = new Dialog<>();
         dialog.setTitle("Add Bundle");
         dialog.setHeaderText("Enter the details of the new bundle:");
     
-        // Apply yellow background to the dialog pane for better visibility
         dialog.getDialogPane().setStyle("-fx-background-color: #FEDC67;");
     
-        // Create input fields for bundle details
         TextField nameField = new TextField();
         nameField.setPromptText("Enter bundle name");
     
@@ -1017,13 +981,11 @@ private void refreshBundleButtons() {
         ComboBox<String> gradeLevelComboBox = new ComboBox<>();
         gradeLevelComboBox.setPromptText("Select grade level");
     
-        // Populate grade levels from the backend
         List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
         for (TOGrade grade : grades) {
             gradeLevelComboBox.getItems().add(grade.getLevel());
         }
     
-        // Create labels with bold styling for each field
         Label nameLabel = new Label("Bundle Name:");
         nameLabel.setStyle("-fx-font-weight: bold;");
         Label discountLabel = new Label("Discount:");
@@ -1031,27 +993,19 @@ private void refreshBundleButtons() {
         Label gradeLevelLabel = new Label("Grade Level:");
         gradeLevelLabel.setStyle("-fx-font-weight: bold;");
     
-        // Layout the input fields and labels
-        VBox content = new VBox(
-                nameLabel, nameField,
-                discountLabel, discountField,
-                gradeLevelLabel, gradeLevelComboBox
-        );
+        VBox content = new VBox(nameLabel, nameField, discountLabel, discountField, gradeLevelLabel, gradeLevelComboBox);
         content.setSpacing(10);
         dialog.getDialogPane().setContent(content);
     
-        // Add "Add" button to the dialog
         ButtonType addButtonType = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(addButtonType);
     
-        // Process user input when "Add" button is clicked
         dialog.setResultConverter(dialogButton -> {
             if (dialogButton == addButtonType) {
                 String name = nameField.getText();
                 String discountText = discountField.getText();
                 String gradeLevel = gradeLevelComboBox.getValue();
     
-                // Validate inputs
                 if (name == null || name.trim().isEmpty()) {
                     ViewUtils.showError("Bundle name cannot be empty.");
                     return null;
@@ -1088,12 +1042,11 @@ private void refreshBundleButtons() {
             int discount = Integer.parseInt(result[1]);
             String gradeLevel = result[2];
     
-            // Add the bundle via the controller
             String response = CoolSuppliesFeatureSet4Controller.addBundle(name, discount, gradeLevel);
     
             if (response.isEmpty()) {
                 ViewUtils.showSuccess("Bundle added successfully.");
-                refreshBundleButtons(); // Refresh UI to show the new bundle
+                refreshBundleButtons(); // Refresh the bundles list dynamically
             } else {
                 ViewUtils.showError("Failed to add bundle: " + response);
             }
@@ -1101,37 +1054,23 @@ private void refreshBundleButtons() {
     }
     
     
+    
 
-@FXML
-public void removeBundle(ActionEvent event) {
-    // Ensure a bundle is selected
-    if (selectedBundle == null) {
-        ViewUtils.showError("Please select a bundle to remove.");
-        return;
+    @FXML
+    public void removeBundle(ActionEvent event) {
+        if (selectedBundle == null) {
+            ViewUtils.showError("Please select a bundle to remove.");
+            return;
+        }
+    
+        String response = CoolSuppliesFeatureSet4Controller.deleteBundle(selectedBundle);
+    
+        if (response.isEmpty()) {
+            ViewUtils.showSuccess("Bundle removed successfully.");
+            refreshBundleButtons(); // Ensure UI reflects the removal
+        } else {
+            ViewUtils.showError(response);
+        }
     }
-
-    // Attempt to remove the bundle
-    String response = CoolSuppliesFeatureSet4Controller.deleteBundle(selectedBundle);
-
-    if (response.isEmpty()) {
-        // Display success message
-        ViewUtils.showSuccess("Bundle removed successfully.");
-        
-        // Refresh the UI dynamically
-        refreshBundleButtons();
-    } else {
-        // Display error message
-        ViewUtils.showError(response);
-    }
-}
-
-
-private void addBundleButtonToUI(String bundleName) {
-    // Create a button for the new bundle
-    ToggleButton bundleButton = new ToggleButton(bundleName);
-    bundleButton.setOnAction(this::handleBundleButtonClick); // Handle button click
-
-    // Add the button to the VBox
-    bundlesVBox.getChildren().add(bundleButton);
-}
+    
 }
