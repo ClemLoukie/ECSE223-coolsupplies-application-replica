@@ -8,6 +8,7 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
@@ -68,6 +69,35 @@ public class OrderPageController {
   private Button updateStudentAndPurchaseLevelButton;
   @FXML
   private Button editOrderItemsButton;
+  @FXML // fx:id="authCodeColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> authCodeColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="dateColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> dateColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="levelColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> levelColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="numberColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> numberColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="orderTableView"
+  private TableView<OrderPageController.OrderTableRow> orderTableView; // Value injected by FXMLLoader
+
+  @FXML // fx:id="parentEmailColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> parentEmailColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="penaltyCodeColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> penaltyCodeColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="statusColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> statusColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="studentNameColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> studentNameColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="totalPriceColumn"
+  private TableColumn<OrderPageController.OrderTableRow, String> totalPriceColumn; // Value injected by FXMLLoader
 
   // Update student and purchase level view
   @FXML
@@ -125,6 +155,7 @@ public class OrderPageController {
     });
     updateParentBox();
     updateOrderButtons();
+    initializeOrderTable();
   }
 
   // Shared between views
@@ -278,6 +309,107 @@ public class OrderPageController {
   }
 
   // View order view
+
+  private void initializeOrderTable() {
+    // Bind properties to the FXML-defined columns
+    parentEmailColumn.setCellValueFactory(new PropertyValueFactory<>("parentEmail"));
+    studentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
+    statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+    numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
+    dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+    levelColumn.setCellValueFactory(new PropertyValueFactory<>("level"));
+    authCodeColumn.setCellValueFactory(new PropertyValueFactory<>("authCode"));
+    penaltyCodeColumn.setCellValueFactory(new PropertyValueFactory<>("penaltyCode"));
+    totalPriceColumn.setCellValueFactory(new PropertyValueFactory<>("totalPrice"));
+
+    // Add columns to the TableView
+    orderTableView.getColumns().addAll(parentEmailColumn, studentNameColumn, statusColumn, numberColumn, dateColumn,
+            levelColumn, authCodeColumn, penaltyCodeColumn, totalPriceColumn);
+  }
+
+  private void updateOrderTable(TOOrder order) {
+    // Clear the existing items in the table
+    orderTableView.getItems().clear();
+
+    // Create a new OrderRow with the order details
+    OrderTableRow orderRow = new  OrderTableRow(
+            order.getParentName(),
+            order.getStudentName(),
+            order.getStatus(),
+            Integer.toString(order.getOrderNumber()),
+            order.getDate(),
+            order.getLevel(),
+            order.getAuthorizationCode(),
+            order.getPenaltyAuthorizationCode(),
+            Double.toString(order.getTotalPrice())
+    );
+
+    // Add the new order to the table
+    ObservableList<OrderTableRow> data = FXCollections.observableArrayList(orderRow);
+    orderTableView.setItems(data);
+  }
+
+  // Inner class representing a row in the orders table
+  public static class OrderTableRow {
+    private String parentEmail;
+    private String studentName;
+    private String status;
+    private String number;
+    private String date;
+    private String level;
+    private String authCode;
+    private String penaltyCode;
+    private String totalPrice;
+
+    public OrderTableRow(String parentEmail, String studentName, String status, String number, String date,
+                         String level, String authCode, String penaltyCode, String totalPrice) {
+      this.parentEmail = parentEmail;
+      this.studentName = studentName;
+      this.status = status;
+      this.number = number;
+      this.date = date;
+      this.level = level;
+      this.authCode = authCode;
+      this.penaltyCode = penaltyCode;
+      this.totalPrice = totalPrice;
+    }
+
+    public String getParentEmail() {
+      return parentEmail;
+    }
+
+    public String getStudentName() {
+      return studentName;
+    }
+
+    public String getStatus() {
+      return status;
+    }
+
+    public String getNumber() {
+      return number;
+    }
+
+    public String getDate() {
+      return date;
+    }
+
+    public String getLevel() {
+      return level;
+    }
+
+    public String getAuthCode() {
+      return authCode;
+    }
+
+    public String getPenaltyCode() {
+      return penaltyCode;
+    }
+
+    public String getTotalPrice() {
+      return totalPrice;
+    }
+  }
 
   @FXML
   void cancelOrderClicked(ActionEvent event) {
