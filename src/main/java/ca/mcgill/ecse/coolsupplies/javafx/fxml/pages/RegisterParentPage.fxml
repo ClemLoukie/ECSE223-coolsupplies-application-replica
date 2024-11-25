@@ -54,7 +54,7 @@
             </TextField>
 
             <!-- Button to register -->
-            <Button fx:id="getStartedButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="308.0" text="Get Started!">
+            <Button fx:id="getStartedButton" onAction="#handleGetStartedAction"  mnemonicParsing="false" prefHeight="25.0" prefWidth="308.0" text="Get Started!">
                <VBox.margin>
                   <Insets left="120.0" right="120.0" />
                </VBox.margin>

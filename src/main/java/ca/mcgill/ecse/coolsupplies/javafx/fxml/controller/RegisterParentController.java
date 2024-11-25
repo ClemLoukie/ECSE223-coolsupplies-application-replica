@@ -1,11 +1,13 @@
 package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
+import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Parent;
 import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -96,10 +98,19 @@ public class RegisterParentController {
 
             // Load the main page (replace with your actual main page FXML)
             try {
-                Stage stage = (Stage) getStartedButton.getScene().getWindow();
-                VBox mainPage = FXMLLoader.load(getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/MainPage.fxml"));
-                stage.setScene(new Scene(mainPage));
+                FXMLLoader loader = new FXMLLoader( getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
+                javafx.scene.Parent listOfParentsPage = loader.load();
+
+                // Get the current stage
+                Stage stage = (Stage) getStartedButton.getScene().getWindow(); //(Stage) ((Node) event.getSource()).getScene().getWindow();
+
+                // Set the new scene
+                stage.setScene(new Scene(listOfParentsPage));
+                stage.show();
+
+
             } catch (IOException e) {
+                e.printStackTrace();
                 showError("Error", "Unable to load the main page.");
             }
         }
