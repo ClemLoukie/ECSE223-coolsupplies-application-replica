@@ -24,6 +24,9 @@ import java.io.IOException;
 public class RegisterParentController {
 
     @FXML
+    private Button backClickedButton;
+  
+    @FXML
     private AnchorPane rootPane;
 
     @FXML
@@ -44,6 +47,27 @@ public class RegisterParentController {
     @FXML
     void initialize() {
         // Initialize method if needed (for additional setup)
+    }
+    
+    @FXML
+    void backClicked(ActionEvent event) {
+        try {
+            // Load the main page FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
+    
+            // Set the new scene
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage) getStartedButton.getScene().getWindow(); // Get the current stage
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            // Show an alert if loading fails
+            Alert alert = new Alert(AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Could not load main page");
+            alert.setContentText("An error occurred while trying to load the main page: " + e.getMessage());
+            alert.showAndWait();
+        }
     }
 
     @FXML
