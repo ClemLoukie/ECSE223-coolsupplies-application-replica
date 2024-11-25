@@ -1,14 +1,7 @@
 package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
-import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet2Controller;
-import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet4Controller;
-import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet5Controller;
-import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet7Controller;
-import ca.mcgill.ecse.coolsupplies.controller.TOBundleItem;
-import ca.mcgill.ecse.coolsupplies.controller.TOGrade;
-import ca.mcgill.ecse.coolsupplies.controller.TOGradeBundle;
-import ca.mcgill.ecse.coolsupplies.controller.TOStudent;
+import ca.mcgill.ecse.coolsupplies.controller.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -44,6 +37,17 @@ public class MainPageController {
   private TableColumn<StudentTableRow, CheckBox> selectColumn;
   @FXML
   private TableColumn<StudentTableRow, String> studentNameColumn;
+
+    @FXML
+    private TableView<ParentTableRow> parentsTableView;
+    @FXML
+    private TableColumn<ParentTableRow, CheckBox> selectColumnParent;
+    @FXML
+    private TableColumn<ParentTableRow, String> parentNameColumn;
+    @FXML
+    private TableColumn<ParentTableRow, Integer> parentPhoneNumberColumn;
+    @FXML
+    private TableColumn<ParentTableRow, String> parentNameOptionalColumn;
 
     // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ might want to remove the two next lines
     @FXML private TableView<ItemTableRow> itemsTableView;
@@ -112,6 +116,9 @@ public class MainPageController {
   @FXML // fx:id="editStudentsButton1"
   private Button editStudentsButton1; // Value injected by FXMLLoader
 
+  @FXML // fx:id="deleteStudentsButton1"
+  private Button deleteParentsButton; // Value injected by FXMLLoader
+
   @FXML // fx:id="gradesVBox"
   private VBox gradesVBox; // Value injected by FXMLLoader
 
@@ -135,11 +142,16 @@ public class MainPageController {
     @FXML
     public void initialize() {
         initializeStudentsTable();
+        initializeParentsTable();
         initializeBundlesTable();
     
         // Add listeners for enabling/disabling delete buttons
         studentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             deleteStudentsButton.setDisable(newSelection == null);
+        });
+
+        parentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            deleteParentsButton.setDisable(newSelection == null);
         });
     
         updateGradeButtons(); // Populate grade buttons when the page loads
@@ -1153,5 +1165,203 @@ private void refreshBundleButtons() {
             ViewUtils.showError(response);
         }
     }
-    
+
+    //------------ Parent tab methods --------
+
+    public static class ParentTableRow {
+        private CheckBox selectCheckBox;
+        private String parentName;
+        private String parentNameOptional;
+        private int parentPhoneNumber;
+        private boolean isSelected;
+
+        public ParentTableRow(CheckBox selectCheckBox, String parentName, String parentNameOptional, int parentPhoneNumber) {
+            this.selectCheckBox = selectCheckBox;
+            this.parentName = parentName;
+
+            // Add listener to checkbox to update selection when the checkbox is checked or unchecked
+            selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+                setSelected(newValue); // Update the row's selection state
+            });
+
+            // Initialize selection state
+            setSelected(selectCheckBox.isSelected());
+        }
+
+        public CheckBox getSelectCheckBox() {
+            return selectCheckBox;
+        }
+
+        public String getParentName() {
+            return parentName;
+        }
+
+        public boolean isSelected() {
+            return isSelected;
+        }
+
+        // Update the selection status of the row
+        private void setSelected(boolean selected) {
+            this.isSelected = selected;
+        }
+    }
+
+    private void initializeParentsTable() {
+        // Bind properties to the FXML-defined columns
+        selectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
+        parentNameColumn.setCellValueFactory(new PropertyValueFactory<>("parentPhoneNumber"));
+        parentNameOptionalColumn.setCellValueFactory(new PropertyValueFactory<>("parentName"));
+        parentPhoneNumberColumn.setCellValueFactory(new PropertyValueFactory<>("parentPhoneNumber"));
+
+    }
+
+    private void updateParentsTable() {
+        List<TOParent> parents = CoolSuppliesFeatureSet1Controller.getParents();
+
+        List<ParentTableRow> rows = parents.stream()
+                .map(parent -> new ParentTableRow(new CheckBox(), parent.getEmail(), parent.getName(), parent.getPhoneNumber()))
+                .toList();
+
+        parentsTableView.setItems(FXCollections.observableArrayList(rows));
+    }
+
+
+    @FXML
+    public void deleteParentsClicked(ActionEvent event) {
+        // Try to get the list of selected rows (where checkboxes are ticked)
+        ObservableList<ParentTableRow> selectedRows = FXCollections.observableArrayList();
+
+        // Loop through the items in the table view and add the selected rows to the ObservableList
+        for (ParentTableRow row : parentsTableView.getItems()) {
+            if (row.isSelected()) {
+                selectedRows.add(row);
+            }
+        }
+
+        // If no row is selected via checkbox, show a dialog to manually enter a parent name
+        if (selectedRows.isEmpty()) {
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.setTitle("Delete Parent");
+            dialog.setHeaderText("Delete a Parent");
+            dialog.setContentText("Please enter the parent's email:");
+
+            // Apply yellow background to the entire dialog pane
+            dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+            String parentNameToDelete = dialog.showAndWait().orElse(null);
+            if (parentNameToDelete != null && !parentNameToDelete.trim().isEmpty()) {
+                // Proceed with deleting the parent by name
+                String result = CoolSuppliesFeatureSet1Controller.deleteParent(parentNameToDelete.trim());
+                if (result.isEmpty()) {
+                    ViewUtils.showSuccess("Parent deleted successfully.");
+                    // Refresh the parent table
+                    updateParentsTable();
+                } else {
+                    ViewUtils.showError(result);
+                }
+            } else {
+                ViewUtils.showError("No parent name was provided.");
+            }
+        } else {
+            // If rows are selected via checkbox, proceed to delete selected parents
+            for (ParentTableRow selectedRow : selectedRows) {
+                String parentNameToDelete = selectedRow.getParentName();
+                String result = CoolSuppliesFeatureSet1Controller.deleteParent(parentNameToDelete);
+
+                if (result.isEmpty()) {
+                    ViewUtils.showSuccess(parentNameToDelete + " deleted successfully.");
+                } else {
+                    ViewUtils.showError("Error deleting " + parentNameToDelete + ": " + result);
+                }
+            }
+
+            // Refresh the table after deletion
+            updateParentsTable();
+        }
+    }
+
+    @FXML
+    public void editParentsClicked(ActionEvent event) {
+        // Create a custom dialog
+        Dialog<String[]> dialog = new Dialog<>();
+        dialog.setTitle("Edit Parent");
+        dialog.setHeaderText("Edit an Existing Parent");
+
+        // Apply yellow background to the entire dialog pane
+        dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+        // Create fields for input
+        TextField emailField = new TextField();
+        emailField.setPromptText("Enter parent's email");
+        TextField newPasswordField = new TextField();
+        newPasswordField.setPromptText("Enter new password");
+        TextField newNameField = new TextField();
+        newNameField.setPromptText("Enter new name");
+        TextField newPhoneNumberField = new TextField();
+        newPhoneNumberField.setPromptText("Enter new phone number");
+
+        // Create labels
+        Label emailLabel = new Label("Email:");
+        emailLabel.setStyle("-fx-font-weight: bold;");
+        Label newPasswordLabel = new Label("New Password:");
+        newPasswordLabel.setStyle("-fx-font-weight: bold;");
+        Label newNameLabel = new Label("New Name:");
+        newNameLabel.setStyle("-fx-font-weight: bold;");
+        Label newPhoneNumberLabel = new Label("New Phone Number:");
+        newPhoneNumberLabel.setStyle("-fx-font-weight: bold;");
+
+        // Layout
+        VBox content = new VBox(emailLabel, emailField, newPasswordLabel, newPasswordField,
+                newNameLabel, newNameField, newPhoneNumberLabel, newPhoneNumberField);
+        content.setSpacing(10);
+        dialog.getDialogPane().setContent(content);
+
+        // Add buttons
+        ButtonType editButtonType = new ButtonType("Edit", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(editButtonType);
+
+        // Process input
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == editButtonType) {
+                String email = emailField.getText();
+                String newPassword = newPasswordField.getText();
+                String newName = newNameField.getText();
+                String newPhoneNumber = newPhoneNumberField.getText();
+
+                // Validate input
+                if (newPassword.isEmpty() || newName.isEmpty() || newPhoneNumber.isEmpty()) {
+                    ViewUtils.showError("All fields are required.");
+                    return null;
+                }
+
+                try {
+                    Integer.parseInt(newPhoneNumber); // Validate that phone number is numeric
+                } catch (NumberFormatException e) {
+                    ViewUtils.showError("Phone number must be a valid number.");
+                    return null;
+                }
+
+                return new String[] { email, newPassword, newName, newPhoneNumber };
+            }
+            return null;
+        });
+
+        dialog.showAndWait().ifPresent(result -> {
+            String email = result[0];
+            String newPassword = result[1];
+            String newName = result[2];
+            int newPhoneNumber = Integer.parseInt(result[3]);
+
+            // Call the controller method to update the parent
+            String response = CoolSuppliesFeatureSet1Controller.updateParent(email, newPassword, newName, newPhoneNumber);
+
+            if (response.isEmpty()) {
+                ViewUtils.showSuccess("Parent details updated successfully.");
+                updateParentsTable();
+            } else {
+                ViewUtils.showError(response);
+            }
+        });
+    }
+
 }
