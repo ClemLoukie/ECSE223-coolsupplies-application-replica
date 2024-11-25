@@ -165,7 +165,7 @@ public class OrderPageController {
     try {
       // Load the ListOfOrdersPage.fxml
       FXMLLoader loader = new FXMLLoader(
-              getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/ChangeAdminPassword.fxml"));
+          getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/ChangeAdminPassword.fxml"));
       Parent listOfOrdersPage = loader.load();
 
       // Get the current stage
@@ -296,11 +296,11 @@ public class OrderPageController {
 
   private void updateStudentBox(ChoiceBox<String> box) {
     box.getItems().clear();
-    
+
     if (parentSelected == null) {
       return;
     }
-    
+
     List<TOStudent> studentsOfParent = CoolSuppliesFeatureSet6Controller.getStudentsOfParent(parentSelected.getEmail());
     ObservableList<String> boxItems = FXCollections.observableArrayList();
 
@@ -315,7 +315,25 @@ public class OrderPageController {
 
   @FXML
   void goBackViewOrdersClicked(ActionEvent event) {
+    // Go back to view orders page
+    try {
+      // Load the ListOfOrdersPage.fxml
+      FXMLLoader loader = new FXMLLoader(
+          getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/ListOfOrdersPage.fxml"));
+      Parent listOfOrdersPage = loader.load();
 
+      // Get the current stage
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Set the new scene
+      stage.setScene(new Scene(listOfOrdersPage));
+      stage.show();
+
+    } catch (IOException e) {
+      // Handle the exception
+      e.printStackTrace();
+      ViewUtils.showError("Unable to load the List of Orders page.");
+    }
   }
 
   // New order view
@@ -341,7 +359,7 @@ public class OrderPageController {
 
     // Add columns to the TableView
     orderTableView.getColumns().addAll(parentEmailColumn, studentNameColumn, statusColumn, numberColumn, dateColumn,
-            levelColumn, authCodeColumn, penaltyCodeColumn, totalPriceColumn);
+        levelColumn, authCodeColumn, penaltyCodeColumn, totalPriceColumn);
   }
 
   private void updateOrderTable(TOOrder order) {
@@ -349,17 +367,9 @@ public class OrderPageController {
     orderTableView.getItems().clear();
 
     // Create a new OrderRow with the order details
-    OrderTableRow orderRow = new  OrderTableRow(
-            order.getParentName(),
-            order.getStudentName(),
-            order.getStatus(),
-            Integer.toString(order.getOrderNumber()),
-            order.getDate(),
-            order.getLevel(),
-            order.getAuthorizationCode(),
-            order.getPenaltyAuthorizationCode(),
-            Double.toString(order.getTotalPrice())
-    );
+    OrderTableRow orderRow = new OrderTableRow(order.getParentName(), order.getStudentName(), order.getStatus(),
+        Integer.toString(order.getOrderNumber()), order.getDate(), order.getLevel(), order.getAuthorizationCode(),
+        order.getPenaltyAuthorizationCode(), Double.toString(order.getTotalPrice()));
 
     // Add the new order to the table
     ObservableList<OrderTableRow> data = FXCollections.observableArrayList(orderRow);
@@ -379,7 +389,7 @@ public class OrderPageController {
     private String totalPrice;
 
     public OrderTableRow(String parentEmail, String studentName, String status, String number, String date,
-                         String level, String authCode, String penaltyCode, String totalPrice) {
+        String level, String authCode, String penaltyCode, String totalPrice) {
       this.parentEmail = parentEmail;
       this.studentName = studentName;
       this.status = status;
@@ -484,11 +494,11 @@ public class OrderPageController {
 
   @FXML
   void saveStudentAndPurchaseLevelClicked(ActionEvent event) {
-    
+
     if (orderSelected == null) {
       return;
     }
-    
+
     CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevelBox.getValue(),
         studentBox1.getValue());
     switchBackToViewOrder();
