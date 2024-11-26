@@ -532,7 +532,11 @@ public class OrderPageController {
   }
 
   @FXML
-  void payOrPickupOrderClicked(ActionEvent event) {
+  void payForOrderClicked(ActionEvent event) {
+
+  }
+  @FXML
+  void pickUpOrderClicked(ActionEvent event) {
 
   }
 
