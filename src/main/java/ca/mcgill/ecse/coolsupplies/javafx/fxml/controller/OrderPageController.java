@@ -446,7 +446,7 @@ public class OrderPageController {
     List<viewOrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
       return new viewOrderItemsTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
               orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()),
-              Double.parseDouble(orderItem.getDiscount()));
+              orderItem.getDiscount());
     }).toList();
 
     viewOrderItemsTableView.setItems(FXCollections.observableArrayList(rows));
@@ -885,11 +885,11 @@ private void showError(String message) {
     private String item;
     private String gradeBundle;
     private double price;
-    private double discount;
+    private String discount;
     private boolean isSelected;
 
     public viewOrderItemsTableRow(int quantity, String item, String gradeBundle, double price,
-                              double discount) {
+                              String discount) {
       this.quantity = quantity;
       this.item = item;
       this.gradeBundle = gradeBundle;
@@ -913,7 +913,7 @@ private void showError(String message) {
       return price;
     }
 
-    public double getDiscount() {
+    public String getDiscount() {
       return discount;
     }
 
