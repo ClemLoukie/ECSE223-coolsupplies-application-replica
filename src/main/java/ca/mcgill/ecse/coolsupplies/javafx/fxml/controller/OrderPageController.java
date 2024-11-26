@@ -18,7 +18,6 @@ import javafx.stage.Stage;
 import javafx.scene.Node;
 import java.io.IOException;
 
-import java.io.IOException;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
@@ -56,7 +55,7 @@ public class OrderPageController {
   @FXML
   private ChoiceBox<String> purchaseLevelBox;
   @FXML
-  private Button continueButton;
+  private Button saveNewOrderButton;
 
   // View order view
   @FXML
@@ -144,12 +143,6 @@ public class OrderPageController {
   @FXML
   private Button saveOrderItemsButton;
 
-  private VBox currentView;
-  private TOParent parentSelected;
-  private TOOrder orderSelected;
-  private String newOrderStudentSelected;
-  private String newOrderPurchaseLevel;
-
   @FXML // fx:id="addItemToOrderButton"
   private Button addItemToOrderButton; // Value injected by FXMLLoader
 
@@ -180,6 +173,12 @@ public class OrderPageController {
   @FXML // fx:id="discountColumn"
   private TableColumn<OrderItemsTableRow, Double> discountColumn; // Value injected by FXMLLoader
 
+  private VBox currentView;
+  private TOParent parentSelected;
+  private TOOrder orderSelected;
+  private String newOrderStudentSelected;
+  private String newOrderPurchaseLevel;
+
   @FXML
   public void initialize() {
     newOrderVBox.setVisible(false);
@@ -193,15 +192,17 @@ public class OrderPageController {
       parentSelected = CoolSuppliesFeatureSet1Controller.getParent(parentBox.getValue());
       updateOrderButtons();
     });
-    toggleGroup1.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
-      @Override
-      public void changed(ObservableValue<? extends Toggle> observable, Toggle oldToggle, Toggle newToggle) {
-        // Check if no order is selected
-        if (newToggle == null) {
-          currentView = orderManagementMenuVBox;
-        }
-      }
-    });
+//    toggleGroup1.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
+//      @Override
+//      public void changed(ObservableValue<? extends Toggle> observable, Toggle oldToggle, Toggle newToggle) {
+//        // Check if no order is selected
+//        if (newToggle == null) {
+//          currentView.setVisible(false);
+//          orderManagementMenuVBox.setVisible(true);
+//          currentView = orderManagementMenuVBox;
+//        }
+//      }
+//    });
     updateParentBox();
     initializeOrderTable();
     initializeViewOrderItemsTable();
@@ -305,7 +306,19 @@ public class OrderPageController {
       if (order.getParentName().equals(parentEmail)) {
         ToggleButton buttonToAdd = new ToggleButton(
             String.format("Order #%d (%s)", order.getOrderNumber(), order.getStudentName()));
-        buttonToAdd.setOnAction(action -> switchToOrder(order));
+        buttonToAdd.setOnAction(action -> {
+          // Switch if toggled on
+          if (order == orderSelected) {
+            currentView.setVisible(false);
+            orderManagementMenuVBox.setVisible(true);
+            currentView = orderManagementMenuVBox;
+            orderSelected = null;
+          } else {
+            switchToOrder(order);
+          }
+        });
+//        buttonToAdd.setMaxWidth(MAX_VALUE);
+        buttonToAdd.setToggleGroup(toggleGroup1);
         ordersVBox.getChildren().add(buttonToAdd);
       }
     }
@@ -323,27 +336,33 @@ public class OrderPageController {
   }
 
   @FXML
-  void newOrderPressed(ActionEvent event) {
+  void newOrderToggled(ActionEvent event) {
     orderSelected = null;
-    continueButton.setDisable(true);
+    if (toggleGroup1.getSelectedToggle() != newOrderToggleButton) {
+      currentView.setVisible(false);
+      orderManagementMenuVBox.setVisible(true);
+      currentView = orderManagementMenuVBox;
+    } else {
+      saveNewOrderButton.setDisable(true);
 
-    // Set up choice boxes
-    updateStudentBox(studentBox);
-    purchaseLevelBox.setItems(FXCollections.observableArrayList("Mandatory", "Recommended", "Optional"));
+      // Set up choice boxes
+      updateStudentBox(studentBox);
+      purchaseLevelBox.setItems(FXCollections.observableArrayList("Mandatory", "Recommended", "Optional"));
 
-    // Enable continue button once both boxes selected
-    studentBox.setOnAction(action -> {
-      if (purchaseLevelBox.getValue().equals(""))
-        continueButton.setDisable(false);
-    });
-    purchaseLevelBox.setOnAction(action -> {
-      if (studentBox.getValue().equals(""))
-        continueButton.setDisable(false);
-    });
+      // Enable saveNewOrder button once both boxes selected
+      studentBox.setOnAction(action -> {
+        if (purchaseLevelBox.getValue().equals(""))
+          saveNewOrderButton.setDisable(false);
+      });
+      purchaseLevelBox.setOnAction(action -> {
+        if (studentBox.getValue().equals(""))
+          saveNewOrderButton.setDisable(false);
+      });
 
-    currentView.setVisible(false);
-    newOrderVBox.setVisible(true);
-    currentView = newOrderVBox;
+      currentView.setVisible(false);
+      newOrderVBox.setVisible(true);
+      currentView = newOrderVBox;
+    }
   }
 
   private void updateStudentBox(ChoiceBox<String> box) {
@@ -391,7 +410,7 @@ public class OrderPageController {
   // New order view
 
   @FXML
-  void continueClicked(ActionEvent event) {
+  void saveNewOrderClicked(ActionEvent event) {
     switchToItemEditor();
   }
 
