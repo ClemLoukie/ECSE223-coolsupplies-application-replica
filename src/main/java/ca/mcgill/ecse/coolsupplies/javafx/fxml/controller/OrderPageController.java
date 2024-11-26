@@ -2,6 +2,7 @@ package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.controller.*;
+import ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.ListOfOrdersPageController.OrderTableRow;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -546,6 +547,28 @@ public class OrderPageController {
   }
 
   // Edit order items view
+
+  private void initializeOrderItemsTable() {
+    // Bind properties to the FXML-defined columns
+    selectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
+    quantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+    itemColumn.setCellValueFactory(new PropertyValueFactory<>("item"));
+    gradeBundleColumn.setCellValueFactory(new PropertyValueFactory<>("gradeBundle"));
+    priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
+    discountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
+  }
+
+  private void updateListOfOrders() {
+    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber())
+        .getOrderItems();
+    List<OrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
+      return new OrderItemsTableRow(new CheckBox(), Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
+          orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()),
+          Double.parseDouble(orderItem.getDiscount()));
+    }).toList();
+
+    orderItemsTableView.setItems(FXCollections.observableArrayList(rows));
+  }
 
   @FXML
   void addItemToOrderClicked(ActionEvent event) {

@@ -102,7 +102,7 @@ public class ListOfOrdersPageController {
     List<TOOrder> orders = CoolSuppliesFeatureOrderController.viewOrders();
     List<OrderTableRow> rows = orders.stream().map(order -> {
       return new OrderTableRow(order.getParentName(), order.getStudentName(), order.getStatus(),
-          order.getOrderNumber(), order.getDate().toString(), order.getLevel(),
+          order.getOrderNumber(), order.getDate(), order.getLevel(),
           order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), order.getTotalPrice());
     }).toList();
 
