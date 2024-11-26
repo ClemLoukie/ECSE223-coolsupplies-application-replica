@@ -57,7 +57,7 @@ public class CoolSuppliesFeatureOrderController {
 
     try {
       order.updateOrder(purchaseLevel, student);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -107,7 +107,7 @@ public class CoolSuppliesFeatureOrderController {
     // Attempt to add item to order
     try {
       order.addItemToOrder(item, quantity);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -166,7 +166,7 @@ public class CoolSuppliesFeatureOrderController {
     // Attempt to update quantity of item in order
     try {
       order.updateQuantityOfItemInOrder(orderItem, newQuantity);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -219,7 +219,7 @@ public class CoolSuppliesFeatureOrderController {
     // Attempt to delete item from order
     try {
       order.deleteItemFromOrder(orderItem);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -256,7 +256,7 @@ public class CoolSuppliesFeatureOrderController {
     // Attempt to pay order with penalty
     try {
       order.payOrderWithPenalty(code, authCode);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -288,7 +288,7 @@ public class CoolSuppliesFeatureOrderController {
     // Attempt to pay order
     try {
       order.payForOrder(authorizationCode, false);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -330,7 +330,7 @@ public class CoolSuppliesFeatureOrderController {
     // Now you can delete the order itself
     try {
       order.delete(); // Assuming Order has a delete method
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (RuntimeException e) {
       return e.getMessage();
     }
@@ -447,7 +447,7 @@ public class CoolSuppliesFeatureOrderController {
 
     try {
       order.pickupOrder();
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -508,7 +508,7 @@ public class CoolSuppliesFeatureOrderController {
 
     try {
       order.startSchoolYear();
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }

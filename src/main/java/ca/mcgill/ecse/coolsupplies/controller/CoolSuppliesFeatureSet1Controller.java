@@ -48,7 +48,7 @@ public class CoolSuppliesFeatureSet1Controller {
 		// Set updated password
 		try {
 			coolSupplies.getAdmin().setPassword(password);
-			CoolSuppliesPersistence.save();
+			CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
 		} catch (RuntimeException e) {
 			return e.getMessage();
 		}
@@ -117,7 +117,7 @@ public class CoolSuppliesFeatureSet1Controller {
 		try {
 			Parent newParent = new Parent(email, password, name, phoneNumber, coolSupplies);
 			coolSupplies.addParent(newParent);
-			CoolSuppliesPersistence.save();
+			CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
 		} catch (RuntimeException e) {
 			return e.getMessage();
 		}
@@ -168,7 +168,7 @@ public class CoolSuppliesFeatureSet1Controller {
 			parentUser.setPassword(newPassword);
 			parentUser.setName(newName);
 			parentUser.setPhoneNumber(newPhoneNumber);
-			CoolSuppliesPersistence.save();
+			CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
 		} catch (RuntimeException e) {
 			return e.getMessage();
 		}
@@ -195,7 +195,7 @@ public class CoolSuppliesFeatureSet1Controller {
 		
 		try {
 			parentUser.delete();
-			CoolSuppliesPersistence.save();
+			CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
 		} catch (RuntimeException e) {
 			return e.getMessage();
 		}

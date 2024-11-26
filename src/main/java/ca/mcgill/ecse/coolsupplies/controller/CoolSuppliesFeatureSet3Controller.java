@@ -29,7 +29,7 @@ public class CoolSuppliesFeatureSet3Controller {
     try {
       Item newItem = new Item(name, price, coolSupplies);
       coolSupplies.addItem(newItem);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -59,7 +59,7 @@ public class CoolSuppliesFeatureSet3Controller {
     try {
       item.setName(newName);
       item.setPrice(newPrice);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -76,7 +76,7 @@ public class CoolSuppliesFeatureSet3Controller {
 
     try {
       item.delete();
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
