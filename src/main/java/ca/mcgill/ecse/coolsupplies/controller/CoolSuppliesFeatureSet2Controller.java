@@ -35,7 +35,7 @@ public class CoolSuppliesFeatureSet2Controller {
 
       Student newStudent = new Student(name, coolSupplies, grade);
       coolSupplies.addStudent(newStudent);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (RuntimeException e) {
       return e.getMessage();
     }
@@ -68,7 +68,7 @@ public class CoolSuppliesFeatureSet2Controller {
 
       student.setName(newName);
       student.setGrade(grade);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (RuntimeException e) {
       return e.getMessage();
     }
@@ -84,7 +84,7 @@ public class CoolSuppliesFeatureSet2Controller {
 
     try {
       student.delete();
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (RuntimeException e) {
       return e.getMessage();
     }

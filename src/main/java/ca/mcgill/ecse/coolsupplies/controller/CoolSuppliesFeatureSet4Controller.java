@@ -52,7 +52,7 @@ public class CoolSuppliesFeatureSet4Controller {
       GradeBundle newBundle = new GradeBundle(name, discount, coolSupplies, grade);
       grade.setBundle(newBundle);
       coolSupplies.addBundle(newBundle);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (RuntimeException e) {
       return e.getMessage();
     }
@@ -102,7 +102,7 @@ public class CoolSuppliesFeatureSet4Controller {
       bundle.setName(newName);
       bundle.setDiscount(newDiscount);
       newGrade.setBundle(bundle);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (RuntimeException e) {
       return e.getMessage();
     }
@@ -125,7 +125,7 @@ public class CoolSuppliesFeatureSet4Controller {
         bundle.delete();
       }
 
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (RuntimeException e) {
       return e.getMessage();
     }

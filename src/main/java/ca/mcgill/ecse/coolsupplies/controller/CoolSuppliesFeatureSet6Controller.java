@@ -28,7 +28,7 @@ public class CoolSuppliesFeatureSet6Controller {
 
     try {
       parent.addStudent(student);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (Exception e) {
       return e.getMessage();
     }
@@ -53,7 +53,7 @@ public class CoolSuppliesFeatureSet6Controller {
       
       // Remove the specified student
       parent.removeStudent(studentToDelete);
-      CoolSuppliesPersistence.save();
+      CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     } catch (RuntimeException e) {
       return e.getMessage();
     }
@@ -129,7 +129,7 @@ public class CoolSuppliesFeatureSet6Controller {
       return "The number must be unique.";
     }
 
-    CoolSuppliesPersistence.save();
+    CoolSuppliesPersistence.save(CoolSuppliesApplication.getCoolSupplies());
     return "";
   }
 
