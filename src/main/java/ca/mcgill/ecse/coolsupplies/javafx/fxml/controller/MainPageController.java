@@ -1246,6 +1246,18 @@ private void refreshBundleButtons() {
         parentNameOptionalColumn.setCellValueFactory(new PropertyValueFactory<>("parentNameOptional"));
         parentPhoneNumberColumn.setCellValueFactory(new PropertyValueFactory<>("parentPhoneNumber"));
 
+        selectColumnParent.setCellFactory(column -> new TableCell<ParentTableRow, CheckBox>() {
+            @Override
+            protected void updateItem(CheckBox item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    ParentTableRow parent = getTableView().getItems().get(getIndex());
+                    setGraphic(parent.getSelectCheckBox());
+                }
+            }
+        });
     }
 
     public void updateParentsTable() {
@@ -1262,14 +1274,9 @@ private void refreshBundleButtons() {
     @FXML
     public void deleteParentsClicked(ActionEvent event) {
         // Try to get the list of selected rows (where checkboxes are ticked)
-        ObservableList<ParentTableRow> selectedRows = FXCollections.observableArrayList();
-
-        // Loop through the items in the table view and add the selected rows to the ObservableList
-        for (ParentTableRow row : parentsTableView.getItems()) {
-            if (row.isSelected()) {
-                selectedRows.add(row);
-            }
-        }
+        List<ParentTableRow> selectedRows = parentsTableView.getItems().stream()
+                .filter(ParentTableRow::isSelected) // Only selected rows
+                .toList();
 
         // If no row is selected via checkbox, show a dialog to manually enter a parent name
         if (selectedRows.isEmpty()) {
