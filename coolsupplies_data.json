@@ -1,5 +1,13 @@
 {
   "CoolSupplies": {
+    "admin": {
+      "email": "the king",
+      "password": "!!!LaLaLa1234tellmethiswontwork",
+      "canSetEmail": false,
+      "coolSupplies": {
+        "@reference": "../.."
+      }
+    },
     "students": [
       {
         "Student": [
