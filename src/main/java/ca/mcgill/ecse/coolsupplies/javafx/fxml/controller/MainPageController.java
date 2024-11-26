@@ -1201,6 +1201,8 @@ private void refreshBundleButtons() {
         public ParentTableRow(CheckBox selectCheckBox, String parentName, String parentNameOptional, int parentPhoneNumber) {
             this.selectCheckBox = selectCheckBox;
             this.parentName = parentName;
+            this.parentNameOptional = parentNameOptional;
+            this.parentPhoneNumber = parentPhoneNumber;
 
             // Add listener to checkbox to update selection when the checkbox is checked or unchecked
             selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
@@ -1211,12 +1213,20 @@ private void refreshBundleButtons() {
             setSelected(selectCheckBox.isSelected());
         }
 
-        public CheckBox getSelectCheckBox() {
-            return selectCheckBox;
-        }
-
         public String getParentName() {
             return parentName;
+        }
+
+        public String getParentNameOptional() {
+            return parentNameOptional;
+        }
+
+        public int getParentPhoneNumber() {
+            return parentPhoneNumber;
+        }
+
+        public CheckBox getSelectCheckBox() {
+            return selectCheckBox;
         }
 
         public boolean isSelected() {
@@ -1232,8 +1242,8 @@ private void refreshBundleButtons() {
     private void initializeParentsTable() {
         // Bind properties to the FXML-defined columns
         selectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
-        parentNameColumn.setCellValueFactory(new PropertyValueFactory<>("parentPhoneNumber"));
-        parentNameOptionalColumn.setCellValueFactory(new PropertyValueFactory<>("parentName"));
+        parentNameColumn.setCellValueFactory(new PropertyValueFactory<>("parentName"));
+        parentNameOptionalColumn.setCellValueFactory(new PropertyValueFactory<>("parentNameOptional"));
         parentPhoneNumberColumn.setCellValueFactory(new PropertyValueFactory<>("parentPhoneNumber"));
 
     }
