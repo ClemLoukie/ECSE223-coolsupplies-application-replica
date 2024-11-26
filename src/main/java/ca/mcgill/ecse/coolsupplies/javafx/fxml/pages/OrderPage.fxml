@@ -79,16 +79,16 @@
               <!-- Left Section: Grades -->
               <VBox prefHeight="280.0" prefWidth="185.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray;">
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Orders" />
-               <ScrollPane opacity="0.0" prefHeight="248.0" prefWidth="163.0">
+               <ScrollPane focusTraversable="false" style="-fx-border-color: FFFCF2; -fx-background: FFFCF2;">
                   <content>
                         <!-- VBox for dynamically added ToggleButtons -->
-                        <VBox fx:id="ordersVBox" prefWidth="107.0" spacing="5">
+                        <VBox fx:id="ordersVBox" prefWidth="150.0" spacing="5">
                             <!-- ToggleButtons will be added dynamically here -->
                         </VBox>
                   </content>
                </ScrollPane>
                <Line endX="62.0" startX="-100.0" stroke="#909090" />
-               <ToggleButton fx:id="newOrderToggleButton" mnemonicParsing="false" onAction="#newOrderPressed" selected="true" text="New order">
+               <ToggleButton fx:id="newOrderToggleButton" mnemonicParsing="false" onAction="#newOrderToggled" text="New order">
                   <toggleGroup>
                      <ToggleGroup fx:id="toggleGroup1" />
                   </toggleGroup>
@@ -98,7 +98,7 @@
       </VBox>
       <StackPane prefHeight="373.0" prefWidth="799.0">
          <children>
-            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                <children>
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Order Management Menu" />
                   <VBox prefHeight="200.0" prefWidth="100.0">
@@ -177,7 +177,7 @@
                <HBox prefHeight="100.0" prefWidth="200.0">
                   <children>
                      <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="443.0" />
-                     <Button fx:id="continueButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#continueClicked" text="Continue →">
+                     <Button fx:id="saveNewOrderButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#saveNewOrderClicked" text="Save">
                         <HBox.margin>
                            <Insets top="20.0" />
                         </HBox.margin>
@@ -186,7 +186,7 @@
                </HBox>
       
               </VBox>
-            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                <children>
                   <Label prefHeight="25.0" prefWidth="106.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="View Order" />
                   <VBox prefHeight="200.0" prefWidth="100.0">

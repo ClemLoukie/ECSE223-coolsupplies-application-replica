@@ -81,7 +81,7 @@ public class RegisterParentController {
     String phoneNumberText = phoneField.getText();
 
     // Ensure all fields are filled in
-    if (email.isEmpty() || password.isEmpty() ) {
+    if (email.isEmpty() || password.isEmpty()  || name.isEmpty()) {
       showError("Registration Failed", "Please fill in all required fields.");
       return;
     }
