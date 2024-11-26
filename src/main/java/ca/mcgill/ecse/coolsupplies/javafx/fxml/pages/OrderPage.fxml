@@ -265,6 +265,13 @@
                            </HBox.margin>
                         </Button>
                         <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
+                        <!-- Pay penality for Order Button -->
+                        <Button fx:id="payPenaltyForOrderButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#payPenaltyForOrderClicked" text="Pay Penalty for Order">
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
 
                         <!-- Pick Up Order Button -->
                         <Button fx:id="pickUpOrderButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#pickUpOrderClicked" text="Pick Up Order">
