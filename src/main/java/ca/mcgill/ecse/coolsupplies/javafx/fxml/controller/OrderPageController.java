@@ -2,7 +2,6 @@ package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.controller.*;
-import ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.ListOfOrdersPageController.OrderTableRow;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
