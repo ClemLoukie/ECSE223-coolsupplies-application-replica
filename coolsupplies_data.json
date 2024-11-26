@@ -2,139 +2,467 @@
   "CoolSupplies": {
     "students": [
       {
-        "Student": {
-          "name": "cassa",
-          "coolSupplies": {
-            "@reference": "../../.."
-          },
-          "orders": [
-            ""
-          ],
-          "grade": {
-            "level": "10th",
-            "bundle": {
-              "name": "Clem",
-              "orderItems": [
-                ""
-              ],
-              "discount": 3,
-              "coolSupplies": {
-                "@reference": "../../../../.."
-              },
-              "grade": {
-                "@reference": "../.."
-              },
-              "bundleItems": [
+        "Student": [
+          {
+            "name": "Aaron",
+            "coolSupplies": {
+              "@reference": "../../.."
+            },
+            "parent": {
+              "email": "mom@gmail.com",
+              "password": 1234,
+              "canSetEmail": false,
+              "name": "Anna",
+              "phoneNumber": 1234567,
+              "students": [
                 {
-                  "BundleItem": {
-                    "quantity": 99,
-                    "level": "Recommended",
-                    "coolSupplies": {
-                      "@reference": "../../../../../../.."
-                    },
-                    "bundle": {
+                  "Student": [
+                    {
                       "@reference": "../../.."
                     },
-                    "item": {
-                      "name": "crayon",
-                      "orderItems": [
-                        ""
-                      ],
-                      "price": 2,
+                    {
+                      "name": "Wendy",
                       "coolSupplies": {
-                        "@reference": "../../../../../../../.."
+                        "@reference": "../../../../../.."
                       },
-                      "bundleItems": [
+                      "parent": {
+                        "@reference": "../../.."
+                      },
+                      "orders": [
                         {
-                          "BundleItem": [
-                            {
-                              "quantity": 19,
-                              "level": "Optional",
-                              "coolSupplies": {
-                                "@reference": "../../../../../../../../../.."
-                              },
-                              "bundle": {
-                                "name": "Maxime",
-                                "orderItems": [
-                                  ""
-                                ],
-                                "discount": 12,
-                                "coolSupplies": {
-                                  "@reference": "../../../../../../../../../../.."
-                                },
-                                "grade": {
-                                  "level": "17th",
-                                  "bundle": {
-                                    "@reference": "../.."
-                                  },
-                                  "students": [
-                                    ""
-                                  ],
-                                  "coolSupplies": {
-                                    "@reference": "../../../../../../../../../../../.."
-                                  }
-                                },
-                                "bundleItems": [
-                                  {
-                                    "BundleItem": {
-                                      "@reference": "../../.."
-                                    }
-                                  }
-                                ]
-                              },
-                              "item": {
-                                "@reference": "../../.."
-                              },
-                              "cachedHashCode": -1,
-                              "canSetBundle": true,
-                              "canSetItem": true
+                          "Order": {
+                            "number": 3,
+                            "date": "2024-01-01",
+                            "level": "Optional",
+                            "status": "Penalized",
+                            "parent": {
+                              "@reference": "../../../../.."
                             },
-                            {
+                            "student": {
                               "@reference": "../../.."
+                            },
+                            "coolSupplies": {
+                              "@reference": "../../../../../../../.."
+                            },
+                            "orderItems": [
+                              ""
+                            ]
+                          }
+                        }
+                      ],
+                      "grade": {
+                        "level": "5th",
+                        "bundle": {
+                          "name": "Bundle 5",
+                          "orderItems": [
+                            ""
+                          ],
+                          "discount": 20,
+                          "coolSupplies": {
+                            "@reference": "../../../../../../../.."
+                          },
+                          "grade": {
+                            "@reference": "../.."
+                          },
+                          "bundleItems": [
+                            {
+                              "BundleItem": [
+                                {
+                                  "quantity": 3,
+                                  "level": "Mandatory",
+                                  "coolSupplies": {
+                                    "@reference": "../../../../../../../../../.."
+                                  },
+                                  "bundle": {
+                                    "@reference": "../../.."
+                                  },
+                                  "item": {
+                                    "name": "pencil",
+                                    "orderItems": [
+                                      ""
+                                    ],
+                                    "price": 2,
+                                    "coolSupplies": {
+                                      "@reference": "../../../../../../../../../../.."
+                                    },
+                                    "bundleItems": [
+                                      {
+                                        "BundleItem": [
+                                          {
+                                            "@reference": "../../.."
+                                          },
+                                          {
+                                            "quantity": 2,
+                                            "level": "Mandatory",
+                                            "coolSupplies": {
+                                              "@reference": "../../../../../../../../../../../../.."
+                                            },
+                                            "bundle": {
+                                              "name": "Bundle 6",
+                                              "orderItems": [
+                                                ""
+                                              ],
+                                              "discount": 10,
+                                              "coolSupplies": {
+                                                "@reference": "../../../../../../../../../../../../../.."
+                                              },
+                                              "grade": {
+                                                "level": "6th",
+                                                "bundle": {
+                                                  "@reference": "../.."
+                                                },
+                                                "students": [
+                                                  {
+                                                    "Student": {
+                                                      "name": "Sarah",
+                                                      "coolSupplies": {
+                                                        "@reference": "../../../../../../../../../../../../../../../../.."
+                                                      },
+                                                      "parent": {
+                                                        "email": "dad@gmail.com",
+                                                        "password": 1234,
+                                                        "canSetEmail": false,
+                                                        "name": "John",
+                                                        "phoneNumber": 1234567,
+                                                        "students": [
+                                                          {
+                                                            "Student": {
+                                                              "@reference": "../../.."
+                                                            }
+                                                          }
+                                                        ],
+                                                        "coolSupplies": {
+                                                          "@reference": "../../../../../../../../../../../../../../../../../.."
+                                                        },
+                                                        "orders": [
+                                                          {
+                                                            "Order": [
+                                                              {
+                                                                "number": 4,
+                                                                "date": "2024-01-01",
+                                                                "level": "Mandatory",
+                                                                "authorizationCode": 1235,
+                                                                "status": "Prepared",
+                                                                "parent": {
+                                                                  "@reference": "../../.."
+                                                                },
+                                                                "student": {
+                                                                  "@reference": "../../../.."
+                                                                },
+                                                                "coolSupplies": {
+                                                                  "@reference": "../../../../../../../../../../../../../../../../../../../.."
+                                                                },
+                                                                "orderItems": [
+                                                                  ""
+                                                                ]
+                                                              },
+                                                              {
+                                                                "number": 5,
+                                                                "date": "2024-01-01",
+                                                                "level": "Recommended",
+                                                                "authorizationCode": 1236,
+                                                                "penaltyAuthorizationCode": 5678,
+                                                                "status": "PickedUp",
+                                                                "parent": {
+                                                                  "@reference": "../../.."
+                                                                },
+                                                                "student": {
+                                                                  "@reference": "../../../.."
+                                                                },
+                                                                "coolSupplies": {
+                                                                  "@reference": "../../../../../../../../../../../../../../../../../../../.."
+                                                                },
+                                                                "orderItems": [
+                                                                  ""
+                                                                ]
+                                                              },
+                                                              {
+                                                                "number": 6,
+                                                                "date": "2024-01-01",
+                                                                "level": "Optional",
+                                                                "status": "Started",
+                                                                "parent": {
+                                                                  "@reference": "../../.."
+                                                                },
+                                                                "student": {
+                                                                  "@reference": "../../../.."
+                                                                },
+                                                                "coolSupplies": {
+                                                                  "@reference": "../../../../../../../../../../../../../../../../../../../.."
+                                                                },
+                                                                "orderItems": [
+                                                                  ""
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      },
+                                                      "orders": [
+                                                        {
+                                                          "Order": [
+                                                            {
+                                                              "@reference": "../../parent/orders/Order"
+                                                            },
+                                                            {
+                                                              "@reference": "../../parent/orders/Order[2]"
+                                                            },
+                                                            {
+                                                              "@reference": "../../parent/orders/Order[3]"
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "grade": {
+                                                        "@reference": "../../.."
+                                                      }
+                                                    }
+                                                  }
+                                                ],
+                                                "coolSupplies": {
+                                                  "@reference": "../../../../../../../../../../../../../../.."
+                                                }
+                                              },
+                                              "bundleItems": [
+                                                {
+                                                  "BundleItem": [
+                                                    {
+                                                      "@reference": "../../.."
+                                                    },
+                                                    {
+                                                      "quantity": 1,
+                                                      "level": "Recommended",
+                                                      "coolSupplies": {
+                                                        "@reference": "../../../../../../../../../../../../../../../.."
+                                                      },
+                                                      "bundle": {
+                                                        "@reference": "../../.."
+                                                      },
+                                                      "item": {
+                                                        "name": "textbook",
+                                                        "orderItems": [
+                                                          ""
+                                                        ],
+                                                        "price": 150,
+                                                        "coolSupplies": {
+                                                          "@reference": "../../../../../../../../../../../../../../../../.."
+                                                        },
+                                                        "bundleItems": [
+                                                          {
+                                                            "BundleItem": [
+                                                              {
+                                                                "quantity": 2,
+                                                                "level": "Recommended",
+                                                                "coolSupplies": {
+                                                                  "@reference": "../../../../../../../../../../../../../../../../../../.."
+                                                                },
+                                                                "bundle": {
+                                                                  "@reference": "../../../../../../../../../../../.."
+                                                                },
+                                                                "item": {
+                                                                  "@reference": "../../.."
+                                                                },
+                                                                "cachedHashCode": -1,
+                                                                "canSetBundle": true,
+                                                                "canSetItem": true
+                                                              },
+                                                              {
+                                                                "@reference": "../../.."
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      },
+                                                      "cachedHashCode": -1,
+                                                      "canSetBundle": true,
+                                                      "canSetItem": true
+                                                    },
+                                                    {
+                                                      "quantity": 1,
+                                                      "level": "Optional",
+                                                      "coolSupplies": {
+                                                        "@reference": "../../../../../../../../../../../../../../../.."
+                                                      },
+                                                      "bundle": {
+                                                        "@reference": "../../.."
+                                                      },
+                                                      "item": {
+                                                        "name": "eraser",
+                                                        "orderItems": [
+                                                          ""
+                                                        ],
+                                                        "price": 1,
+                                                        "coolSupplies": {
+                                                          "@reference": "../../../../../../../../../../../../../../../../.."
+                                                        },
+                                                        "bundleItems": [
+                                                          {
+                                                            "BundleItem": {
+                                                              "@reference": "../../.."
+                                                            }
+                                                          }
+                                                        ]
+                                                      },
+                                                      "cachedHashCode": -1,
+                                                      "canSetBundle": true,
+                                                      "canSetItem": true
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            "item": {
+                                              "@reference": "../../.."
+                                            },
+                                            "cachedHashCode": -1,
+                                            "canSetBundle": true,
+                                            "canSetItem": true
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "cachedHashCode": -1,
+                                  "canSetBundle": true,
+                                  "canSetItem": true
+                                },
+                                {
+                                  "@reference": "../BundleItem/item/bundleItems/BundleItem[2]/bundle/bundleItems/BundleItem[2]/item/bundleItems/BundleItem"
+                                }
+                              ]
                             }
                           ]
+                        },
+                        "students": [
+                          {
+                            "Student": [
+                              {
+                                "@reference": "../../../../../.."
+                              },
+                              {
+                                "@reference": "../../.."
+                              }
+                            ]
+                          }
+                        ],
+                        "coolSupplies": {
+                          "@reference": "../../../../../../.."
                         }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "coolSupplies": {
+                "@reference": "../../../.."
+              },
+              "orders": [
+                {
+                  "Order": [
+                    {
+                      "number": 1,
+                      "date": "2024-01-01",
+                      "level": "Mandatory",
+                      "status": "Started",
+                      "parent": {
+                        "@reference": "../../.."
+                      },
+                      "student": {
+                        "@reference": "../../../.."
+                      },
+                      "coolSupplies": {
+                        "@reference": "../../../../../.."
+                      },
+                      "orderItems": [
+                        ""
                       ]
                     },
-                    "cachedHashCode": -1,
-                    "canSetBundle": true,
-                    "canSetItem": true
-                  }
+                    {
+                      "number": 2,
+                      "date": "2024-01-01",
+                      "level": "Recommended",
+                      "authorizationCode": 1234,
+                      "status": "Paid",
+                      "parent": {
+                        "@reference": "../../.."
+                      },
+                      "student": {
+                        "@reference": "../../../.."
+                      },
+                      "coolSupplies": {
+                        "@reference": "../../../../../.."
+                      },
+                      "orderItems": [
+                        ""
+                      ]
+                    },
+                    {
+                      "@reference": "../../students/Student[2]/orders/Order"
+                    }
+                  ]
                 }
               ]
             },
-            "students": [
+            "orders": [
               {
-                "Student": {
-                  "@reference": "../../.."
-                }
+                "Order": [
+                  {
+                    "@reference": "../../parent/orders/Order"
+                  },
+                  {
+                    "@reference": "../../parent/orders/Order[2]"
+                  }
+                ]
               }
             ],
-            "coolSupplies": {
-              "@reference": "../../../.."
+            "grade": {
+              "@reference": "../parent/students/Student[2]/grade"
             }
+          },
+          {
+            "@reference": "../Student/parent/students/Student[2]"
+          },
+          {
+            "@reference": "../Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/grade/students/Student"
           }
-        }
+        ]
       }
     ],
     "parents": [
-      ""
+      {
+        "Parent": [
+          {
+            "@reference": "../../students/Student/parent"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/grade/students/Student/parent"
+          }
+        ]
+      }
     ],
     "items": [
       {
-        "Item": {
-          "@reference": "../../students/Student/grade/bundle/bundleItems/BundleItem/item"
-        }
+        "Item": [
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/bundleItems/BundleItem[2]/item"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/bundleItems/BundleItem[3]/item"
+          }
+        ]
       }
     ],
     "bundles": [
       {
         "GradeBundle": [
           {
-            "@reference": "../../students/Student/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem/bundle"
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle"
           },
           {
-            "@reference": "../../students/Student/grade/bundle"
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle"
           }
         ]
       }
@@ -143,16 +471,46 @@
       {
         "BundleItem": [
           {
-            "@reference": "../../students/Student/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem"
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem"
           },
           {
-            "@reference": "../../students/Student/grade/bundle/bundleItems/BundleItem"
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/bundleItems/BundleItem[2]/item/bundleItems/BundleItem"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/bundleItems/BundleItem[2]"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/bundleItems/BundleItem[3]"
           }
         ]
       }
     ],
     "orders": [
-      ""
+      {
+        "Order": [
+          {
+            "@reference": "../../students/Student/parent/orders/Order"
+          },
+          {
+            "@reference": "../../students/Student/parent/orders/Order[2]"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/orders/Order"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/grade/students/Student/parent/orders/Order"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/grade/students/Student/parent/orders/Order[2]"
+          },
+          {
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/grade/students/Student/parent/orders/Order[3]"
+          }
+        ]
+      }
     ],
     "orderItems": [
       ""
@@ -161,19 +519,10 @@
       {
         "Grade": [
           {
-            "level": "5th",
-            "students": [
-              ""
-            ],
-            "coolSupplies": {
-              "@reference": "../../.."
-            }
+            "@reference": "../../students/Student/parent/students/Student[2]/grade"
           },
           {
-            "@reference": "../../students/Student/grade"
-          },
-          {
-            "@reference": "../../students/Student/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem/bundle/grade"
+            "@reference": "../../students/Student/parent/students/Student[2]/grade/bundle/bundleItems/BundleItem/item/bundleItems/BundleItem[2]/bundle/grade"
           }
         ]
       }
