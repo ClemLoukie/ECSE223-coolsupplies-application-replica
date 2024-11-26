@@ -131,6 +131,36 @@ public class OrderPageController {
   private String newOrderStudentSelected;
   private String newOrderPurchaseLevel;
 
+  @FXML // fx:id="addItemToOrderButton"
+  private Button addItemToOrderButton; // Value injected by FXMLLoader
+
+  @FXML // fx:id="editItemInOrderButton"
+  private Button editItemInOrderButton; // Value injected by FXMLLoader
+
+  @FXML // fx:id="deleteItemFromOrderButton"
+  private Button deleteItemFromOrderButton; // Value injected by FXMLLoader
+
+  @FXML // fx:id="orderItemsTableView"
+  private TableView<OrderItemsTableRow> orderItemsTableView; // Value injected by FXMLLoader
+
+  @FXML // fx:id="selectColumn"
+  private TableColumn<OrderItemsTableRow, CheckBox> selectColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="quantityColumn"
+  private TableColumn<OrderItemsTableRow, Integer> quantityColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="itemColumn"
+  private TableColumn<OrderItemsTableRow, String> itemColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="gradeBundleColumn"
+  private TableColumn<OrderItemsTableRow, String> gradeBundleColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="priceColumn"
+  private TableColumn<OrderItemsTableRow, Double> priceColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="discountColumn"
+  private TableColumn<OrderItemsTableRow, Double> discountColumn; // Value injected by FXMLLoader
+
   @FXML
   public void initialize() {
     newOrderVBox.setVisible(false);
@@ -517,6 +547,21 @@ public class OrderPageController {
 
   // Edit order items view
 
+  @FXML
+  void addItemToOrderClicked(ActionEvent event) {
+
+  }
+
+  @FXML
+  void editItemInOrderClicked(ActionEvent event) {
+
+  }
+
+  @FXML
+  void deleteItemFromOrderClicked(ActionEvent event) {
+
+  }
+
   private void handleCancelEditOrderItems(VBox previousView) {
     currentView.setVisible(false);
     previousView.setVisible(true);
@@ -551,6 +596,69 @@ public class OrderPageController {
     currentView.setVisible(false);
     editOrderItemsVBox.setVisible(true);
     currentView = editOrderItemsVBox;
+  }
+
+  // Inner class representing a row in the orders table
+  public static class OrderItemsTableRow {
+    private CheckBox selectCheckBox;
+    private int quantity;
+    private String item;
+    private String gradeBundle;
+    private double price;
+    private double discount;
+    private boolean isSelected;
+
+    public OrderItemsTableRow(CheckBox selectCheckBox, int quantity, String item, String gradeBundle, double price,
+        double discount) {
+      this.selectCheckBox = selectCheckBox;
+      this.quantity = quantity;
+      this.item = item;
+      this.gradeBundle = gradeBundle;
+      this.price = price;
+      this.discount = discount;
+
+      // Add listener to checkbox to update selection when the checkbox is checked or
+      // unchecked
+      selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+        setSelected(newValue); // Update the row's selection state
+      });
+
+      // Initialize selection state
+      setSelected(selectCheckBox.isSelected());
+    }
+
+    public CheckBox getSelectCheckBox() {
+      return selectCheckBox;
+    }
+
+    public int getQuantity() {
+      return quantity;
+    }
+
+    public String getItem() {
+      return item;
+    }
+
+    public String getGradeBundle() {
+      return gradeBundle;
+    }
+
+    public double getPrice() {
+      return price;
+    }
+
+    public double getDiscount() {
+      return discount;
+    }
+
+    public boolean isSelected() {
+      return isSelected;
+    }
+
+    // Update the selection status of the row
+    private void setSelected(boolean selected) {
+      this.isSelected = selected;
+    }
   }
 
 }

@@ -45,7 +45,7 @@ public class ListOfOrdersPageController {
   private Button manageOrdersButton; // Value injected by FXMLLoader
 
   @FXML // fx:id="numberColumn"
-  private TableColumn<OrderTableRow, String> numberColumn; // Value injected by FXMLLoader
+  private TableColumn<OrderTableRow, Integer> numberColumn; // Value injected by FXMLLoader
 
   @FXML // fx:id="orderManagementMenuVBox"
   private VBox orderManagementMenuVBox; // Value injected by FXMLLoader
@@ -75,7 +75,7 @@ public class ListOfOrdersPageController {
   private TableColumn<OrderTableRow, String> studentNameColumn; // Value injected by FXMLLoader
 
   @FXML // fx:id="totalPriceColumn"
-  private TableColumn<OrderTableRow, String> totalPriceColumn; // Value injected by FXMLLoader
+  private TableColumn<OrderTableRow, Double> totalPriceColumn; // Value injected by FXMLLoader
 
   @FXML
   public void initialize() {
@@ -102,8 +102,8 @@ public class ListOfOrdersPageController {
     List<TOOrder> orders = CoolSuppliesFeatureOrderController.viewOrders();
     List<OrderTableRow> rows = orders.stream().map(order -> {
       return new OrderTableRow(order.getParentName(), order.getStudentName(), order.getStatus(),
-          String.valueOf(order.getOrderNumber()), order.getDate().toString(), order.getLevel(),
-          order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), String.valueOf(order.getTotalPrice()));
+          order.getOrderNumber(), order.getDate().toString(), order.getLevel(),
+          order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(), order.getTotalPrice());
     }).toList();
 
     orderTableView.setItems(FXCollections.observableArrayList(rows));
@@ -181,12 +181,12 @@ public class ListOfOrdersPageController {
   }
 
   @FXML
-  void sortOrdersClicked(ActionEvent event) {
+  void sortOrdersClicked(ActionEvent event) {   
     // Get the current orders in the table
     ObservableList<OrderTableRow> rows = orderTableView.getItems();
 
     // Sort the rows by increasing order number
-    rows.sort((row1, row2) -> Integer.compare(Integer.parseInt(row1.getNumber()), Integer.parseInt(row2.getNumber())));
+    rows.sort((row1, row2) -> Integer.compare(row1.getNumber(), row2.getNumber()));
 
     // Set the sorted list back to the table
     orderTableView.setItems(FXCollections.observableArrayList(rows));
@@ -197,15 +197,15 @@ public class ListOfOrdersPageController {
     private String parentEmail;
     private String studentName;
     private String status;
-    private String number;
+    private int number;
     private String date;
     private String level;
     private String authCode;
     private String penaltyCode;
-    private String totalPrice;
+    private double totalPrice;
 
-    public OrderTableRow(String parentEmail, String studentName, String status, String number, String date,
-        String level, String authCode, String penaltyCode, String totalPrice) {
+    public OrderTableRow(String parentEmail, String studentName, String status, int number, String date,
+        String level, String authCode, String penaltyCode, double totalPrice) {
       this.parentEmail = parentEmail;
       this.studentName = studentName;
       this.status = status;
@@ -229,7 +229,7 @@ public class ListOfOrdersPageController {
       return status;
     }
 
-    public String getNumber() {
+    public int getNumber() {
       return number;
     }
 
@@ -249,7 +249,7 @@ public class ListOfOrdersPageController {
       return penaltyCode;
     }
 
-    public String getTotalPrice() {
+    public double getTotalPrice() {
       return totalPrice;
     }
   }
