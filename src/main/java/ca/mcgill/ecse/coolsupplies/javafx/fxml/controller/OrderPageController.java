@@ -69,35 +69,54 @@ public class OrderPageController {
   private Button updateStudentAndPurchaseLevelButton;
   @FXML
   private Button editOrderItemsButton;
-  @FXML // fx:id="authCodeColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> authCodeColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewAuthCodeColumn"
+  private TableColumn<OrderTableRow, String> viewAuthCodeColumn; // Value injected by FXMLLoader
 
-  @FXML // fx:id="dateColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> dateColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewDateColumn"
+  private TableColumn<OrderTableRow, String> viewDateColumn; // Value injected by FXMLLoader
 
-  @FXML // fx:id="levelColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> levelColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewLevelColumn"
+  private TableColumn<OrderTableRow, String> viewLevelColumn; // Value injected by FXMLLoader
 
-  @FXML // fx:id="numberColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> numberColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewNumberColumn"
+  private TableColumn<OrderTableRow, String> viewNumberColumn; // Value injected by FXMLLoader
 
-  @FXML // fx:id="orderTableView"
-  private TableView<OrderPageController.OrderTableRow> orderTableView; // Value injected by FXMLLoader
+  @FXML // fx:id="viewOrderTableView"
+  private TableView<OrderTableRow> viewOrderTableView; // Value injected by FXMLLoader
 
-  @FXML // fx:id="parentEmailColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> parentEmailColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewParentEmailColumn"
+  private TableColumn<OrderTableRow, String> viewParentEmailColumn; // Value injected by FXMLLoader
 
-  @FXML // fx:id="penaltyCodeColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> penaltyCodeColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewPenaltyCodeColumn"
+  private TableColumn<OrderTableRow, String> viewPenaltyCodeColumn; // Value injected by FXMLLoader
 
-  @FXML // fx:id="statusColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> statusColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewStatusColumn"
+  private TableColumn<OrderTableRow, String> viewStatusColumn; // Value injected by FXMLLoader
 
-  @FXML // fx:id="studentNameColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> studentNameColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewStudentNameColumn"
+  private TableColumn<OrderTableRow, String> viewStudentNameColumn; // Value injected by FXMLLoader
 
-  @FXML // fx:id="totalPriceColumn"
-  private TableColumn<OrderPageController.OrderTableRow, String> totalPriceColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="viewTotalPriceColumn"
+  private TableColumn<OrderTableRow, String> viewTotalPriceColumn; // Value injected by FXMLLoader
+
+  @FXML
+  private TableColumn<viewOrderItemsTableRow, String> orderGradeBundleColumn;
+
+  @FXML
+  private TableColumn<viewOrderItemsTableRow, String> orderItemColumn;
+
+  @FXML
+  private TableColumn<viewOrderItemsTableRow, Double> itemDiscountColumn;
+
+  @FXML
+  private TableColumn<viewOrderItemsTableRow, Double> itemPriceColumn;
+
+  @FXML
+  private TableColumn<viewOrderItemsTableRow, Integer> itemQuantityColumn;
+
+  @FXML
+  private TableView<viewOrderItemsTableRow> viewOrderItemsTableView;
+
 
   // Update student and purchase level view
   @FXML
@@ -184,8 +203,8 @@ public class OrderPageController {
       }
     });
     updateParentBox();
-    updateOrderButtons();
     initializeOrderTable();
+    initializeViewOrderItemsTable();
   }
 
   // Shared between views
@@ -295,6 +314,9 @@ public class OrderPageController {
   private void switchToOrder(TOOrder order) {
     orderSelected = order;
 
+    updateOrderTable();
+    updateListOfOrderItems();
+
     currentView.setVisible(false);
     viewOrderVBox.setVisible(true);
     currentView = viewOrderVBox;
@@ -377,33 +399,50 @@ public class OrderPageController {
 
   private void initializeOrderTable() {
     // Bind properties to the FXML-defined columns
-    parentEmailColumn.setCellValueFactory(new PropertyValueFactory<>("parentEmail"));
-    studentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
-    statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-    numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
-    dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
-    levelColumn.setCellValueFactory(new PropertyValueFactory<>("level"));
-    authCodeColumn.setCellValueFactory(new PropertyValueFactory<>("authCode"));
-    penaltyCodeColumn.setCellValueFactory(new PropertyValueFactory<>("penaltyCode"));
-    totalPriceColumn.setCellValueFactory(new PropertyValueFactory<>("totalPrice"));
-
-    // Add columns to the TableView
-    orderTableView.getColumns().addAll(parentEmailColumn, studentNameColumn, statusColumn, numberColumn, dateColumn,
-        levelColumn, authCodeColumn, penaltyCodeColumn, totalPriceColumn);
+    viewParentEmailColumn.setCellValueFactory(new PropertyValueFactory<>("parentEmail"));
+    viewStudentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
+    viewStatusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+    viewNumberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
+    viewDateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+    viewLevelColumn.setCellValueFactory(new PropertyValueFactory<>("level"));
+    viewAuthCodeColumn.setCellValueFactory(new PropertyValueFactory<>("authCode"));
+    viewPenaltyCodeColumn.setCellValueFactory(new PropertyValueFactory<>("penaltyCode"));
+    viewTotalPriceColumn.setCellValueFactory(new PropertyValueFactory<>("totalPrice"));
   }
 
-  private void updateOrderTable(TOOrder order) {
+  private void initializeViewOrderItemsTable() {
+    // Bind properties to the FXML-defined columns
+    itemQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+    orderItemColumn.setCellValueFactory(new PropertyValueFactory<>("item"));
+    orderGradeBundleColumn.setCellValueFactory(new PropertyValueFactory<>("gradeBundle"));
+    itemPriceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
+    itemDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
+  }
+
+  private void updateListOfOrderItems() {
+    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber())
+            .getOrderItems();
+    List<viewOrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
+      return new viewOrderItemsTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
+              orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()),
+              Double.parseDouble(orderItem.getDiscount()));
+    }).toList();
+
+    viewOrderItemsTableView.setItems(FXCollections.observableArrayList(rows));
+  }
+
+  private void updateOrderTable() {
     // Clear the existing items in the table
-    orderTableView.getItems().clear();
+    viewOrderTableView.getItems().clear();
 
     // Create a new OrderRow with the order details
-    OrderTableRow orderRow = new OrderTableRow(order.getParentName(), order.getStudentName(), order.getStatus(),
-        Integer.toString(order.getOrderNumber()), order.getDate(), order.getLevel(), order.getAuthorizationCode(),
-        order.getPenaltyAuthorizationCode(), Double.toString(order.getTotalPrice()));
+    OrderTableRow orderRow = new OrderTableRow(orderSelected.getParentName(), orderSelected.getStudentName(), orderSelected.getStatus(),
+        Integer.toString(orderSelected.getOrderNumber()), orderSelected.getDate(), orderSelected.getLevel(), orderSelected.getAuthorizationCode(),
+            orderSelected.getPenaltyAuthorizationCode(), Double.toString(orderSelected.getTotalPrice()));
 
     // Add the new order to the table
     ObservableList<OrderTableRow> data = FXCollections.observableArrayList(orderRow);
-    orderTableView.setItems(data);
+    viewOrderTableView.setItems(data);
   }
 
   // Inner class representing a row in the orders table
@@ -585,6 +624,9 @@ public class OrderPageController {
   }
 
   private void handleCancelEditOrderItems(VBox previousView) {
+    updateOrderTable();
+    updateListOfOrderItems();
+
     currentView.setVisible(false);
     previousView.setVisible(true);
     currentView = previousView;
@@ -681,6 +723,45 @@ public class OrderPageController {
     private void setSelected(boolean selected) {
       this.isSelected = selected;
     }
+  }
+
+  public static class viewOrderItemsTableRow {
+    private int quantity;
+    private String item;
+    private String gradeBundle;
+    private double price;
+    private double discount;
+    private boolean isSelected;
+
+    public viewOrderItemsTableRow(int quantity, String item, String gradeBundle, double price,
+                              double discount) {
+      this.quantity = quantity;
+      this.item = item;
+      this.gradeBundle = gradeBundle;
+      this.price = price;
+      this.discount = discount;
+      };
+
+    public int getQuantity() {
+      return quantity;
+    }
+
+    public String getItem() {
+      return item;
+    }
+
+    public String getGradeBundle() {
+      return gradeBundle;
+    }
+
+    public double getPrice() {
+      return price;
+    }
+
+    public double getDiscount() {
+      return discount;
+    }
+
   }
 
 }
