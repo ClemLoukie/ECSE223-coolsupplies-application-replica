@@ -98,8 +98,8 @@ public class CoolSuppliesFeatureSet1Controller {
 			return "The name must not be empty.";
 		}
 
-		// Check if phone number does not have exactly 7 digits
-		if (String.valueOf(phoneNumber).length() != 7) {
+		// Check if phone number does not have exactly 7 digits if it is specified
+		if (phoneNumber != 0 && String.valueOf(phoneNumber).length() != 7) {
 			return "The phone number must be seven digits.";
 		}
 

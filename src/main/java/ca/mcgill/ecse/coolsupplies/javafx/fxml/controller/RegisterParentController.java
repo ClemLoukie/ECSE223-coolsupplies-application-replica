@@ -5,6 +5,7 @@ import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Parent;
 import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet1Controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -112,7 +113,7 @@ public class RegisterParentController {
         }
 
         // Create new parent if all validations pass
-        String result = createParent(email, password, name, phoneNumber);
+        String result = CoolSuppliesFeatureSet1Controller.addParent(email, password, name, phoneNumber);
         if (!result.isEmpty()) {
             // If there is an error, show an alert
             showError("Registration Failed", result);
@@ -159,36 +160,6 @@ public class RegisterParentController {
         }
         // Check for '@' symbol and valid domain (example: gmail.com)
         return email.contains("@gmail.com") && !email.contains(" ");
-    }
-
-    // Helper method to create a new parent
-    private String createParent(String email, String password, String name, int phoneNumber) {
-        CoolSupplies coolSupplies = CoolSuppliesApplication.getCoolSupplies();
-
-        // Check if the email is the admin email
-        if (email.equals("admin@cool.ca")) {
-            return "The email must not be admin@cool.ca.";
-        }
-
-        // Check if password is empty
-        if (password == null || password.trim().isEmpty()) {
-            return "The password must not be empty.";
-        }
-
-        // Check if name is empty
-        if (name == null || name.trim().isEmpty()) {
-            return "The name must not be empty.";
-        }
-
-        // Add the parent to the system
-        try {
-            Parent newParent = new Parent(email, password, name, phoneNumber, coolSupplies);
-            coolSupplies.addParent(newParent);
-            CoolSuppliesPersistence.save();
-        } catch (RuntimeException e) {
-            return e.getMessage();
-        }
-        return ""; // Return an empty string if everything is successful
     }
 
     // Helper method to show an error alert
