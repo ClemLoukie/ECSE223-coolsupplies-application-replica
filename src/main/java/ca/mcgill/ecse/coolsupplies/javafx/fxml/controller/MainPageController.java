@@ -153,7 +153,8 @@ public class MainPageController {
         parentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             deleteParentsButton.setDisable(newSelection == null);
         });
-    
+
+        updateParentsTable();
         updateGradeButtons(); // Populate grade buttons when the page loads
         updateBundleButtons(); // Populate bundle buttons when the page loads
     }
@@ -1237,7 +1238,7 @@ private void refreshBundleButtons() {
 
     }
 
-    private void updateParentsTable() {
+    public void updateParentsTable() {
         List<TOParent> parents = CoolSuppliesFeatureSet1Controller.getParents();
 
         List<ParentTableRow> rows = parents.stream()
