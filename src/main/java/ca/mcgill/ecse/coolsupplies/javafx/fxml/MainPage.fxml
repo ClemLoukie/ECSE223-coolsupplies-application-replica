@@ -13,11 +13,12 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
 
 
     <!-- Header -->
@@ -74,8 +75,9 @@
             
                     <!-- Right Section: Students -->
                     <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
-                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Students" />
                         <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
+                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Students" />
+                        <Pane prefHeight="25.0" prefWidth="485.0" />
                         <Button fx:id="addStudentsButton" layoutX="10.0" layoutY="10.0" onAction="#addStudentsClicked" text="+  Add" />
                             <Button fx:id="editStudentsButton" onAction="#editStudentsClicked" text="Edit">
                            <graphic>
@@ -107,7 +109,7 @@
                         <TableView fx:id="studentsTableView">
                             <columns>
                                 <TableColumn fx:id="selectColumn" prefWidth="60.0" text="Select" />
-                                <TableColumn fx:id="studentNameColumn" prefWidth="750.0" text="Name                                                                                                                                                                                             " />
+                                <TableColumn fx:id="studentNameColumn" prefWidth="743.0" text="Name                                                                                                                                                                                             " />
                             </columns>
                         </TableView>
 
@@ -131,8 +133,9 @@
 
                         <!-- Right Section: Students -->
                         <VBox prefHeight="436.0" prefWidth="996.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
-                            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Parents" />
                             <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
+                               <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Parents" />
+                        <Pane prefHeight="25.0" prefWidth="646.0" />
                                 <Button fx:id="addParentsButton" onAction="#addParentsClicked" text="+  Add" />
                                 <Button fx:id="editParentsButton" onAction="#editParentsClicked" text="Edit">
                                     <graphic>
@@ -164,9 +167,9 @@
                             <TableView fx:id="parentsTableView">
                                 <columns>
                                     <TableColumn fx:id="selectColumnParent" prefWidth="60.0" text="Select" />
-                                    <TableColumn fx:id="parentNameColumn" prefWidth="260.0" text="Email" />
-                                    <TableColumn fx:id="parentNameOptionalColumn" prefWidth="260.0" text="Name" />
-                                    <TableColumn fx:id="parentPhoneNumberColumn" prefWidth="270.0" text="Phone Number" />
+                                    <TableColumn fx:id="parentNameColumn" prefWidth="298.0" text="Email" />
+                                    <TableColumn fx:id="parentNameOptionalColumn" prefWidth="298.0" text="Name" />
+                                    <TableColumn fx:id="parentPhoneNumberColumn" prefWidth="298.0" text="Phone Number" />
                                 </columns>
                             </TableView>
 
@@ -179,21 +182,12 @@
         <!-- Main Content -->
         <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
             <!-- Left Section: Bundles -->
-            <VBox prefHeight="436.0" prefWidth="410.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray;">
+            <VBox prefHeight="436.0" prefWidth="370.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray;">
                 <children>
                       <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles" />
                     <HBox spacing="10">
                         <children>
                             <Button fx:id="addBundlesButton" mnemonicParsing="false" onAction="#addNewBundle" text="Add +" />
-                            <Button fx:id="removeBundleButton" onAction="#removeBundle" text="Delete">
-                                <graphic>
-                                    <ImageView fitHeight="15" fitWidth="15">
-                                        <image>
-                                            <Image url="@pictures/delete.png" />
-                                        </image>
-                                    </ImageView>
-                                </graphic>
-                            </Button>
                               <Button fx:id="editBundleButton" onAction="#editBundles" text="Update">
                                  <graphic>
                                     <ImageView fitHeight="15" fitWidth="15">
@@ -203,6 +197,15 @@
                                     </ImageView>
                                  </graphic>
                               </Button>
+                            <Button fx:id="removeBundleButton" onAction="#removeBundle" text="Delete">
+                                <graphic>
+                                    <ImageView fitHeight="15" fitWidth="15">
+                                        <image>
+                                            <Image url="@pictures/delete.png" />
+                                        </image>
+                                    </ImageView>
+                                </graphic>
+                            </Button>
                         </children>
                     </HBox>
                     <!-- VBox for dynamically added ToggleButtons -->
@@ -215,9 +218,10 @@
             <!-- Right Section: Items in Bundle -->
             <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                 <children>
-                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Current Bundle" />
                     <HBox alignment="TOP_RIGHT" spacing="5">
                         <children>
+                          <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Current Bundle" />
+                              <Pane prefHeight="25.0" prefWidth="305.0" />
                             <Button fx:id="addItemsButton" onAction="#addItemsClicked" text="Add +" />
                             <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Update">
                                 <graphic>
@@ -239,14 +243,14 @@
                             </Button>
                         </children>
                     </HBox>
-                    <TableView fx:id="itemsTableView" prefHeight="346.0" prefWidth="750.0">
+                    <TableView fx:id="itemsTableView" prefHeight="404.0" prefWidth="699.0">
                         <columns>
                             <!-- Name Column -->
-                            <TableColumn fx:id="itemNameColumn" prefWidth="300.0" text="Name" />
+                            <TableColumn fx:id="itemNameColumn" prefWidth="250.0" text="Name" />
                             <!-- Quantity Column -->
-                            <TableColumn fx:id="itemQuantityColumn" prefWidth="200.0" text="Quantity" />
+                            <TableColumn fx:id="itemQuantityColumn" prefWidth="224.0" text="Quantity" />
                             <!-- Importance Column -->
-                            <TableColumn fx:id="itemImportanceColumn" prefWidth="250.0" text="Importance" />
+                            <TableColumn fx:id="itemImportanceColumn" prefWidth="224.0" text="Importance" />
                         </columns>
                     </TableView>
                 </children>
@@ -260,9 +264,10 @@
                   <children>
                      <VBox prefHeight="436.0" prefWidth="1038.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                         <children>
-                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Grades" />
                            <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
                               <children>
+                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Grades" />
+                                 <Pane prefHeight="25.0" prefWidth="841.0" />
                                  <Button fx:id="addGradeButton" layoutX="10.0" layoutY="10.0" onAction="#addNewGrade" text="+  Add" />
                               </children>
                            </HBox>
@@ -292,9 +297,10 @@
                   <children>
                      <VBox prefHeight="436.0" prefWidth="996.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                         <children>
-                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items" />
                            <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
                               <children>
+                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items" />
+                                 <Pane prefHeight="25.0" prefWidth="661.0" />
                                  <Button fx:id="addItemButton" onAction="#addItemClicked" text="+  Add" />
                                  <Button fx:id="editItemButton" onAction="#editItemClicked" text="Edit">
                                     <graphic>
@@ -329,7 +335,7 @@
                               <columns>
                                  <TableColumn fx:id="selectColumnAllItems" prefWidth="60.0" text="Select" />
                                  <TableColumn fx:id="allItemNameColumn" prefWidth="500.0" text="Item Name" />
-                                 <TableColumn fx:id="allItemsPriceColumn" prefWidth="400.0" text="Price" />
+                                 <TableColumn fx:id="allItemsPriceColumn" prefWidth="394.0" text="Price" />
                               </columns>
                            </TableView>
                         </children>
