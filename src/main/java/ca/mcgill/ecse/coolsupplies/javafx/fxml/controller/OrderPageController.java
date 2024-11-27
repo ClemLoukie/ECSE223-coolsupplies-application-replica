@@ -53,6 +53,8 @@ public class OrderPageController {
   @FXML
   private VBox newOrderVBox;
   @FXML
+  private TextField newOrderNumberField;
+  @FXML
   private ChoiceBox<String> studentBox;
   @FXML
   private ChoiceBox<String> purchaseLevelBox;
@@ -127,15 +129,15 @@ public class OrderPageController {
   @FXML
   private RadioButton mandatoryRadioButton;
   @FXML
-  private RadioButton optionalRadioButton;
-  @FXML
   private RadioButton recommendedRadioButton;
+  @FXML
+  private RadioButton optionalRadioButton;
   @FXML
   private ChoiceBox<String> studentBox1;
   @FXML
   private Button cancelPurchaseLevelButton;
   @FXML
-  private Button savePurchaseLevelButton;
+  private Button saveStudentAndPurchaseLevelButton;
 
   // Edit order items view
   @FXML
@@ -178,8 +180,6 @@ public class OrderPageController {
   private VBox currentView;
   private TOParent parentSelected;
   private TOOrder orderSelected;
-  private String newOrderStudentSelected;
-  private String newOrderPurchaseLevel;
 
   @FXML
   public void initialize() {
@@ -194,17 +194,6 @@ public class OrderPageController {
       parentSelected = CoolSuppliesFeatureSet1Controller.getParent(parentBox.getValue());
       updateOrderButtons();
     });
-//    toggleGroup1.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
-//      @Override
-//      public void changed(ObservableValue<? extends Toggle> observable, Toggle oldToggle, Toggle newToggle) {
-//        // Check if no order is selected
-//        if (newToggle == null) {
-//          currentView.setVisible(false);
-//          orderManagementMenuVBox.setVisible(true);
-//          currentView = orderManagementMenuVBox;
-//        }
-//      }
-//    });
     updateParentBox();
     initializeOrderTable();
     initializeViewOrderItemsTable();
@@ -276,8 +265,14 @@ public class OrderPageController {
     } catch (IOException e) {
       // Handle the exception
       e.printStackTrace();
-      ViewUtils.showError("Unable to load the List of Orders page.");
+      ViewUtils.showError("Unable to load the Homepage.");
     }
+  }
+
+  private void switchView(VBox newView) {
+    currentView.setVisible(false);
+    newView.setVisible(true);
+    currentView = newView;
   }
 
   // Persistent sidebar
@@ -333,18 +328,14 @@ public class OrderPageController {
     updateOrderTable();
     updateListOfOrderItemsView();
 
-    currentView.setVisible(false);
-    viewOrderVBox.setVisible(true);
-    currentView = viewOrderVBox;
+    switchView(viewOrderVBox);
   }
 
   @FXML
   void newOrderToggled(ActionEvent event) {
     orderSelected = null;
     if (toggleGroup1.getSelectedToggle() != newOrderToggleButton) {
-      currentView.setVisible(false);
-      orderManagementMenuVBox.setVisible(true);
-      currentView = orderManagementMenuVBox;
+      switchView(orderManagementMenuVBox);
     } else {
       saveNewOrderButton.setDisable(true);
 
@@ -354,18 +345,20 @@ public class OrderPageController {
 
       // Enable saveNewOrder button once both boxes selected
       studentBox.setOnAction(action -> {
-        if (purchaseLevelBox.getValue().equals(""))
-          saveNewOrderButton.setDisable(false);
+        validateStudentAndPurchaseLevelInput();
       });
       purchaseLevelBox.setOnAction(action -> {
-        if (studentBox.getValue().equals(""))
-          saveNewOrderButton.setDisable(false);
+        validateStudentAndPurchaseLevelInput();
       });
 
-      currentView.setVisible(false);
-      newOrderVBox.setVisible(true);
-      currentView = newOrderVBox;
+      switchView(newOrderVBox);
     }
+  }
+
+  private void validateStudentAndPurchaseLevelInput() {
+    boolean inputInvalid =
+            purchaseLevelBox.getSelectionModel().getSelectedItem().isBlank() || studentBox.getSelectionModel().getSelectedItem().isBlank();
+    saveNewOrderButton.setDisable(inputInvalid);
   }
 
   private void updateStudentBox(ChoiceBox<String> box) {
@@ -414,7 +407,21 @@ public class OrderPageController {
 
   @FXML
   void saveNewOrderClicked(ActionEvent event) {
-    switchToItemEditor();
+    String result;
+    try {
+      result = CoolSuppliesFeatureSet6Controller.startOrder(Integer.parseInt(newOrderNumberField.getText()),
+              Date.valueOf(LocalDate.now()), purchaseLevelBox.getSelectionModel().getSelectedItem(),
+              parentSelected.getEmail(), studentBox.getSelectionModel().getSelectedItem());
+    } catch (NumberFormatException e) {
+      result = "Invalid order number";
+    }
+    if (result.isEmpty()) {
+      updateOrderButtons();
+      switchView(orderManagementMenuVBox);
+      orderSelected = null;
+    } else {
+      showError(result);
+    }
   }
 
   // View order view
@@ -531,7 +538,11 @@ public class OrderPageController {
 
   @FXML
   void cancelOrderClicked(ActionEvent event) {
-
+    CoolSuppliesFeatureOrderController.cancelOrder(orderSelected.getOrderNumber());
+    orderSelected = null;
+    toggleGroup1.selectToggle(null);
+    updateOrderButtons();
+    switchView(orderManagementMenuVBox);
   }
 
   @FXML
@@ -678,21 +689,22 @@ private void showError(String message) {
     String level = orderSelected.getLevel();
 
     if (level.equals("Mandatory")) {
-      mandatoryRadioButton.setSelected(true);
+      toggleGroup2.selectToggle(mandatoryRadioButton);
     } else if (level.equals("Recommended")) {
-      recommendedRadioButton.setSelected(true);
+      toggleGroup2.selectToggle(recommendedRadioButton);
     } else {
-      optionalRadioButton.setSelected(true);
+      toggleGroup2.selectToggle(optionalRadioButton);
     }
 
     updateStudentBox(studentBox1);
 
+    studentBox1.getSelectionModel().select(orderSelected.getStudentName());
     // Set the default value
     studentBox1.setValue(orderSelected.getStudentName());
 
-    currentView.setVisible(false);
-    updateStudentAndPurchaseLevelVBox.setVisible(true);
-    currentView = updateStudentAndPurchaseLevelVBox;
+    saveStudentAndPurchaseLevelButton.setOnAction(action -> saveStudentAndPurchaseLevelClicked());
+
+    switchView(updateStudentAndPurchaseLevelVBox);
   }
 
   @FXML
@@ -714,30 +726,28 @@ private void showError(String message) {
 
   @FXML
   void cancelStudentAndPurchaseLevelClicked(ActionEvent event) {
-    switchBackToViewOrder();
+    switchView(viewOrderVBox);
   }
 
-  @FXML
-  void saveStudentAndPurchaseLevelClicked(ActionEvent event) {
+  void saveStudentAndPurchaseLevelClicked() {
 
     if (orderSelected == null) {
       return;
     }
 
-    CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevelBox.getValue(),
-        studentBox1.getValue());
-    switchBackToViewOrder();
-  }
+    String purchaseLevel;
 
-  @FXML
-  void updatePurchaseLevelClicked(ActionEvent event) {
+    if (toggleGroup2.getToggles().get(0).isSelected()) {
+      purchaseLevel = "Mandatory";
+    } else if (toggleGroup2.getToggles().get(1).isSelected()) {
+      purchaseLevel = "Recommended";
+    } else {
+      purchaseLevel = "Optional";
+    }
 
-  }
-
-  private void switchBackToViewOrder() {
-    currentView.setVisible(false);
-    viewOrderVBox.setVisible(true);
-    currentView = viewOrderVBox;
+    CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevel, studentBox1.getValue());
+    orderSelected = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
+    switchView(viewOrderVBox);
   }
 
   // Edit order items view
@@ -778,38 +788,23 @@ private void showError(String message) {
 
   }
 
-  private void handleCancelEditOrderItems(VBox previousView) {
+  private void handleCancelEditOrderItems() {
     updateOrderTable();
     updateListOfOrderItemsView();
 
-    currentView.setVisible(false);
-    previousView.setVisible(true);
-    currentView = previousView;
+   switchView(viewOrderVBox);
   }
 
-  private void handleSaveOrderItems(boolean isNewOrder) {
-    if (isNewOrder) {
-      int newOrderNumber = 1234;
-      CoolSuppliesFeatureSet6Controller.startOrder(newOrderNumber, Date.valueOf(LocalDate.now()), newOrderPurchaseLevel,
-          parentSelected.getEmail(), newOrderStudentSelected);
-    }
-
+  private void handleSaveOrderItems() {
     currentView.setVisible(false);
     orderManagementMenuVBox.setVisible(true);
     currentView = orderManagementMenuVBox;
   }
 
   private void switchToItemEditor() {
-    if (currentView == newOrderVBox) {
-      cancelEditOrderItemsButton.setText("← Go back");
-      // do something
-    } else {
-      cancelEditOrderItemsButton.setText("Cancel");
-      // do something else
-    }
     // Set up cancel and save button event listeners on editOrderItems page
-    cancelEditOrderItemsButton.setOnAction(action -> handleCancelEditOrderItems(currentView));
-    saveOrderItemsButton.setOnAction(action -> handleSaveOrderItems(currentView == newOrderVBox));
+    cancelEditOrderItemsButton.setOnAction(action -> handleCancelEditOrderItems());
+    saveOrderItemsButton.setOnAction(action -> handleSaveOrderItems());
 
     // Switch to editOrderItemsView
     currentView.setVisible(false);

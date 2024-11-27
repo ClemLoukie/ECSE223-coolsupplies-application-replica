@@ -25,7 +25,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
 
 
     <!-- Header -->
@@ -136,11 +136,11 @@
       
       
                           <!-- Right Section: Students -->
-              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="New Order" />
                <VBox prefHeight="200.0" prefWidth="100.0">
                   <children>
-                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select a student and grade bundle purchase level to continue.">
+                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Enter the order number and select a student and purchase level to continue:">
                         <VBox.margin>
                            <Insets />
                         </VBox.margin>
@@ -148,6 +148,12 @@
                            <Font size="14.0" />
                         </font>
                      </Text>
+                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Order Number:">
+                        <VBox.margin>
+                           <Insets top="20.0" />
+                        </VBox.margin>
+                     </Text>
+                     <TextField fx:id="newOrderNumberField" maxWidth="150.0" promptText="Enter an order number..." />
                      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Student:">
                         <VBox.margin>
                            <Insets bottom="10.0" top="20.0" />
@@ -186,7 +192,7 @@
                </HBox>
       
               </VBox>
-            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                <children>
                   <Label prefHeight="25.0" prefWidth="106.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="View Order" />
                   <VBox prefHeight="200.0" prefWidth="100.0">
@@ -283,7 +289,7 @@
                         <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
 
                         <!-- Update Purchase Level Button -->
-                        <Button fx:id="updatePurchaseLevelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#updatePurchaseLevelClicked" text="Update purchase level">
+                        <Button fx:id="updateStudentAndPurchaseLevelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateStudentAndPurchaseLevelClicked" text="Update purchase level">
                            <HBox.margin>
                               <Insets top="20.0" />
                            </HBox.margin>
@@ -372,7 +378,7 @@
                            </HBox.margin>
                         </Button>
                         <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="492.0" />
-                        <Button fx:id="saveStudentAndPurchaseLevelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#saveStudentAndPurchaseLevelClicked" text="Save">
+                        <Button fx:id="saveStudentAndPurchaseLevelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" text="Save">
                            <HBox.margin>
                               <Insets top="20.0" />
                            </HBox.margin>
