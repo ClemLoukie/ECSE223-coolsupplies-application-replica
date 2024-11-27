@@ -68,7 +68,13 @@ public class OrderPageController {
   @FXML
   private Button cancelOrderButton;
   @FXML
-  private Button payOrPickupOrderButton;
+  private Button pickUpOrderButton;
+  @FXML
+  private Button payForOrderButton;
+  @FXML
+  private Button payPenaltyForOrderButton;
+
+
   @FXML
   private Button updateStudentAndPurchaseLevelButton;
   @FXML
@@ -471,6 +477,12 @@ public class OrderPageController {
 
     // Add the new order to the table
     viewOrderTableView.setItems(FXCollections.observableArrayList(orderRow));
+
+    if (order.getStatus().equals("Prepared")){
+      pickUpOrderButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
+    } else {
+      pickUpOrderButton.setDisable(true); // Disable button if order is not in a valid state
+    }
   }
 
   // Inner class representing a row in the orders table
@@ -544,10 +556,77 @@ public class OrderPageController {
     switchView(orderManagementMenuVBox);
   }
 
-  @FXML
-  void pickUpOrderClicked(ActionEvent event) {
 
+  @FXML
+  public void pickUpOrderClicked(ActionEvent event) {
+    // Get the order from the currently selected order in the table
+    TOOrder order = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
+
+    if (order == null) {
+      showError("No order selected.");
+      return;
+    }
+
+    // Check if the order status is 'Prepared' (the condition for enabling the pick-up button)
+    if (!order.getStatus().equals("Prepared")) {
+      showError("Order is not in 'Prepared' state. Cannot pick up.");
+      return;
+    }
+
+    System.out.println("Pick up Order button clicked.");
+
+    Dialog<Integer> dialog = new Dialog<>();
+    dialog.setTitle("Pick up Order");
+    dialog.setHeaderText("Enter the order number to pick up.");
+
+    ButtonType pickUpButtonType = new ButtonType("Pick Up", ButtonBar.ButtonData.OK_DONE);
+    dialog.getDialogPane().getButtonTypes().addAll(pickUpButtonType, ButtonType.CANCEL);
+
+    // Pre-fill the order number in the dialog box
+    TextField orderNumberField = new TextField();
+    orderNumberField.setPromptText("Order Number");
+    orderNumberField.setText(String.valueOf(order.getOrderNumber())); // Set the order number in the field
+    orderNumberField.setDisable(true); // Disable the field since it's just for display
+
+    GridPane grid = new GridPane();
+    grid.setHgap(10);
+    grid.setVgap(10);
+    grid.setPadding(new Insets(20, 150, 10, 10));
+
+    grid.add(new Label("Order Number:"), 0, 0);
+    grid.add(orderNumberField, 1, 0);
+
+    dialog.getDialogPane().setContent(grid);
+
+    dialog.setResultConverter(dialogButton -> {
+      if (dialogButton == pickUpButtonType) {
+        return Integer.parseInt(orderNumberField.getText());
+      }
+      return null;
+    });
+
+    Optional<Integer> result = dialog.showAndWait();
+
+    result.ifPresent(orderNumber -> {
+      System.out.println("Order number entered: " + orderNumber);
+      try {
+        // Call the backend logic to handle pickup
+        String resultMessage = CoolSuppliesFeatureOrderController.pickupOrder(orderNumber);
+
+        if (resultMessage.isEmpty()) {
+          showMessage("Order picked up successfully!");
+        } else {
+          showError(resultMessage);
+        }
+      } catch (Exception e) {
+        showError("Error processing pick up: " + e.getMessage());
+      }
+    });
+    updateOrderTable();
   }
+
+
+
 
   @FXML
   public void payForOrderClicked(ActionEvent event) {
@@ -1114,3 +1193,4 @@ public class OrderPageController {
   }
 
 }
+

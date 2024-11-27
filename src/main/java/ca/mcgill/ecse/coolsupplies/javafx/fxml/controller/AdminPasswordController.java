@@ -1,7 +1,10 @@
 package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
+import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureOrderController;
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet1Controller;
+import ca.mcgill.ecse.coolsupplies.controller.TOOrder;
+import ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Parent;
 import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
@@ -21,6 +24,9 @@ import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 
 import java.io.IOException;
+import java.util.List;
+
+import static ca.mcgill.ecse.coolsupplies.ViewUtils.showError;
 
 public class AdminPasswordController {
     public Button backClickedButton;
@@ -44,6 +50,8 @@ public class AdminPasswordController {
 
     @FXML
     private Button toggleVisibility2;
+    @FXML
+    private Button startSchoolYearButton;
 
     @FXML
     public void initialize() {
@@ -180,7 +188,7 @@ public class AdminPasswordController {
 
 
         if (!newPassword.equals(confirmPassword)) {
-            ViewUtils.showError("Password must match confirmation.");
+            showError("Password must match confirmation.");
             return;
         }
 
@@ -207,10 +215,53 @@ public class AdminPasswordController {
             }
             ViewUtils.showSuccess("Admin password updated successfully.");
         } else {
-            ViewUtils.showError(response);
+            showError(response);
         }
 
 
+    }
+    @FXML
+    public void startSchoolYearClicked(ActionEvent event) {
+        System.out.println("Start School Year button clicked.");
+
+        // Get the list of orders from the controller
+        List<TOOrder> orders = CoolSuppliesFeatureOrderController.viewOrders();
+
+        boolean allProcessed = true;
+
+        // Loop through each order and call startSchoolYear() using the feature controller
+        for (TOOrder order : orders) {
+            int orderNumber = order.getOrderNumber();  // Get order number for each order
+
+            try {
+                // Call startSchoolYear() method from the feature controller for each order
+                String resultMessage = CoolSuppliesFeatureOrderController.startSchoolYear(orderNumber);
+
+                if (resultMessage.isEmpty()) {
+                    System.out.println("Order " + orderNumber + " processed successfully.");
+                } else {
+                    allProcessed = false;
+                    System.out.println("Order " + orderNumber + " could not be processed: " + resultMessage);
+                }
+            } catch (Exception e) {
+                allProcessed = false;
+                System.out.println("Error processing order " + order.getOrderNumber() + ": " + e.getMessage());
+            }
+        }
+
+        // You don't need to call save if persistence is already handled in startSchoolYear() method.
+        if (allProcessed) {
+            showMessage("School year started and orders processed successfully.");
+        } else {
+            showError("Some orders could not be processed.");
+        }
+    }
+    private void showMessage(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Success");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 }
