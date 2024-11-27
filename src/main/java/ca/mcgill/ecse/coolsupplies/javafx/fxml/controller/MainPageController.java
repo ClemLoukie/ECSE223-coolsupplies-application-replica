@@ -20,9 +20,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.Node;
 import java.io.IOException;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.TableView;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -140,6 +137,106 @@ public class MainPageController {
     @FXML private Button sortBundlesButton;
 
     @FXML
+    public void editBundles(ActionEvent event) {
+      if (selectedBundle == null) {
+        ViewUtils.showError("Please select a bundle to update.");
+        return;
+      }
+
+      Dialog<String[]> dialog = new Dialog<>();
+      dialog.setTitle("Update Bundle");
+      dialog.setHeaderText("Edit the details of the selected bundle:");
+
+      dialog.getDialogPane().setStyle("-fx-background-color: #FEDC67;");
+
+      // TextField for new name (pre-filled with current name)
+      TextField nameField = new TextField(selectedBundle);
+      nameField.setPromptText("Enter new bundle name");
+
+      // TextField for new discount
+      TextField discountField = new TextField();
+      discountField.setPromptText("Enter new discount percentage (0-100)");
+
+      // ComboBox for grade level
+      ComboBox<String> gradeLevelComboBox = new ComboBox<>();
+      gradeLevelComboBox.setPromptText("Select new grade level");
+
+      // Populate ComboBox with grade levels
+      List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+      for (TOGrade grade : grades) {
+          gradeLevelComboBox.getItems().add(grade.getLevel());
+      }
+
+      // Labels
+      Label nameLabel = new Label("New Bundle Name:");
+      nameLabel.setStyle("-fx-font-weight: bold;");
+      Label discountLabel = new Label("New Discount:");
+      discountLabel.setStyle("-fx-font-weight: bold;");
+      Label gradeLevelLabel = new Label("New Grade Level:");
+      gradeLevelLabel.setStyle("-fx-font-weight: bold;");
+
+      // Layout
+      VBox content = new VBox(nameLabel, nameField, discountLabel, discountField, gradeLevelLabel, gradeLevelComboBox);
+      content.setSpacing(10);
+      dialog.getDialogPane().setContent(content);
+
+      // Buttons
+      ButtonType updateButtonType = new ButtonType("Update", ButtonBar.ButtonData.OK_DONE);
+      dialog.getDialogPane().getButtonTypes().addAll(updateButtonType);
+
+      dialog.setResultConverter(dialogButton -> {
+          if (dialogButton == updateButtonType) {
+              String name = nameField.getText();
+              String discountText = discountField.getText();
+              String gradeLevel = gradeLevelComboBox.getValue();
+
+              if (name == null || name.trim().isEmpty()) {
+                  ViewUtils.showError("Bundle name cannot be empty.");
+                  return null;
+              }
+
+              if (discountText == null || discountText.trim().isEmpty()) {
+                  ViewUtils.showError("Discount percentage cannot be empty.");
+                  return null;
+              }
+
+              try {
+                  int discount = Integer.parseInt(discountText);
+                  if (discount < 0 || discount > 100) {
+                      ViewUtils.showError("Discount must be between 0 and 100.");
+                      return null;
+                  }
+              } catch (NumberFormatException e) {
+                  ViewUtils.showError("Discount must be a valid integer.");
+                  return null;
+              }
+
+              if (gradeLevel == null || gradeLevel.trim().isEmpty()) {
+                  ViewUtils.showError("Grade level must be selected.");
+                  return null;
+              }
+
+              return new String[]{name, discountText, gradeLevel};
+          }
+          return null;
+      });
+
+      dialog.showAndWait().ifPresent(result -> {
+          String newName = result[0];
+          int newDiscount = Integer.parseInt(result[1]);
+          String newGradeLevel = result[2];
+
+          String response = CoolSuppliesFeatureSet4Controller.updateBundle(selectedBundle, newName, newDiscount, newGradeLevel);
+
+          if (response.isEmpty()) {
+              ViewUtils.showSuccess("Bundle updated successfully.");
+              refreshBundleButtons(); // Refresh the bundles list dynamically
+          } else {
+              ViewUtils.showError("Failed to update bundle: " + response);
+          }
+      });
+  }
+    @FXML
     public void initialize() {
         initializeStudentsTable();
         initializeParentsTable();
@@ -172,8 +269,6 @@ public class MainPageController {
         itemQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity")); // Bind to "quantity"
         itemImportanceColumn.setCellValueFactory(new PropertyValueFactory<>("importance")); // Bind to "importance"
     }
-    
-
 
   // Method to update the students table based on the selected grade
   private void updateStudentsTable(String gradeLevel) {
