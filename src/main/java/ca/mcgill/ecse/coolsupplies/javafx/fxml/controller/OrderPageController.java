@@ -566,11 +566,16 @@ public class OrderPageController {
 
   @FXML
   void cancelOrderClicked(ActionEvent event) {
-    CoolSuppliesFeatureOrderController.cancelOrder(orderSelected.getOrderNumber());
-    orderSelected = null;
-    toggleGroup1.selectToggle(null);
-    updateOrderButtons();
-    switchView(orderManagementMenuVBox);
+    String resultMessage = CoolSuppliesFeatureOrderController.cancelOrder(orderSelected.getOrderNumber());
+
+    if (resultMessage.isEmpty()) {
+      orderSelected = null;
+      toggleGroup1.selectToggle(null);
+      updateOrderButtons();
+      switchView(orderManagementMenuVBox);
+    } else {
+      showError(resultMessage);
+    }
   }
 
 
@@ -830,9 +835,14 @@ public class OrderPageController {
     } else {
       purchaseLevel = "Optional";
     }
-
-    CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevel,
+    
+    String resultMessage = CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevel,
         studentBox1.getValue());
+
+    if (!resultMessage.isEmpty()) {
+      showError(resultMessage);
+    } 
+    
     orderSelected = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
     switchView(viewOrderVBox);
     updateOrderButtons();
