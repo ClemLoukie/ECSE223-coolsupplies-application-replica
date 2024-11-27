@@ -5,8 +5,6 @@ import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureOrderController
 import ca.mcgill.ecse.coolsupplies.controller.CoolSuppliesFeatureSet1Controller;
 import ca.mcgill.ecse.coolsupplies.controller.TOOrder;
 import ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController;
-import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
-import ca.mcgill.ecse.coolsupplies.model.Parent;
 import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import javafx.event.ActionEvent;
