@@ -401,7 +401,7 @@ public class MainPageController {
       if (selectedRows.isEmpty()) {
         TextInputDialog dialog = new TextInputDialog();
         dialog.setTitle("Delete Item From Bundle");
-        dialog.setHeaderText("Delete an Item from Bundle " + selectedBundle);
+        dialog.setHeaderText("Delete an Item from the Selected Bundle");
         dialog.setContentText("Please enter the item's name:");
 
         // Apply yellow background to the entire dialog pane
@@ -412,8 +412,7 @@ public class MainPageController {
           // Proceed with deleting the item by name
           String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemToDelete, selectedBundle);
           if (result.isEmpty()) {
-            ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from bundle "
-                + selectedBundle + ".");
+            ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from the bundle.");
             updateItemsTable(selectedBundle);
           } else {
             ViewUtils.showError(result);
@@ -428,8 +427,7 @@ public class MainPageController {
             String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemToDelete, selectedBundle);
 
             if (result.isEmpty()) {
-                ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from bundle "
-                    + selectedBundle + ".");
+                ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from the bundle.");
             } else {
                 ViewUtils.showError("Error deleting " + itemToDelete + ": " + result);
             }
@@ -927,7 +925,7 @@ public class MainPageController {
             String response = CoolSuppliesFeatureSet5Controller.updateBundleItem(currentName, selectedBundle, newQuantity, newLevel);
     
             if (response.isEmpty()) {
-                ViewUtils.showSuccess("Item updated successfully.");
+                ViewUtils.showSuccess("Item updated successfully in the bundle.");
                 updateItemsTable(selectedBundle); // Refresh the items table for the selected bundle
             } else {
                 ViewUtils.showError(response);
