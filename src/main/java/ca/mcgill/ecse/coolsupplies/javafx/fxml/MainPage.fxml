@@ -245,12 +245,13 @@
                     </HBox>
                     <TableView fx:id="itemsTableView" prefHeight="404.0" prefWidth="699.0">
                         <columns>
+                              <TableColumn fx:id="itemSelectColumn" prefWidth="60.0" text="Select" />
                             <!-- Name Column -->
-                            <TableColumn fx:id="itemNameColumn" prefWidth="250.0" text="Name" />
+                            <TableColumn fx:id="itemNameColumn" prefWidth="230.0" text="Name" />
                             <!-- Quantity Column -->
-                            <TableColumn fx:id="itemQuantityColumn" prefWidth="224.0" text="Quantity" />
+                            <TableColumn fx:id="itemQuantityColumn" prefWidth="204.0" text="Quantity" />
                             <!-- Importance Column -->
-                            <TableColumn fx:id="itemImportanceColumn" prefWidth="224.0" text="Importance" />
+                            <TableColumn fx:id="itemImportanceColumn" prefWidth="204.0" text="Importance" />
                         </columns>
                     </TableView>
                 </children>

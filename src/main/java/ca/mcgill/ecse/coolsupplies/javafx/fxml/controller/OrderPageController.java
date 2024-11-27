@@ -1048,7 +1048,7 @@ public class OrderPageController {
         ViewUtils.showError("No item or bundle name was provided.");
       }
     } else {
-      // If rows are selected via checkbox, proceed to delete selected students
+      // If rows are selected via checkbox, proceed to delete selected items
       ArrayList<String> bundlesSelected = new ArrayList<>();
       for (OrderItemsTableRow selectedRow : selectedRows) {
         boolean proceedWithDeletion = false;

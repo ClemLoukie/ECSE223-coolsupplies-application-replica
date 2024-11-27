@@ -2,6 +2,7 @@ package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.controller.*;
+import ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController.OrderItemsTableRow;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -284,6 +285,7 @@ public class MainPageController {
     }
 
     private void initializeBundlesTable() {
+        itemSelectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
         itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName")); // Bind to "itemName"
         itemQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity")); // Bind to "quantity"
         itemImportanceColumn.setCellValueFactory(new PropertyValueFactory<>("importance")); // Bind to "importance"
@@ -303,23 +305,20 @@ public class MainPageController {
         studentsTableView.setItems(FXCollections.observableArrayList(rows));
     }
 
-    private void updateItemsTable(String bundleName) {
-        if (bundleName == null || bundleName.isEmpty()) {
-            ViewUtils.showError("Please select a bundle to view items.");
-            return;
-        }
-    
-        // Retrieve the list of items for the selected bundle
-        List<TOBundleItem> items = CoolSuppliesFeatureSet5Controller.getBundleItems(bundleName);
-    
-        // Convert the list of TOBundleItem objects to ItemTableRow objects
-        List<ItemTableRow> rows = items.stream()
-                .map(item -> new ItemTableRow(new CheckBox(), item.getItemName(), item.getQuantity(), item.getLevel()))
-                .toList();
-    
-        // Update the table with the new rows
-        itemsTableView.setItems(FXCollections.observableArrayList(rows));
+  private void updateItemsTable(String bundleName) {
+    if (bundleName == null || bundleName.isEmpty()) {
+        ViewUtils.showError("Please select a bundle to view items.");
+        return;
     }
+
+    List<TOBundleItem> items = CoolSuppliesFeatureSet5Controller.getBundleItems(bundleName);
+
+    List<ItemTableRow> rows = items.stream()
+        .map(item -> new ItemTableRow(new CheckBox(), item.getItemName(), item.getQuantity(), item.getLevel()))
+        .toList();
+
+    itemsTableView.setItems(FXCollections.observableArrayList(rows));
+}
 
 
 
@@ -380,53 +379,65 @@ public class MainPageController {
 
     @FXML
     public void deleteItemsClicked(ActionEvent event) {
-        // Check if a bundle is selected
-        if (selectedBundle == null) {
-            ViewUtils.showError("Please select a bundle to be able to delete items.");
-            return;
+      // Check if a bundle is selected
+      if (selectedBundle == null) {
+          ViewUtils.showError("Please select a bundle to be able to delete items.");
+          return;
+      }
+      
+      // Try to get the list of selected rows (where checkboxes are ticked)
+      ObservableList<ItemTableRow> selectedRows = FXCollections.observableArrayList();
+
+      // Loop through the items in the table view and add the selected rows to the
+      // ObservableList
+      for (ItemTableRow row : itemsTableView.getItems()) {
+        if (row.isSelected()) {
+          selectedRows.add(row);
         }
-    
-        // Try to get the name from the selected table row
-        ItemTableRow selectedRow = itemsTableView.getSelectionModel().getSelectedItem();
-        String itemNameToDelete = null;
-    
-        if (selectedRow != null) {
-            // If a table row is selected, use the item's name
-            itemNameToDelete = selectedRow.getItemName();
+      }
+
+      // If no row is selected via checkbox, show a dialog to manually enter an item
+      // name
+      if (selectedRows.isEmpty()) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Delete Item From Bundle");
+        dialog.setHeaderText("Delete an Item from Bundle " + selectedBundle);
+        dialog.setContentText("Please enter the item's name:");
+
+        // Apply yellow background to the entire dialog pane
+        dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+        String itemToDelete = dialog.showAndWait().orElse(null);
+        if (itemToDelete != null && !itemToDelete.trim().isEmpty()) {
+          // Proceed with deleting the item by name
+          String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemToDelete, selectedBundle);
+          if (result.isEmpty()) {
+            ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from bundle "
+                + selectedBundle + ".");
+            updateItemsTable(selectedBundle);
+          } else {
+            ViewUtils.showError(result);
+          }
         } else {
-            // If no row is selected, prompt the user for the name
-            TextInputDialog dialog = new TextInputDialog();
-            dialog.setTitle("Delete Item");
-            dialog.setHeaderText("Delete an Item");
-            dialog.setContentText("Please enter the item's name:");
-    
-            // Apply yellow background to the entire dialog pane
-            dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
-    
-            // Get the input from the dialog
-            itemNameToDelete = dialog.showAndWait().orElse(null);
-    
-            // Validate the input
-            if (itemNameToDelete != null) {
-                itemNameToDelete = itemNameToDelete.trim();
-            }
+          ViewUtils.showError("No item name was provided or selected.");
         }
-    
-        // Proceed only if a valid name is provided
-        if (itemNameToDelete != null && !itemNameToDelete.isEmpty()) {
-            // Attempt to delete the item
-            String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemNameToDelete, selectedBundle);
-    
+      } else {
+        // If rows are selected via checkbox, proceed to delete selected items
+        for (ItemTableRow selectedRow : selectedRows) {
+            String itemToDelete = selectedRow.getItemName();
+            String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemToDelete, selectedBundle);
+
             if (result.isEmpty()) {
-                ViewUtils.showSuccess("Item deleted successfully.");
-                // Refresh the table for the specific bundle
-                updateItemsTable(selectedBundle);
+                ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from bundle "
+                    + selectedBundle + ".");
             } else {
-                ViewUtils.showError(result);
+                ViewUtils.showError("Error deleting " + itemToDelete + ": " + result);
             }
-        } else {
-            ViewUtils.showError("No item name was provided or selected.");
         }
+
+        // Refresh the table after deletion
+        updateItemsTable(selectedBundle);
+      }
     }
 
 
@@ -554,16 +565,26 @@ public class MainPageController {
 
 
     public static class ItemTableRow {
-        private final CheckBox selectCheckBox;
-        private final String itemName;
-        private final int quantity;
-        private final String importance;
+        private CheckBox selectCheckBox;
+        private String itemName;
+        private int quantity;
+        private String importance;
+        private boolean isSelected;
     
         public ItemTableRow(CheckBox selectCheckBox, String itemName, int quantity, String importance) {
             this.selectCheckBox = selectCheckBox;
             this.itemName = itemName;
             this.quantity = quantity;
             this.importance = importance;
+            
+            // Add listener to checkbox to update selection when the checkbox is checked or
+            // unchecked
+            selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+              setSelected(newValue); // Update the row's selection state
+            });
+
+            // Initialize selection state
+            setSelected(selectCheckBox.isSelected());
         }
     
         public CheckBox getSelectCheckBox() {
@@ -580,6 +601,15 @@ public class MainPageController {
     
         public String getImportance() {
             return importance;
+        }
+        
+        public boolean isSelected() {
+          return isSelected;
+        }
+
+        // Update the selection status of the row
+        private void setSelected(boolean selected) {
+          this.isSelected = selected;
         }
     }
     
