@@ -475,39 +475,57 @@ public class MainPageController {
             gradeButtons.add(gradeButton);
         }
     }
+    private List<ToggleButton> bundleButtons = new ArrayList<>();  // List to track the bundle buttons
 
 
     public void updateBundleButtons() {
-        bundlesVBox.getChildren().clear(); // Clear existing bundle buttons
-    
+        bundlesVBox.getChildren().clear();  // Clear existing bundle buttons
+        bundleButtons.clear();  // Clear the list of buttons
+
         // Get the list of bundles from the model
         List<TOGradeBundle> bundles = CoolSuppliesFeatureSet4Controller.getBundles();
-    
+
         // Dynamically create and add a ToggleButton for each bundle
         for (TOGradeBundle bundle : bundles) {
             ToggleButton bundleButton = new ToggleButton(bundle.getName());
-            bundleButton.setOnAction(this::handleBundleButtonClick); // Handle button click
-    
-            // Optionally add an image to the button
-            //Image image = new Image(getClass().getResource("../pictures/bundle.png").toExternalForm());
-            //ImageView imageView = new ImageView(image);
-            //imageView.setFitHeight(24);
-            //imageView.setFitWidth(24);
-            //bundleButton.setGraphic(imageView);
-    
+            bundleButton.setOnAction(this::handleBundleButtonClick);  // Handle button click
+
+            // Optionally add an image to the button (uncomment if needed)
+            // Image image = new Image(getClass().getResource("../pictures/bundle.png").toExternalForm());
+            // ImageView imageView = new ImageView(image);
+            // imageView.setFitHeight(24);
+            // imageView.setFitWidth(24);
+            // bundleButton.setGraphic(imageView);
+
             // Add the bundle button to the VBox
             bundlesVBox.getChildren().add(bundleButton);
+
+            // Store the bundle button in the list
+            bundleButtons.add(bundleButton);
         }
     }
-    
+
     private String selectedGradeLevel = null; // Variable to track selected grade
     private String selectedBundle = null; // Variable to track selected bundle
 
     private void handleBundleButtonClick(ActionEvent event) {
-        ToggleButton button = (ToggleButton) event.getSource();
-        selectedBundle = button.getText(); // Store the selected bundle
-        updateItemsTable(selectedBundle); // Update the items table based on the selected bundle
+        ToggleButton clickedButton = (ToggleButton) event.getSource();
+
+        // Unselect all other buttons
+        for (ToggleButton button : bundleButtons) {
+            button.setSelected(false);  // Unselect each button
+        }
+
+        // Select the clicked button
+        clickedButton.setSelected(true);  // Only the clicked button will remain selected
+
+        // Update the selected bundle
+        selectedBundle = clickedButton.getText();  // Assuming the button text is the bundle name
+
+        // Perform any additional actions for the selected bundle
+        updateItemsTable(selectedBundle);  // Update the items table based on the selected bundle
     }
+
 
     private void handleGradeButtonClick(ActionEvent event) {
         ToggleButton clickedButton = (ToggleButton) event.getSource();
