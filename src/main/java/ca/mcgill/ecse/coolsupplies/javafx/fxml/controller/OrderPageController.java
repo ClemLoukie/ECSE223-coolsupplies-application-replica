@@ -680,6 +680,7 @@ public class OrderPageController {
         showError("Invalid order number");
       }
     });
+    updateOrderTable();
   }
 
   @FXML
@@ -743,6 +744,7 @@ public class OrderPageController {
         showError("Invalid order number");
       }
     });
+    updateOrderTable();
   }
 
   private void showMessage(String message) {
