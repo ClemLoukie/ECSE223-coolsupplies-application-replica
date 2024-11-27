@@ -20,6 +20,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.Node;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -434,31 +435,36 @@ public class MainPageController {
         
     }
 
+    private List<ToggleButton> gradeButtons = new ArrayList<>();  // List to track the grade buttons
 
 
-  public void updateGradeButtons() {
-    gradesVBox.getChildren().clear(); // Clear existing grade buttons
+    public void updateGradeButtons() {
+        gradesVBox.getChildren().clear();  // Clear existing grade buttons
+        gradeButtons.clear();  // Clear the list of buttons
 
-    // Get the list of grades available from the model (no need to modify the
-    // feature controller)
-    List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
+        // Get the list of grades available from the model (no need to modify the feature controller)
+        List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
 
-    // Dynamically create and add a ToggleButton for each grade
-    for (TOGrade grade : grades) {
-      ToggleButton gradeButton = new ToggleButton(grade.getLevel());
-      gradeButton.setOnAction(this::handleGradeButtonClick); // Handle button click
+        // Dynamically create and add a ToggleButton for each grade
+        for (TOGrade grade : grades) {
+            ToggleButton gradeButton = new ToggleButton(grade.getLevel());
+            gradeButton.setOnAction(this::handleGradeButtonClick); // Handle button click
 
-      // Optionally add an image to the button
-      Image image = new Image(getClass().getResource("../pictures/apple.png").toExternalForm());
-      ImageView imageView = new ImageView(image); // Adjust image path if necessary
-      imageView.setFitHeight(24);
-      imageView.setFitWidth(24);
-      gradeButton.setGraphic(imageView);
+            // Optionally add an image to the button
+            Image image = new Image(getClass().getResource("../pictures/apple.png").toExternalForm());
+            ImageView imageView = new ImageView(image); // Adjust image path if necessary
+            imageView.setFitHeight(24);
+            imageView.setFitWidth(24);
+            gradeButton.setGraphic(imageView);
 
             // Add the grade button to the VBox
             gradesVBox.getChildren().add(gradeButton);
+
+            // Store the grade button in the list
+            gradeButtons.add(gradeButton);
         }
     }
+
 
     public void updateBundleButtons() {
         bundlesVBox.getChildren().clear(); // Clear existing bundle buttons
@@ -492,12 +498,22 @@ public class MainPageController {
         updateItemsTable(selectedBundle); // Update the items table based on the selected bundle
     }
 
-  // Event handler for when a grade button is clicked
-  private void handleGradeButtonClick(ActionEvent event) {
-    ToggleButton button = (ToggleButton) event.getSource();
-    selectedGradeLevel = button.getText(); // Store the selected grade
-    updateStudentsTable(selectedGradeLevel); // Update the student table based on the selected grade
-  }
+    private void handleGradeButtonClick(ActionEvent event) {
+        ToggleButton clickedButton = (ToggleButton) event.getSource();
+
+        // Unselect all other buttons
+        for (ToggleButton button : gradeButtons) {
+            button.setSelected(false);  // Unselect each button
+        }
+
+        // Select the clicked button
+        clickedButton.setSelected(true);  // Only the clicked button will remain selected
+
+        // Store the selected grade level and update the student table
+        selectedGradeLevel = clickedButton.getText();
+        updateStudentsTable(selectedGradeLevel);  // Update the student table based on the selected grade
+    }
+
 
     public static class StudentTableRow {
         private CheckBox selectCheckBox;
