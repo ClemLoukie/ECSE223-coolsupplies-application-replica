@@ -737,6 +737,9 @@ public class OrderPageController {
         studentBox1.getValue());
     orderSelected = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
     switchView(viewOrderVBox);
+    updateOrderButtons();
+    updateOrderTable();
+    updateListOfOrderItemsView();
   }
 
   // Edit order items view
