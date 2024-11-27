@@ -53,6 +53,8 @@ public class OrderPageController {
   @FXML
   private VBox newOrderVBox;
   @FXML
+  private TextField newOrderNumberField;
+  @FXML
   private ChoiceBox<String> studentBox;
   @FXML
   private ChoiceBox<String> purchaseLevelBox;
@@ -178,8 +180,6 @@ public class OrderPageController {
   private VBox currentView;
   private TOParent parentSelected;
   private TOOrder orderSelected;
-  private String newOrderStudentSelected;
-  private String newOrderPurchaseLevel;
 
   @FXML
   public void initialize() {
@@ -345,16 +345,20 @@ public class OrderPageController {
 
       // Enable saveNewOrder button once both boxes selected
       studentBox.setOnAction(action -> {
-        if (!purchaseLevelBox.getValue().equals(""))
-          saveNewOrderButton.setDisable(false);
+        validateStudentAndPurchaseLevelInput();
       });
       purchaseLevelBox.setOnAction(action -> {
-        if (!studentBox.getValue().equals(""))
-          saveNewOrderButton.setDisable(false);
+        validateStudentAndPurchaseLevelInput();
       });
 
       switchView(newOrderVBox);
     }
+  }
+
+  private void validateStudentAndPurchaseLevelInput() {
+    boolean inputInvalid =
+            purchaseLevelBox.getSelectionModel().getSelectedItem().isBlank() || studentBox.getSelectionModel().getSelectedItem().isBlank();
+    saveNewOrderButton.setDisable(inputInvalid);
   }
 
   private void updateStudentBox(ChoiceBox<String> box) {
@@ -403,9 +407,21 @@ public class OrderPageController {
 
   @FXML
   void saveNewOrderClicked(ActionEvent event) {
-    switchView(viewOrderVBox);
-    CoolSuppliesFeatureSet6Controller.startOrder(12345, Date.valueOf(LocalDate.now()), newOrderPurchaseLevel,
-            parentSelected.getEmail(), newOrderStudentSelected);
+    String result;
+    try {
+      result = CoolSuppliesFeatureSet6Controller.startOrder(Integer.parseInt(newOrderNumberField.getText()),
+              Date.valueOf(LocalDate.now()), purchaseLevelBox.getSelectionModel().getSelectedItem(),
+              parentSelected.getEmail(), studentBox.getSelectionModel().getSelectedItem());
+    } catch (NumberFormatException e) {
+      result = "Invalid order number";
+    }
+    if (result.isEmpty()) {
+      updateOrderButtons();
+      switchView(orderManagementMenuVBox);
+      orderSelected = null;
+    } else {
+      showError(result);
+    }
   }
 
   // View order view
@@ -526,9 +542,7 @@ public class OrderPageController {
     orderSelected = null;
     toggleGroup1.selectToggle(null);
     updateOrderButtons();
-    if (ordersVBox.getChildren().isEmpty()) {
-      switchView(orderManagementMenuVBox);
-    }
+    switchView(orderManagementMenuVBox);
   }
 
   @FXML
@@ -684,6 +698,7 @@ private void showError(String message) {
 
     updateStudentBox(studentBox1);
 
+    studentBox1.getSelectionModel().select(orderSelected.getStudentName());
     // Set the default value
     studentBox1.setValue(orderSelected.getStudentName());
 
