@@ -25,7 +25,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
 
 
     <!-- Header -->
@@ -136,7 +136,7 @@
       
       
                           <!-- Right Section: Students -->
-              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="New Order" />
                <VBox prefHeight="200.0" prefWidth="100.0">
                   <children>
@@ -390,7 +390,7 @@
                   </HBox>
                </children>
             </VBox>
-            <VBox fx:id="editOrderItemsVBox" prefHeight="453.0" prefWidth="775.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+            <VBox fx:id="editOrderItemsVBox" prefHeight="453.0" prefWidth="775.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                <children>
                   <HBox alignment="TOP_RIGHT" spacing="5">
                      <children>
@@ -417,12 +417,12 @@
                         </Button>
                      </children>
                   </HBox>
-                  <VBox prefHeight="302.0" prefWidth="753.0">
+                  <VBox prefHeight="283.0" prefWidth="753.0">
                      <padding>
                         <Insets bottom="-100.0" top="15.0" />
                      </padding>
                      <children>
-                        <TableView fx:id="orderItemsTableView" editable="true" fixedCellSize="0.0" prefHeight="222.0" prefWidth="753.0" snapToPixel="false">
+                        <TableView fx:id="orderItemsTableView" editable="true" fixedCellSize="0.0" prefHeight="249.0" prefWidth="753.0" snapToPixel="false">
                            <columns>
                               <TableColumn fx:id="selectColumn" maxWidth="50.0" prefWidth="50.0" resizable="false" text="Select" />
                               <TableColumn fx:id="quantityColumn" maxWidth="75.0" minWidth="75.0" prefWidth="75.0" text="Quantity" />
@@ -446,23 +446,15 @@
                         </TableView>
                      </children>
                   </VBox>
-                  <HBox prefHeight="36.0" prefWidth="753.0">
+                  <HBox prefHeight="0.0" prefWidth="753.0">
                      <children>
-                        <Button fx:id="cancelEditOrderItemsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#cancelEditOrderItemsClicked" text="Cancel">
-                           <HBox.margin>
-                              <Insets top="20.0" />
-                           </HBox.margin>
-                        </Button>
-                        <Pane minHeight="1.0" minWidth="10.0" prefHeight="39.0" prefWidth="492.0" />
+                        <Pane prefHeight="45.0" prefWidth="356.0" />
                         <Button fx:id="saveOrderItemsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#saveOrderItemsClicked" text="Save">
                            <HBox.margin>
                               <Insets top="20.0" />
                            </HBox.margin>
                         </Button>
                      </children>
-                     <padding>
-                        <Insets left="25.0" />
-                     </padding>
                   </HBox>
                </children>
             </VBox>

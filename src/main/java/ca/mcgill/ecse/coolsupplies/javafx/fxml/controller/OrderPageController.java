@@ -2,6 +2,7 @@ package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.controller.*;
+import ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.ListOfOrdersPageController.OrderTableRow;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -23,6 +24,7 @@ import java.util.Optional;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ArrayList;
 
 public class OrderPageController {
 
@@ -82,7 +84,7 @@ public class OrderPageController {
   private TableColumn<OrderTableRow, String> viewLevelColumn; // Value injected by FXMLLoader
 
   @FXML // fx:id="viewNumberColumn"
-  private TableColumn<OrderTableRow, String> viewNumberColumn; // Value injected by FXMLLoader
+  private TableColumn<OrderTableRow, Integer> viewNumberColumn; // Value injected by FXMLLoader
 
   @FXML // fx:id="viewOrderTableView"
   private TableView<OrderTableRow> viewOrderTableView; // Value injected by FXMLLoader
@@ -100,7 +102,7 @@ public class OrderPageController {
   private TableColumn<OrderTableRow, String> viewStudentNameColumn; // Value injected by FXMLLoader
 
   @FXML // fx:id="viewTotalPriceColumn"
-  private TableColumn<OrderTableRow, String> viewTotalPriceColumn; // Value injected by FXMLLoader
+  private TableColumn<OrderTableRow, Double> viewTotalPriceColumn; // Value injected by FXMLLoader
 
   @FXML
   private TableColumn<viewOrderItemsTableRow, String> orderGradeBundleColumn;
@@ -119,7 +121,6 @@ public class OrderPageController {
 
   @FXML
   private TableView<viewOrderItemsTableRow> viewOrderItemsTableView;
-
 
   // Update student and purchase level view
   @FXML
@@ -142,8 +143,7 @@ public class OrderPageController {
   // Edit order items view
   @FXML
   private VBox editOrderItemsVBox;
-  @FXML
-  private Button cancelEditOrderItemsButton;
+
   @FXML
   private Button saveOrderItemsButton;
 
@@ -356,8 +356,8 @@ public class OrderPageController {
   }
 
   private void validateStudentAndPurchaseLevelInput() {
-    boolean inputInvalid =
-            purchaseLevelBox.getSelectionModel().getSelectedItem().isBlank() || studentBox.getSelectionModel().getSelectedItem().isBlank();
+    boolean inputInvalid = purchaseLevelBox.getSelectionModel().getSelectedItem().isBlank()
+        || studentBox.getSelectionModel().getSelectedItem().isBlank();
     saveNewOrderButton.setDisable(inputInvalid);
   }
 
@@ -410,8 +410,8 @@ public class OrderPageController {
     String result;
     try {
       result = CoolSuppliesFeatureSet6Controller.startOrder(Integer.parseInt(newOrderNumberField.getText()),
-              Date.valueOf(LocalDate.now()), purchaseLevelBox.getSelectionModel().getSelectedItem(),
-              parentSelected.getEmail(), studentBox.getSelectionModel().getSelectedItem());
+          Date.valueOf(LocalDate.now()), purchaseLevelBox.getSelectionModel().getSelectedItem(),
+          parentSelected.getEmail(), studentBox.getSelectionModel().getSelectedItem());
     } catch (NumberFormatException e) {
       result = "Invalid order number";
     }
@@ -450,11 +450,10 @@ public class OrderPageController {
 
   private void updateListOfOrderItemsView() {
     List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber())
-            .getOrderItems();
+        .getOrderItems();
     List<viewOrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
       return new viewOrderItemsTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
-              orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()),
-              orderItem.getDiscount());
+          orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()), orderItem.getDiscount());
     }).toList();
 
     viewOrderItemsTableView.setItems(FXCollections.observableArrayList(rows));
@@ -464,14 +463,15 @@ public class OrderPageController {
     // Clear the existing items in the table
     viewOrderTableView.getItems().clear();
 
+    TOOrder order = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
+
     // Create a new OrderRow with the order details
-    OrderTableRow orderRow = new OrderTableRow(orderSelected.getParentName(), orderSelected.getStudentName(), orderSelected.getStatus(),
-        Integer.toString(orderSelected.getOrderNumber()), orderSelected.getDate(), orderSelected.getLevel(), orderSelected.getAuthorizationCode(),
-            orderSelected.getPenaltyAuthorizationCode(), Double.toString(orderSelected.getTotalPrice()));
+    OrderTableRow orderRow = new OrderTableRow(order.getParentName(), order.getStudentName(), order.getStatus(),
+        order.getOrderNumber(), order.getDate(), order.getLevel(), order.getAuthorizationCode(),
+        order.getPenaltyAuthorizationCode(), order.getTotalPrice());
 
     // Add the new order to the table
-    ObservableList<OrderTableRow> data = FXCollections.observableArrayList(orderRow);
-    viewOrderTableView.setItems(data);
+    viewOrderTableView.setItems(FXCollections.observableArrayList(orderRow));
   }
 
   // Inner class representing a row in the orders table
@@ -479,15 +479,15 @@ public class OrderPageController {
     private String parentEmail;
     private String studentName;
     private String status;
-    private String number;
+    private int number;
     private String date;
     private String level;
     private String authCode;
     private String penaltyCode;
-    private String totalPrice;
+    private double totalPrice;
 
-    public OrderTableRow(String parentEmail, String studentName, String status, String number, String date,
-        String level, String authCode, String penaltyCode, String totalPrice) {
+    public OrderTableRow(String parentEmail, String studentName, String status, int number, String date, String level,
+        String authCode, String penaltyCode, double totalPrice) {
       this.parentEmail = parentEmail;
       this.studentName = studentName;
       this.status = status;
@@ -511,7 +511,7 @@ public class OrderPageController {
       return status;
     }
 
-    public String getNumber() {
+    public int getNumber() {
       return number;
     }
 
@@ -531,7 +531,7 @@ public class OrderPageController {
       return penaltyCode;
     }
 
-    public String getTotalPrice() {
+    public double getTotalPrice() {
       return totalPrice;
     }
   }
@@ -550,8 +550,8 @@ public class OrderPageController {
 
   }
 
-@FXML
-public void payForOrderClicked(ActionEvent event) {
+  @FXML
+  public void payForOrderClicked(ActionEvent event) {
     System.out.println("Pay for Order button clicked.");
 
     Dialog<Pair<String, String>> dialog = new Dialog<>();
@@ -578,34 +578,34 @@ public void payForOrderClicked(ActionEvent event) {
 
     dialog.getDialogPane().setContent(grid);
     dialog.setResultConverter(dialogButton -> {
-        if (dialogButton == payButtonType) {
-            return new Pair<>(orderNumberField.getText(), authorizationCodeField.getText());
-        }
-        return null;
+      if (dialogButton == payButtonType) {
+        return new Pair<>(orderNumberField.getText(), authorizationCodeField.getText());
+      }
+      return null;
     });
 
     Optional<Pair<String, String>> result = dialog.showAndWait();
 
     result.ifPresent(orderDetails -> {
-        System.out.println("Order details entered: " + orderDetails.getKey() + ", " + orderDetails.getValue());
-        try {
-            int orderNumber = Integer.parseInt(orderDetails.getKey());
-            String authorizationCode = orderDetails.getValue();
+      System.out.println("Order details entered: " + orderDetails.getKey() + ", " + orderDetails.getValue());
+      try {
+        int orderNumber = Integer.parseInt(orderDetails.getKey());
+        String authorizationCode = orderDetails.getValue();
 
-            String resultMessage = CoolSuppliesFeatureOrderController.payForOrder(orderNumber, authorizationCode);
-            if (resultMessage.isEmpty()) {
-                showMessage("Order paid successfully!");
-            } else {
-                showError(resultMessage);
-            }
-        } catch (NumberFormatException e) {
-            showError("Invalid order number");
+        String resultMessage = CoolSuppliesFeatureOrderController.payForOrder(orderNumber, authorizationCode);
+        if (resultMessage.isEmpty()) {
+          showMessage("Order paid successfully!");
+        } else {
+          showError(resultMessage);
         }
+      } catch (NumberFormatException e) {
+        showError("Invalid order number");
+      }
     });
-}
+  }
 
-@FXML
-public void payPenaltyForOrderClicked(ActionEvent event) {
+  @FXML
+  public void payPenaltyForOrderClicked(ActionEvent event) {
     System.out.println("Pay Penalty for Order button clicked.");
 
     Dialog<String[]> dialog = new Dialog<>();
@@ -637,52 +637,51 @@ public void payPenaltyForOrderClicked(ActionEvent event) {
     dialog.getDialogPane().setContent(grid);
 
     dialog.setResultConverter(dialogButton -> {
-        if (dialogButton == payButtonType) {
-            return new String[]{orderNumberField.getText(), penaltyCodeField.getText(), authorizationCodeField.getText()};
-        }
-        return null;
+      if (dialogButton == payButtonType) {
+        return new String[] { orderNumberField.getText(), penaltyCodeField.getText(),
+            authorizationCodeField.getText() };
+      }
+      return null;
     });
 
     Optional<String[]> result = dialog.showAndWait();
 
     result.ifPresent(orderDetails -> {
-        System.out.println("Order details entered: " + orderDetails[0] + ", " + orderDetails[1] + ", " + orderDetails[2]);
-        try {
-            int orderNumber = Integer.parseInt(orderDetails[0]);
-            String penaltyCode = orderDetails[1];
-            String authorizationCode = orderDetails[2];
+      System.out.println("Order details entered: " + orderDetails[0] + ", " + orderDetails[1] + ", " + orderDetails[2]);
+      try {
+        int orderNumber = Integer.parseInt(orderDetails[0]);
+        String penaltyCode = orderDetails[1];
+        String authorizationCode = orderDetails[2];
 
-            String resultMessage = CoolSuppliesFeatureOrderController.payPenaltyForOrder(orderNumber, penaltyCode, authorizationCode);
+        String resultMessage = CoolSuppliesFeatureOrderController.payPenaltyForOrder(orderNumber, penaltyCode,
+            authorizationCode);
 
-            if (resultMessage.isEmpty()) {
-                showMessage("Penalty paid successfully!");
-            } else {
-                showError(resultMessage);
-            }
-        } catch (NumberFormatException e) {
-            showError("Invalid order number");
+        if (resultMessage.isEmpty()) {
+          showMessage("Penalty paid successfully!");
+        } else {
+          showError(resultMessage);
         }
+      } catch (NumberFormatException e) {
+        showError("Invalid order number");
+      }
     });
-}
+  }
 
-
-private void showMessage(String message) {
+  private void showMessage(String message) {
     Alert alert = new Alert(Alert.AlertType.INFORMATION);
     alert.setTitle("Success");
     alert.setHeaderText(null);
     alert.setContentText(message);
     alert.showAndWait();
-}
+  }
 
-private void showError(String message) {
+  private void showError(String message) {
     Alert alert = new Alert(Alert.AlertType.ERROR);
     alert.setTitle("Error");
     alert.setHeaderText(null);
     alert.setContentText(message);
     alert.showAndWait();
-}
-
-
+  }
 
   @FXML
   void updateStudentAndPurchaseLevelClicked(ActionEvent event) {
@@ -712,16 +711,6 @@ private void showError(String message) {
     switchToItemEditor();
   }
 
-  @FXML
-  void saveOrderItemsClicked(ActionEvent event) {
-
-  }
-
-  @FXML
-  void cancelEditOrderItemsClicked(ActionEvent event) {
-
-  }
-
   // Update purchase level view
 
   @FXML
@@ -745,7 +734,8 @@ private void showError(String message) {
       purchaseLevel = "Optional";
     }
 
-    CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevel, studentBox1.getValue());
+    CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevel,
+        studentBox1.getValue());
     orderSelected = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
     switchView(viewOrderVBox);
   }
@@ -775,42 +765,249 @@ private void showError(String message) {
 
   @FXML
   void addItemToOrderClicked(ActionEvent event) {
+    // Create a custom dialog
+    Dialog<String[]> dialog = new Dialog<>();
+    dialog.setTitle("Add Item or Bundle to Order");
+    dialog.setHeaderText("Add an Item or Bundle to Order " + orderSelected.getOrderNumber());
 
+    // Apply yellow background to the entire dialog pane
+    dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+    // Create fields for input
+    TextField nameField = new TextField();
+    nameField.setPromptText("Enter item or bundle name");
+
+    // Create fields for input
+    TextField quantityField = new TextField();
+    quantityField.setPromptText("Enter item or bundle quantity");
+
+    // Create labels with bold text
+    Label nameLabel = new Label("Item or Bundle Name:");
+    nameLabel.setStyle("-fx-font-weight: bold;"); // Make "Item Name" label bold
+    Label quantityLabel = new Label("Quantity:");
+    quantityLabel.setStyle("-fx-font-weight: bold;"); // Make "Quantity" label bold
+
+    // Layout
+    VBox content = new VBox(nameLabel, nameField, quantityLabel, quantityField);
+    content.setSpacing(10);
+    dialog.getDialogPane().setContent(content);
+
+    // Add buttons
+    ButtonType addButtonType = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
+    dialog.getDialogPane().getButtonTypes().addAll(addButtonType);
+
+    // Process input
+    dialog.setResultConverter(dialogButton -> {
+      if (dialogButton == addButtonType) {
+        String name = nameField.getText();
+        String quantityText = quantityField.getText();
+
+        if (name == null || name.isEmpty() || quantityText == null || quantityText.isEmpty()) {
+          ViewUtils.showError("Item or Bundle Name and Quantity are required.");
+          return null;
+        }
+
+        try {
+          Integer.parseInt(quantityText); // Validate quantity
+        } catch (NumberFormatException e) {
+          ViewUtils.showError("Quantity must be a valid integer.");
+          return null;
+        }
+
+        return new String[] { name, quantityText };
+      }
+      return null;
+    });
+
+    dialog.showAndWait().ifPresent(result -> {
+      String name = result[0];
+      Integer quantity = Integer.parseInt(result[1]);
+
+      String response = CoolSuppliesFeatureOrderController.addItemToOrder(orderSelected.getOrderNumber(), name,
+          quantity);
+
+      if (response.isEmpty()) {
+        ViewUtils.showSuccess(
+            "Item or Bundle " + name + " added successfully to order " + orderSelected.getOrderNumber() + ".");
+        updateListOfOrderItems();
+      } else {
+        ViewUtils.showError(response);
+      }
+    });
   }
 
   @FXML
   void editItemInOrderClicked(ActionEvent event) {
+    // Create a custom dialog
+    Dialog<String[]> dialog = new Dialog<>();
+    dialog.setTitle("Edit Item or Bundle in Order");
+    dialog.setHeaderText("Edit an Existing Item or Bundle in Order " + orderSelected.getOrderNumber());
 
+    // Apply yellow background to the entire dialog pane
+    dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+    // Create fields for input
+    TextField currentNameField = new TextField();
+    currentNameField.setPromptText("Enter current item or bundle name");
+    TextField newQuantityField = new TextField();
+    newQuantityField.setPromptText("Enter new quantity");
+
+    // Create labels
+    Label currentNameLabel = new Label("Current Item or Bundle Name:");
+    currentNameLabel.setStyle("-fx-font-weight: bold;");
+    Label quantityLabel = new Label("New Quantity:");
+    quantityLabel.setStyle("-fx-font-weight: bold;");
+
+    // Layout
+    VBox content = new VBox(currentNameLabel, currentNameField, quantityLabel, newQuantityField);
+    content.setSpacing(10);
+    dialog.getDialogPane().setContent(content);
+
+    // Add buttons
+    ButtonType editButtonType = new ButtonType("Edit", ButtonBar.ButtonData.OK_DONE);
+    dialog.getDialogPane().getButtonTypes().addAll(editButtonType);
+
+    // Process input
+    dialog.setResultConverter(dialogButton -> {
+      if (dialogButton == editButtonType) {
+        String currentName = currentNameField.getText();
+        String newQuantityText = newQuantityField.getText();
+
+        // Validate input
+        if (currentName == null || currentName.isEmpty() || newQuantityText == null || newQuantityText.isEmpty()) {
+          ViewUtils.showError("Existing Item or Bundle Name and New Quantity are required.");
+          return null;
+        }
+
+        try {
+          Integer.parseInt(newQuantityText); // Validate quantity
+        } catch (NumberFormatException e) {
+          ViewUtils.showError("Quantity must be a valid integer.");
+          return null;
+        }
+
+        return new String[] { currentName, newQuantityText };
+      }
+      return null;
+    });
+
+    dialog.showAndWait().ifPresent(result -> {
+      String currentName = result[0];
+      int newQuantity = Integer.parseInt(result[1]);
+
+      String response = CoolSuppliesFeatureOrderController.updateQuantityOfItemInOrder(currentName, newQuantity,
+          orderSelected.getOrderNumber());
+
+      if (response.isEmpty()) {
+        ViewUtils.showSuccess(
+            "Item or Bundle " + currentName + " updated successfully in order " + orderSelected.getOrderNumber() + ".");
+        updateListOfOrderItems();
+      } else {
+        ViewUtils.showError(response);
+      }
+    });
   }
 
   @FXML
   void deleteItemFromOrderClicked(ActionEvent event) {
+    // Try to get the list of selected rows (where checkboxes are ticked)
+    ObservableList<OrderItemsTableRow> selectedRows = FXCollections.observableArrayList();
 
+    // Loop through the items in the table view and add the selected rows to the
+    // ObservableList
+    for (OrderItemsTableRow row : orderItemsTableView.getItems()) {
+      if (row.isSelected()) {
+        selectedRows.add(row);
+      }
+    }
+
+    // If no row is selected via checkbox, show a dialog to manually enter an item
+    // name
+    if (selectedRows.isEmpty()) {
+      TextInputDialog dialog = new TextInputDialog();
+      dialog.setTitle("Delete Item or Bundle from Order");
+      dialog.setHeaderText("Delete an Item or Bundle from Order " + orderSelected.getOrderNumber());
+      dialog.setContentText("Please enter the item or bundle name:");
+
+      // Apply yellow background to the entire dialog pane
+      dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+      String itemToDelete = dialog.showAndWait().orElse(null);
+      if (itemToDelete != null && !itemToDelete.trim().isEmpty()) {
+        // Proceed with deleting the item by name
+        String result = CoolSuppliesFeatureOrderController.deleteItemFromOrder(itemToDelete.trim(),
+            orderSelected.getOrderNumber());
+        if (result.isEmpty()) {
+          ViewUtils.showSuccess("Item or Bundle " + itemToDelete + " deleted successfully from order "
+              + orderSelected.getOrderNumber() + ".");
+          updateListOfOrderItems();
+        } else {
+          ViewUtils.showError(result);
+        }
+      } else {
+        ViewUtils.showError("No item or bundle name was provided.");
+      }
+    } else {
+      // If rows are selected via checkbox, proceed to delete selected students
+      ArrayList<String> bundlesSelected = new ArrayList<>();
+      for (OrderItemsTableRow selectedRow : selectedRows) {
+        boolean proceedWithDeletion = false;
+        boolean deletingBundle = false;
+        String itemToDelete = null;
+
+        if (selectedRow.getGradeBundle() != null && !bundlesSelected.contains(selectedRow.getGradeBundle())) {
+          itemToDelete = selectedRow.getGradeBundle();
+          deletingBundle = true;
+          proceedWithDeletion = true;
+        } else if (selectedRow.getGradeBundle() != null && bundlesSelected.contains(selectedRow.getGradeBundle())) {
+          proceedWithDeletion = false;
+        } else {
+          itemToDelete = selectedRow.getItem();
+          proceedWithDeletion = true;
+        }
+
+        if (proceedWithDeletion) {
+          String result = CoolSuppliesFeatureOrderController.deleteItemFromOrder(itemToDelete,
+              orderSelected.getOrderNumber());
+          ;
+
+          if (result.isEmpty()) {
+            if (deletingBundle) {
+              bundlesSelected.add(itemToDelete);
+            }
+            ViewUtils.showSuccess("Item or Bundle " + itemToDelete + " deleted successfully from order "
+                + orderSelected.getOrderNumber() + ".");
+          } else {
+            ViewUtils.showError("Error deleting " + itemToDelete + ": " + result);
+          }
+        }
+      }
+
+      // Refresh the table after deletion
+      updateListOfOrderItems();
+    }
   }
 
-  private void handleCancelEditOrderItems() {
+  @FXML
+  void saveOrderItemsClicked(ActionEvent event) {
+    switchView(viewOrderVBox);
     updateOrderTable();
     updateListOfOrderItemsView();
-
-   switchView(viewOrderVBox);
   }
 
   private void handleSaveOrderItems() {
-    currentView.setVisible(false);
-    orderManagementMenuVBox.setVisible(true);
-    currentView = orderManagementMenuVBox;
+    switchView(viewOrderVBox);
+    updateOrderTable();
+    updateListOfOrderItemsView();
   }
 
   private void switchToItemEditor() {
-    // Set up cancel and save button event listeners on editOrderItems page
-    cancelEditOrderItemsButton.setOnAction(action -> handleCancelEditOrderItems());
+    // Set up save button event listener on editOrderItems page
     saveOrderItemsButton.setOnAction(action -> handleSaveOrderItems());
 
     // Switch to editOrderItemsView
-    currentView.setVisible(false);
-    editOrderItemsVBox.setVisible(true);
-    currentView = editOrderItemsVBox;
-    
+    switchView(editOrderItemsVBox);
+
     updateListOfOrderItems();
   }
 
@@ -884,14 +1081,13 @@ private void showError(String message) {
     private double price;
     private String discount;
 
-    public viewOrderItemsTableRow(int quantity, String item, String gradeBundle, double price,
-                              String discount) {
+    public viewOrderItemsTableRow(int quantity, String item, String gradeBundle, double price, String discount) {
       this.quantity = quantity;
       this.item = item;
       this.gradeBundle = gradeBundle;
       this.price = price;
       this.discount = discount;
-      };
+    };
 
     public int getQuantity() {
       return quantity;
