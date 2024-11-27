@@ -25,7 +25,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
 
 
     <!-- Header -->
@@ -88,7 +88,7 @@
                   </content>
                </ScrollPane>
                <Line endX="62.0" startX="-100.0" stroke="#909090" />
-               <ToggleButton fx:id="newOrderToggleButton" mnemonicParsing="false" onAction="#newOrderToggled" text="New order">
+               <ToggleButton fx:id="newOrderToggleButton" disable="true" mnemonicParsing="false" onAction="#newOrderToggled" text="New order">
                   <toggleGroup>
                      <ToggleGroup fx:id="toggleGroup1" />
                   </toggleGroup>
@@ -98,7 +98,7 @@
       </VBox>
       <StackPane prefHeight="373.0" prefWidth="799.0">
          <children>
-            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                <children>
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Order Management Menu" />
                   <VBox prefHeight="200.0" prefWidth="100.0">
@@ -195,15 +195,15 @@
             <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                <children>
                   <Label prefHeight="25.0" prefWidth="106.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="View Order" />
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <VBox prefHeight="250.0" prefWidth="753.0">
                      <padding>
-                        <Insets bottom="-100.0" top="15.0" />
+                        <Insets top="15.0" />
                      </padding>
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
                      <children>
-                        <TableView fx:id="viewOrderTableView" editable="true" fixedCellSize="0.0" prefHeight="50.0" prefWidth="760.0" scaleZ="0.0" snapToPixel="false">
+                        <TableView fx:id="viewOrderTableView" editable="true" fixedCellSize="0.0" prefHeight="50.0" prefWidth="753.0" scaleZ="0.0" snapToPixel="false">
                            <columns>
                				  <TableColumn fx:id="viewParentEmailColumn" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" resizable="false" text="Parent Email" />
                               <TableColumn fx:id="viewStudentNameColumn" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" resizable="false" text="Student Name" />
@@ -231,7 +231,7 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <TableView fx:id="viewOrderItemsTableView" editable="true" fixedCellSize="0.0" prefHeight="175.0" prefWidth="760.0" snapToPixel="false">
+                        <TableView fx:id="viewOrderItemsTableView" editable="true" fixedCellSize="0.0" prefHeight="175.0" prefWidth="753.0" snapToPixel="false">
                            <columns>
                               <TableColumn fx:id="itemQuantityColumn" maxWidth="500.0" prefWidth="175.0" resizable="false" text="Quantity" />
                               <TableColumn fx:id="orderItemColumn" maxWidth="100.0" minWidth="7.5" prefWidth="175.0" resizable="false" text="Item" />
@@ -304,7 +304,7 @@
                         </Button>
                      </children>
                      <padding>
-                        <Insets left="25.0" right="25.0" top="100.0" />
+                        <Insets left="25.0" right="25.0" />
                      </padding>
                   </HBox>
                </children>
@@ -312,7 +312,7 @@
             <VBox fx:id="updateStudentAndPurchaseLevelVBox" layoutX="10.0" layoutY="10.0" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                <children>
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Update Student and Purchase Level" />
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <VBox prefHeight="200.0" prefWidth="753.0">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Modify the purchase level for this order's grade bundle">
                            <font>
@@ -390,7 +390,7 @@
                   </HBox>
                </children>
             </VBox>
-            <VBox fx:id="editOrderItemsVBox" prefHeight="453.0" prefWidth="775.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+            <VBox fx:id="editOrderItemsVBox" prefHeight="453.0" prefWidth="775.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                <children>
                   <HBox alignment="TOP_RIGHT" spacing="5">
                      <children>

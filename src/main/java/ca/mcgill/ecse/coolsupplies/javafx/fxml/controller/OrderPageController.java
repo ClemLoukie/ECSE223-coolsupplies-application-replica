@@ -198,6 +198,7 @@ public class OrderPageController {
     parentBox.setOnAction(action -> {
       parentSelected = CoolSuppliesFeatureSet1Controller.getParent(parentBox.getValue());
       updateOrderButtons();
+      newOrderToggleButton.setDisable(false);
     });
     updateParentBox();
     initializeOrderTable();
@@ -483,6 +484,12 @@ public class OrderPageController {
     } else {
       pickUpOrderButton.setDisable(true); // Disable button if order is not in a valid state
     }
+
+    // Disable horizontal scroll bar in table
+    ScrollBar horizontalScrollBar = (ScrollBar) viewOrderTableView.lookup(".scroll-bar:horizontal");
+    horizontalScrollBar.setMinWidth(0);
+    horizontalScrollBar.setPrefWidth(0);
+    horizontalScrollBar.setMaxWidth(0);
   }
 
   // Inner class representing a row in the orders table
