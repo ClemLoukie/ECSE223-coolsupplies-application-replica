@@ -13,6 +13,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.Scene;
@@ -43,6 +44,74 @@ public class AdminPasswordController {
 
     @FXML
     private Button toggleVisibility2;
+
+    @FXML
+    public void initialize() {
+        // Add a KeyTyped handler directly
+        passwordField.setOnKeyTyped(event -> {
+            if (event.getCharacter().equals("\b")) { // Detect backspace
+                String currentText = passwordField.getText();
+                if (currentText != null && !currentText.isEmpty()) {
+                    // Remove the last character
+                    passwordField.setText(currentText.substring(0, currentText.length() - 1));
+                    // Move the caret to the end
+                    passwordField.positionCaret(currentText.length() - 1);
+                }
+                event.consume(); // Prevent default backspace behavior
+            }
+        });
+
+        passwordFieldConfirmation.setOnKeyTyped(event -> {
+            if (event.getCharacter().equals("\b")) { // Detect backspace
+                String currentText = passwordFieldConfirmation.getText();
+                if (currentText != null && !currentText.isEmpty()) {
+                    // Remove the last character
+                    passwordFieldConfirmation.setText(currentText.substring(0, currentText.length() - 1));
+                    // Move the caret to the end
+                    passwordFieldConfirmation.positionCaret(currentText.length() - 1);
+                }
+                event.consume(); // Prevent default backspace behavior
+            }
+        });
+
+        passwordVisibleField1.setOnKeyTyped(event -> {
+            if (event.getCharacter().equals("\b")) { // Detect backspace
+                String currentText = passwordVisibleField1.getText();
+                if (currentText != null && !currentText.isEmpty()) {
+                    // Remove the last character
+                    passwordVisibleField1.setText(currentText.substring(0, currentText.length() - 1));
+                    // Move the caret to the end
+                    passwordVisibleField1.positionCaret(currentText.length() - 1);
+                }
+                event.consume(); // Prevent default backspace behavior
+            }
+        });
+
+        passwordVisibleField2.setOnKeyTyped(event -> {
+            if (event.getCharacter().equals("\b")) { // Detect backspace
+                String currentText = passwordVisibleField2.getText();
+                if (currentText != null && !currentText.isEmpty()) {
+                    // Remove the last character
+                    passwordVisibleField2.setText(currentText.substring(0, currentText.length() - 1));
+                    // Move the caret to the end
+                    passwordVisibleField2.positionCaret(currentText.length() - 1);
+                }
+                event.consume(); // Prevent default backspace behavior
+            }
+        });
+    }
+
+
+    private String getPasswordFieldText() {
+        return passwordField.isVisible() ? passwordField.getText() : passwordVisibleField1.getText();
+    }
+
+    private String getPasswordConfirmationFieldText() {
+        return passwordFieldConfirmation.isVisible() ? passwordFieldConfirmation.getText() : passwordVisibleField2.getText();
+    }
+
+
+
     @FXML
     private void togglePasswordVisibility1(ActionEvent event) {
         if (passwordField.isVisible()) {
@@ -80,6 +149,8 @@ public class AdminPasswordController {
     private void backClicked(ActionEvent event) {
         try {
             // Load the main page FXML
+            passwordField.clear(); // Clear the field
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
 
             // Set the new scene
@@ -99,8 +170,14 @@ public class AdminPasswordController {
 
     @FXML
     private void confirmChange(ActionEvent event) { //Confirm the passwords
-        String newPassword = passwordField.getText();
-        String confirmPassword = passwordFieldConfirmation.getText();
+
+        String newPassword = getPasswordFieldText();
+        String confirmPassword = getPasswordConfirmationFieldText();
+
+        System.out.println("Password entered: " + getPasswordFieldText());
+        System.out.println("Password entered: " + getPasswordConfirmationFieldText());
+
+
 
         if (!newPassword.equals(confirmPassword)) {
             ViewUtils.showError("Password must match confirmation.");
@@ -110,6 +187,7 @@ public class AdminPasswordController {
         String response = CoolSuppliesFeatureSet1Controller.updateAdmin(newPassword);
 
         if (response.isEmpty()) {
+            passwordField.clear();
             try {
                 // Load the main page FXML
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
