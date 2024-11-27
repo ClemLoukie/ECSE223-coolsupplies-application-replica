@@ -26,7 +26,29 @@ import java.util.stream.Collectors;
 
 public class MainPageController {
 
-  @FXML
+    @FXML
+    private Button addItemButton;
+
+    @FXML
+    private TableColumn<AllItemsTableRow, String> allItemNameColumn;
+    @FXML
+    private TableColumn<AllItemsTableRow, Integer> allItemsPriceColumn;
+    @FXML
+    private TableView<AllItemsTableRow> allItemsTableView;
+    @FXML
+    private Button deleteItemButton;
+    @FXML
+    private Button editItemButton;
+    @FXML
+    private TableColumn<AllItemsTableRow, CheckBox> selectColumnAllItems;
+
+
+
+
+
+
+
+    @FXML
   private TextField searchTextField;
   @FXML
   private TableView<StudentTableRow> studentsTableView;
@@ -241,6 +263,7 @@ public class MainPageController {
         initializeStudentsTable();
         initializeParentsTable();
         initializeBundlesTable();
+        initializeAllItemsTable();
     
         // Add listeners for enabling/disabling delete buttons
         studentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
@@ -252,6 +275,7 @@ public class MainPageController {
         });
 
         updateParentsTable();
+        updateItemTable();
         updateGradeButtons(); // Populate grade buttons when the page loads
         updateBundleButtons(); // Populate bundle buttons when the page loads
     }
@@ -1282,6 +1306,285 @@ private void refreshBundleButtons() {
         } else {
             ViewUtils.showError(response);
         }
+    }
+
+    //------------ AllItems tab methods --------
+
+    public static class AllItemsTableRow {
+        private CheckBox selectCheckBox;
+        private String itemName;
+        private int itemPrice;
+        private boolean isSelected;
+
+        public AllItemsTableRow(CheckBox selectCheckBox, String itemName, int itemPrice) {
+            this.selectCheckBox = selectCheckBox;
+            this.itemName = itemName;
+            this.itemPrice = itemPrice;
+
+            // Add listener to checkbox to update selection when the checkbox is checked or unchecked
+            selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+                setSelected(newValue); // Update the row's selection state
+            });
+
+            // Initialize selection state
+            setSelected(selectCheckBox.isSelected());
+        }
+
+        public String getItemName() {
+            return itemName;
+        }
+
+        public int getItemPrice() {
+            return itemPrice;
+        }
+
+
+        public CheckBox getSelectCheckBox() {
+            return selectCheckBox;
+        }
+
+        public boolean isSelected() {
+            return isSelected;
+        }
+
+        // Update the selection status of the row
+        private void setSelected(boolean selected) {
+            this.isSelected = selected;
+        }
+    }
+
+    private void initializeAllItemsTable() {
+        // Bind properties to the FXML-defined columns
+        selectColumnAllItems.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
+        allItemNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
+        allItemsPriceColumn.setCellValueFactory(new PropertyValueFactory<>("itemPrice"));
+
+        selectColumnAllItems.setCellFactory(column -> new TableCell<AllItemsTableRow, CheckBox>() {
+            @Override
+            protected void updateItem(CheckBox item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    AllItemsTableRow currItem = getTableView().getItems().get(getIndex());
+                    setGraphic(currItem.getSelectCheckBox());
+                }
+            }
+        });
+    }
+
+    @FXML
+    public void addItemClicked(ActionEvent event) {
+        // Create a custom dialog
+        Dialog<String[]> dialog = new Dialog<>();
+        dialog.setTitle("Add Item");
+        dialog.setHeaderText("Add a New Item");
+
+        // Apply yellow background to the entire dialog pane
+        dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+        // Create fields for input
+        TextField nameField = new TextField();
+        nameField.setPromptText("Enter item name");
+
+        TextField priceField = new TextField();
+        nameField.setPromptText("Enter item price");
+
+        // Create labels with bold text
+        Label nameLabel = new Label("Name:");
+        nameLabel.setStyle("-fx-font-weight: bold;"); // Make "Name" label bold
+        Label priceLabel = new Label("Item Price:");
+        priceLabel.setStyle("-fx-font-weight: bold;"); // Make "Item price" label bold
+
+        // Layout
+        VBox content = new VBox(nameLabel, nameField, priceLabel, priceField);
+        content.setSpacing(10);
+        dialog.getDialogPane().setContent(content);
+
+        // Add buttons
+        ButtonType addButtonType = new ButtonType("Add", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(addButtonType);
+
+        // Process input
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == addButtonType) {
+                String name = nameField.getText();
+                String price = priceField.getText();
+                if (name == null || name.isEmpty() || price == null || price.isEmpty()) {
+                    ViewUtils.showError("Item name and price are required.");
+                    return null;
+                }
+
+                try {
+                    Integer.parseInt(price); // Validate that price is numeric
+                } catch (NumberFormatException e) {
+                    ViewUtils.showError("Price number must be a valid number.");
+                    return null;
+                }
+                if (Integer.parseInt(price) < 0) {
+                    ViewUtils.showError("An item price must be positive.");
+                    return null;
+                }
+
+                return new String[] { name, price };
+            }
+            return null;
+        });
+
+        dialog.showAndWait().ifPresent(result -> {
+            String name = result[0];
+            int price = Integer.parseInt(result[1]);
+            String response = CoolSuppliesFeatureSet3Controller.addItem(name, price);
+
+            if (response.isEmpty()) {
+                ViewUtils.showSuccess("Item added successfully.");
+                updateItemTable();
+            } else {
+                ViewUtils.showError(response);
+            }
+        });
+    }
+
+    public void updateItemTable() {
+        List<TOItem> items = CoolSuppliesFeatureSet3Controller.getItems();
+
+        List<AllItemsTableRow> rows = items.stream()
+                .map(item -> new AllItemsTableRow(new CheckBox(), item.getName(), item.getPrice()))
+                .toList();
+
+        allItemsTableView.setItems(FXCollections.observableArrayList(rows));
+    }
+
+
+    @FXML
+    public void deleteItemClicked(ActionEvent event) {
+        // Try to get the list of selected rows (where checkboxes are ticked)
+        List<AllItemsTableRow> selectedRows = allItemsTableView.getItems().stream()
+                .filter(AllItemsTableRow::isSelected) // Only selected rows
+                .toList();
+
+        // If no row is selected via checkbox, show a dialog to manually enter a parent name
+        if (selectedRows.isEmpty()) {
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.setTitle("Delete item");
+            dialog.setHeaderText("Delete an item");
+            dialog.setContentText("Please enter the item's name:");
+
+            // Apply yellow background to the entire dialog pane
+            dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+            String itemNameToDelete = dialog.showAndWait().orElse(null);
+            if (itemNameToDelete != null && !itemNameToDelete.trim().isEmpty()) {
+                // Proceed with deleting the parent by name
+                String result = CoolSuppliesFeatureSet3Controller.deleteItem(itemNameToDelete.trim());
+                if (result.isEmpty()) {
+                    ViewUtils.showSuccess("Item deleted successfully.");
+                    // Refresh the parent table
+                    updateItemTable();
+                } else {
+                    ViewUtils.showError(result);
+                }
+            } else {
+                ViewUtils.showError("No item name was provided.");
+            }
+        } else {
+            // If rows are selected via checkbox, proceed to delete selected parents
+            for (AllItemsTableRow selectedRow : selectedRows) {
+                String itemNameToDelete = selectedRow.getItemName();
+                String result = CoolSuppliesFeatureSet3Controller.deleteItem(itemNameToDelete);
+
+                if (result.isEmpty()) {
+                    ViewUtils.showSuccess(itemNameToDelete + " deleted successfully.");
+                } else {
+                    ViewUtils.showError("Error deleting " + itemNameToDelete + ": " + result);
+                }
+            }
+
+            // Refresh the table after deletion
+            updateItemTable();
+        }
+    }
+
+    @FXML
+    public void editItemClicked(ActionEvent event) {
+        // Create a custom dialog
+        Dialog<String[]> dialog = new Dialog<>();
+        dialog.setTitle("Edit Item");
+        dialog.setHeaderText("Edit an Existing Item");
+
+        // Apply yellow background to the entire dialog pane
+        dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+
+        // Create fields for input
+        TextField nameField = new TextField();
+        nameField.setPromptText("Enter item's name");
+        TextField newPriceField = new TextField();
+        newPriceField.setPromptText("Enter new price");
+        TextField newNameField = new TextField();
+        newNameField.setPromptText("Enter new name");
+
+        // Create labels
+        Label nameLabel = new Label("Name:");
+        nameLabel.setStyle("-fx-font-weight: bold;");
+        Label newPriceLabel = new Label("New Price:");
+        newPriceLabel.setStyle("-fx-font-weight: bold;");
+        Label newNameLabel = new Label("New Name:");
+        newNameLabel.setStyle("-fx-font-weight: bold;");
+
+        // Layout
+        VBox content = new VBox(nameLabel, nameField, newPriceLabel, newPriceField,
+                newNameLabel, newNameField);
+        content.setSpacing(10);
+        dialog.getDialogPane().setContent(content);
+
+        // Add buttons
+        ButtonType editButtonType = new ButtonType("Edit", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(editButtonType);
+
+        // Process input
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == editButtonType) {
+                String name = nameField.getText();
+                String newPrice = newPriceField.getText();
+                String newName = newNameField.getText();
+
+                // Validate input
+                if (newPrice.isEmpty() || newName.isEmpty()) {
+                    ViewUtils.showError("All fields are required.");
+                    return null;
+                }
+
+                try {
+                    Integer.parseInt(newPrice); // Validate that phone number is numeric
+                } catch (NumberFormatException e) {
+                    ViewUtils.showError("Price number must be a valid number.");
+                    return null;
+                }
+                if (Integer.parseInt(newPrice) < 0) {
+                    ViewUtils.showError("An item price must be positive.");
+                    return null;
+                }
+
+                return new String[] { name, newPrice, newName };
+            }
+            return null;
+        });
+
+        dialog.showAndWait().ifPresent(result -> {
+            String name = result[0];
+            int newPrice = Integer.parseInt(result[1]);
+            String newName = result[2];
+
+            // Call the controller method to update the parent
+            String response = CoolSuppliesFeatureSet3Controller.updateItem(name, newName, newPrice);
+
+            if (response.isEmpty()) {
+                ViewUtils.showSuccess("Item details updated successfully.");
+                updateItemTable();
+            } else {
+                ViewUtils.showError(response);
+            }
+        });
     }
 
     //------------ Parent tab methods --------

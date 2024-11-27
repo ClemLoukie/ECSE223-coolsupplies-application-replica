@@ -286,7 +286,57 @@
             </content></Tab>
 
             
-            <Tab fx:id="AllItemsTab" text="              All Items" />
+            <Tab fx:id="AllItemsTab" text="              All Items">
+            <content>
+               <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
+                  <children>
+                     <VBox prefHeight="436.0" prefWidth="996.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+                        <children>
+                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items" />
+                           <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
+                              <children>
+                                 <Button fx:id="addItemButton" onAction="#addItemClicked" text="+  Add" />
+                                 <Button fx:id="editItemButton" onAction="#editItemClicked" text="Edit">
+                                    <graphic>
+                                       <ImageView fitHeight="15" fitWidth="15">
+                                          <image>
+                                             <Image url="@pictures/edit.png" />
+                                          </image>
+                                       </ImageView>
+                                    </graphic>
+                                 </Button>
+                                 <Button fx:id="deleteItemButton" onAction="#deleteItemClicked" text="Delete">
+                                    <graphic>
+                                       <ImageView fitHeight="15" fitWidth="15">
+                                          <image>
+                                             <Image url="@pictures/delete.png" />
+                                          </image>
+                                       </ImageView>
+                                    </graphic>
+                                 </Button>
+                                 <Button fx:id="sortItemButton" layoutX="747.0" layoutY="10.0" onAction="#sortStudentsClicked" text="Sort">
+                                    <graphic>
+                                       <ImageView fitHeight="15" fitWidth="15">
+                                          <image>
+                                             <Image url="@pictures/sort.png" />
+                                          </image>
+                                       </ImageView>
+                                    </graphic>
+                                 </Button>
+                              </children>
+                           </HBox>
+                           <TableView fx:id="allItemsTableView">
+                              <columns>
+                                 <TableColumn fx:id="selectColumnAllItems" prefWidth="60.0" text="Select" />
+                                 <TableColumn fx:id="allItemNameColumn" prefWidth="500.0" text="Item Name" />
+                                 <TableColumn fx:id="allItemsPriceColumn" prefWidth="400.0" text="Price" />
+                              </columns>
+                           </TableView>
+                        </children>
+                     </VBox>
+                  </children>
+               </HBox>
+            </content></Tab>
         </tabs>
       <padding>
          <Insets bottom="1.0" left="1.0" right="1.0" />
