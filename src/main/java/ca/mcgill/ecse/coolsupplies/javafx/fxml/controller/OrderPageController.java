@@ -208,6 +208,7 @@ public class OrderPageController {
     updateParentBox();
     initializeOrderTable();
     initializeViewOrderItemsTable();
+    initializeOrderItemsTable();
   }
 
   // Shared between views
@@ -330,7 +331,7 @@ public class OrderPageController {
     orderSelected = order;
 
     updateOrderTable();
-    updateListOfOrderItems();
+    updateListOfOrderItemsView();
 
     currentView.setVisible(false);
     viewOrderVBox.setVisible(true);
@@ -440,7 +441,7 @@ public class OrderPageController {
     itemDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
   }
 
-  private void updateListOfOrderItems() {
+  private void updateListOfOrderItemsView() {
     List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber())
             .getOrderItems();
     List<viewOrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
@@ -751,13 +752,12 @@ private void showError(String message) {
     discountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
   }
 
-  private void updateListOfOrders() {
+  private void updateListOfOrderItems() {
     List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber())
         .getOrderItems();
     List<OrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
       return new OrderItemsTableRow(new CheckBox(), Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
-          orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()),
-          Double.parseDouble(orderItem.getDiscount()));
+          orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()), orderItem.getDiscount());
     }).toList();
 
     orderItemsTableView.setItems(FXCollections.observableArrayList(rows));
@@ -780,7 +780,7 @@ private void showError(String message) {
 
   private void handleCancelEditOrderItems(VBox previousView) {
     updateOrderTable();
-    updateListOfOrderItems();
+    updateListOfOrderItemsView();
 
     currentView.setVisible(false);
     previousView.setVisible(true);
@@ -815,6 +815,8 @@ private void showError(String message) {
     currentView.setVisible(false);
     editOrderItemsVBox.setVisible(true);
     currentView = editOrderItemsVBox;
+    
+    updateListOfOrderItems();
   }
 
   // Inner class representing a row in the orders table
@@ -824,11 +826,11 @@ private void showError(String message) {
     private String item;
     private String gradeBundle;
     private double price;
-    private double discount;
+    private String discount;
     private boolean isSelected;
 
     public OrderItemsTableRow(CheckBox selectCheckBox, int quantity, String item, String gradeBundle, double price,
-        double discount) {
+        String discount) {
       this.selectCheckBox = selectCheckBox;
       this.quantity = quantity;
       this.item = item;
@@ -866,7 +868,7 @@ private void showError(String message) {
       return price;
     }
 
-    public double getDiscount() {
+    public String getDiscount() {
       return discount;
     }
 
@@ -886,7 +888,6 @@ private void showError(String message) {
     private String gradeBundle;
     private double price;
     private String discount;
-    private boolean isSelected;
 
     public viewOrderItemsTableRow(int quantity, String item, String gradeBundle, double price,
                               String discount) {
