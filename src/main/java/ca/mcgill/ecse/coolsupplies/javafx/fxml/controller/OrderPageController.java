@@ -447,7 +447,7 @@ public class OrderPageController {
     List<viewOrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
       return new viewOrderItemsTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
               orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()),
-              Double.parseDouble(orderItem.getDiscount()));
+              orderItem.getDiscount());
     }).toList();
 
     viewOrderItemsTableView.setItems(FXCollections.observableArrayList(rows));
