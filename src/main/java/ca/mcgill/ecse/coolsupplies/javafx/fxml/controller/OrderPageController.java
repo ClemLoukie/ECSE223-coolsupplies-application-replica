@@ -890,7 +890,7 @@ private void showError(String message) {
     private String discount;
 
     public viewOrderItemsTableRow(int quantity, String item, String gradeBundle, double price,
-                              double discount) {
+                              String discount) {
       this.quantity = quantity;
       this.item = item;
       this.gradeBundle = gradeBundle;
@@ -914,7 +914,7 @@ private void showError(String message) {
       return price;
     }
 
-    public double getDiscount() {
+    public String getDiscount() {
       return discount;
     }
 
