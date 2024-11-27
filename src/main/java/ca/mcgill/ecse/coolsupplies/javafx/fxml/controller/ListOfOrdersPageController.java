@@ -185,12 +185,13 @@ public class ListOfOrdersPageController {
     // Get the current orders in the table
     ObservableList<OrderTableRow> rows = orderTableView.getItems();
 
-    // Sort the rows by increasing order number
-    rows.sort((row1, row2) -> Integer.compare(row1.getNumber(), row2.getNumber()));
+    // Sort the rows alphabetically by student name
+    rows.sort((row1, row2) -> row1.getStudentName().compareToIgnoreCase(row2.getStudentName()));
 
     // Set the sorted list back to the table
     orderTableView.setItems(FXCollections.observableArrayList(rows));
   }
+
 
   // Inner class representing a row in the orders table
   public static class OrderTableRow {
