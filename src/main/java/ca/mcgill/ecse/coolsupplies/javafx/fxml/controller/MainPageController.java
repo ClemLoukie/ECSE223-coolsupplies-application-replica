@@ -265,14 +265,8 @@ public class MainPageController {
         initializeBundlesTable();
         initializeAllItemsTable();
     
-        // Add listeners for enabling/disabling delete buttons
-        studentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-            deleteStudentsButton.setDisable(newSelection == null);
-        });
 
-        parentsTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-            deleteParentsButton.setDisable(newSelection == null);
-        });
+
 
         updateParentsTable();
         updateItemTable();
@@ -325,69 +319,62 @@ public class MainPageController {
         // Update the table with the new rows
         itemsTableView.setItems(FXCollections.observableArrayList(rows));
     }
-    
 
 
-  // Event Listener for Delete Button
-  @FXML
-  public void deleteStudentsClicked(ActionEvent event) {
-      // Check if a grade is selected
-      if (selectedGradeLevel == null) {
-          ViewUtils.showError("Please select a grade to view students.");
-          return;
-      }
 
-      // Try to get the list of selected rows (where checkboxes are ticked)
-      ObservableList<StudentTableRow> selectedRows = FXCollections.observableArrayList();
+    @FXML
+    public void deleteStudentsClicked(ActionEvent event) {
+        // Check if a grade is selected
+        if (selectedGradeLevel == null) {
+            ViewUtils.showError("Please select a grade to view students.");
+            return;
+        }
 
-      // Loop through the items in the table view and add the selected rows to the ObservableList
-      for (StudentTableRow row : studentsTableView.getItems()) {
-          if (row.isSelected()) {
-              selectedRows.add(row);
-          }
-      }
+        // Try to get the list of selected rows (where checkboxes are ticked)
+        ObservableList<StudentTableRow> selectedRows = FXCollections.observableArrayList();
 
-      // If no row is selected via checkbox, show a dialog to manually enter a student name
-      if (selectedRows.isEmpty()) {
-          TextInputDialog dialog = new TextInputDialog();
-          dialog.setTitle("Delete Student");
-          dialog.setHeaderText("Delete a Student");
-          dialog.setContentText("Please enter the student's name:");
+        for (StudentTableRow row : studentsTableView.getItems()) {
+            if (row.isSelected()) {
+                selectedRows.add(row);
+            }
+        }
 
-          // Apply yellow background to the entire dialog pane
-          dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+        // If no rows are selected, prompt the user to input a student name
+        String studentNameToDelete = null;
+        if (selectedRows.isEmpty()) {
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.setTitle("Delete Student");
+            dialog.setHeaderText("Delete a Student");
+            dialog.setContentText("Please enter the student's name:");
 
-          String studentNameToDelete = dialog.showAndWait().orElse(null);
-          if (studentNameToDelete != null && !studentNameToDelete.trim().isEmpty()) {
-              // Proceed with deleting the student by name
-              String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete.trim());
-              if (result.isEmpty()) {
-                  ViewUtils.showSuccess("Student deleted successfully.");
-                  // Refresh the table for the specific grade level
-                  updateStudentsTable(selectedGradeLevel);
-              } else {
-                  ViewUtils.showError(result);
-              }
-          } else {
-              ViewUtils.showError("No student name was provided.");
-          }
-      } else {
-          // If rows are selected via checkbox, proceed to delete selected students
-          for (StudentTableRow selectedRow : selectedRows) {
-              String studentNameToDelete = selectedRow.getStudentName();
-              String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete);
+            dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+            studentNameToDelete = dialog.showAndWait().orElse(null);
+        } else {
+            // Otherwise, gather student names from the selected rows
+            StringBuilder names = new StringBuilder();
+            for (StudentTableRow selectedRow : selectedRows) {
+                names.append(selectedRow.getStudentName()).append(", ");
+            }
+            studentNameToDelete = names.length() > 0 ? names.substring(0, names.length() - 2) : null;
+        }
 
-              if (result.isEmpty()) {
-                  ViewUtils.showSuccess(studentNameToDelete + " deleted successfully.");
-              } else {
-                  ViewUtils.showError("Error deleting " + studentNameToDelete + ": " + result);
-              }
-          }
+        // Proceed only if a valid student name(s) is provided
+        if (studentNameToDelete != null && !studentNameToDelete.trim().isEmpty()) {
+            // Delete the students by name
+            String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete.trim());
 
-          // Refresh the table after deletion
-          updateStudentsTable(selectedGradeLevel);
-      }
-  }
+            if (result.isEmpty()) {
+                ViewUtils.showSuccess("Student(s) deleted successfully.");
+                // Refresh the table for the specific grade level
+                updateStudentsTable(selectedGradeLevel);
+            } else {
+                ViewUtils.showError(result);
+            }
+        } else {
+            ViewUtils.showError("No student name was provided or selected.");
+        }
+    }
+
 
 
     @FXML
@@ -440,7 +427,8 @@ public class MainPageController {
             ViewUtils.showError("No item name was provided or selected.");
         }
     }
-    
+
+
     @FXML
     public void testMethod(ActionEvent event) {
         
@@ -1676,47 +1664,42 @@ private void refreshBundleButtons() {
                 .filter(ParentTableRow::isSelected) // Only selected rows
                 .toList();
 
-        // If no row is selected via checkbox, show a dialog to manually enter a parent name
+        // If no rows are selected, prompt the user to input a parent's name (email)
+        String parentEmailToDelete = null;
         if (selectedRows.isEmpty()) {
             TextInputDialog dialog = new TextInputDialog();
             dialog.setTitle("Delete Parent");
             dialog.setHeaderText("Delete a Parent");
             dialog.setContentText("Please enter the parent's email:");
 
-            // Apply yellow background to the entire dialog pane
             dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
+            parentEmailToDelete = dialog.showAndWait().orElse(null);
+        } else {
+            // Otherwise, gather the parent emails from the selected rows
+            StringBuilder emails = new StringBuilder();
+            for (ParentTableRow selectedRow : selectedRows) {
+                emails.append(selectedRow.getParentName()).append(", ");
+            }
+            parentEmailToDelete = emails.length() > 0 ? emails.substring(0, emails.length() - 2) : null;
+        }
 
-            String parentNameToDelete = dialog.showAndWait().orElse(null);
-            if (parentNameToDelete != null && !parentNameToDelete.trim().isEmpty()) {
-                // Proceed with deleting the parent by name
-                String result = CoolSuppliesFeatureSet1Controller.deleteParent(parentNameToDelete.trim());
-                if (result.isEmpty()) {
-                    ViewUtils.showSuccess("Parent deleted successfully.");
-                    // Refresh the parent table
-                    updateParentsTable();
-                } else {
-                    ViewUtils.showError(result);
-                }
+        // Proceed only if a valid parent email is provided
+        if (parentEmailToDelete != null && !parentEmailToDelete.trim().isEmpty()) {
+            // Delete the parent by email
+            String result = CoolSuppliesFeatureSet1Controller.deleteParent(parentEmailToDelete.trim());
+
+            if (result.isEmpty()) {
+                ViewUtils.showSuccess("Parent(s) deleted successfully.");
+                // Refresh the parent table
+                updateParentsTable();
             } else {
-                ViewUtils.showError("No parent name was provided.");
+                ViewUtils.showError(result);
             }
         } else {
-            // If rows are selected via checkbox, proceed to delete selected parents
-            for (ParentTableRow selectedRow : selectedRows) {
-                String parentNameToDelete = selectedRow.getParentName();
-                String result = CoolSuppliesFeatureSet1Controller.deleteParent(parentNameToDelete);
-
-                if (result.isEmpty()) {
-                    ViewUtils.showSuccess(parentNameToDelete + " deleted successfully.");
-                } else {
-                    ViewUtils.showError("Error deleting " + parentNameToDelete + ": " + result);
-                }
-            }
-
-            // Refresh the table after deletion
-            updateParentsTable();
+            ViewUtils.showError("No parent email was provided or selected.");
         }
     }
+
 
     @FXML
     public void editParentsClicked(ActionEvent event) {
