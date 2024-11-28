@@ -303,6 +303,7 @@ public class MainPageController {
         // Update grade and discount labels if the bundle is found
         if (updatedBundle != null) {
             gradeLabel.setText(updatedBundle.getGradeLevel());
+
             discountLabel.setText(String.format("%d%%", updatedBundle.getDiscount()));
         }
     }
@@ -551,6 +552,8 @@ public class MainPageController {
 
         // Refresh the table after deletion
         updateItemsTable(selectedBundle);
+        
+
       }
     }
 
@@ -2125,24 +2128,34 @@ private void refreshBundleButtons() {
 
       dialog.showAndWait().ifPresent(result -> {
         if (result != null) {
-          String email = result[0];
-          String operation = result[1];
-          String student = result[2];
+            String email = result[0];
+            String operation = result[1];
+            String student = result[2];
 
-          String response = "";
-          if (operation != null && student != null) {
-            if (operation.equals("Add")) {
-              response = CoolSuppliesFeatureSet6Controller.addStudentToParent(student, email);
-            } else if (operation.equals("Remove")) {
-              response = CoolSuppliesFeatureSet6Controller.deleteStudentFromParent(student, email);
+            String response = "";
+            if (operation != null && student != null) {
+                if (operation.equals("Add")) {
+                    response = CoolSuppliesFeatureSet6Controller.addStudentToParent(student, email);
+                } else if (operation.equals("Remove")) {
+                    response = CoolSuppliesFeatureSet6Controller.deleteStudentFromParent(student, email);
+                }
             }
-          }
 
-          if (!response.isEmpty()) {
-            ViewUtils.showError(response);
-          }
+            if (!response.isEmpty()) {
+                ViewUtils.showError(response);
+            } else {
+                // After the student is added or removed, we need to update the grade level table
+
+                // Get the grade level of the student
+                TOStudent studentInfo = CoolSuppliesFeatureSet2Controller.getStudent(student);
+                String studentGradeLevel = studentInfo != null ? studentInfo.getGradeLevel() : null;
+
+                // Now update the table for the student's grade
+                updateStudentsTable(studentGradeLevel);
+            }
         }
       });
+
 
     }
 
