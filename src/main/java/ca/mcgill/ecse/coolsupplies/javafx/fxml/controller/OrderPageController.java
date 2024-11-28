@@ -524,6 +524,16 @@ public class OrderPageController {
     } else {
       payForOrderButton.setDisable(true); // Disable button if order is not in a valid state
     }
+    if (order.getStatus().equals("Started")){
+      editOrderItemsButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
+    } else {
+      editOrderItemsButton.setDisable(true); // Disable button if order is not in a valid state
+    }
+    if (order.getStatus().equals("Started") || order.getStatus().equals("Paid")) {
+      cancelOrderButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
+    } else {
+      cancelOrderButton.setDisable(true); // Disable button if order is not in a valid state
+    }
 
     // Disable horizontal scroll bar in table
     ScrollBar horizontalScrollBar = (ScrollBar) viewOrderTableView.lookup(".scroll-bar:horizontal");
