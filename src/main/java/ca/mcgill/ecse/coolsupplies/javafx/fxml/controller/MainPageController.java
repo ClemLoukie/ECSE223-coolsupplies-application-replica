@@ -2008,7 +2008,7 @@ private void refreshBundleButtons() {
             String operation = operationBox.getValue();
             String studentName = studentBox.getValue();
 
-            if (CoolSuppliesFeatureSet2Controller.getParentName(studentName) != null){
+            if (CoolSuppliesFeatureSet2Controller.getParentName(studentName) != null && operation.equals("Add")){
                 ViewUtils.showError("Student already has a parent");
                 return null;
 
