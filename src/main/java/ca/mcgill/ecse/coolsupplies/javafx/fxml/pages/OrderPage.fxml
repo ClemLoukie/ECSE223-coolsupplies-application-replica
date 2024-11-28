@@ -25,7 +25,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
 
 
     <!-- Header -->
@@ -98,7 +98,7 @@
       </VBox>
       <StackPane prefHeight="373.0" prefWidth="799.0">
          <children>
-            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                <children>
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Order Management Menu" />
                   <VBox prefHeight="200.0" prefWidth="100.0">
@@ -198,59 +198,55 @@
                </HBox>
       
               </VBox>
-            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                <children>
-                  <VBox prefHeight="426.0" prefWidth="980.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+                  <HBox prefHeight="22.0" prefWidth="958.0">
                      <children>
-                        <HBox prefHeight="22.0" prefWidth="958.0">
-                           <children>
-                              <Label prefHeight="20.0" prefWidth="130.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="View Order" />
-                           </children>
-                        </HBox>
-                        <TableView fx:id="viewOrderTableView" prefHeight="177.0" prefWidth="958.0">
+                        <Label prefHeight="20.0" prefWidth="130.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="View Order" />
+                     </children>
+                  </HBox>
+                  <TableView fx:id="viewOrderTableView" prefHeight="50.0" prefWidth="753.0">
+                     <columns>
+                        <TableColumn fx:id="viewParentEmailColumn" prefWidth="141.0" text="Parent Email" />
+                        <TableColumn fx:id="viewStudentNameColumn" minWidth="7.5" prefWidth="100.0" text="Student Name" />
+                        <TableColumn fx:id="viewStatusColumn" minWidth="7.5" prefWidth="65.0" text="Status" />
+                        <TableColumn fx:id="viewNumberColumn" minWidth="7.5" prefWidth="60.0" text="Number" />
+                        <TableColumn fx:id="viewDateColumn" minWidth="7.5" prefWidth="75.0" text="Date" />
+                        <TableColumn fx:id="viewLevelColumn" minWidth="7.5" prefWidth="75.0" text="Level" />
+                        <TableColumn fx:id="viewAuthCodeColumn" minWidth="7.5" text="Auth Code" />
+                        <TableColumn fx:id="viewPenaltyCodeColumn" minWidth="7.5" text="Penalty Code" />
+                        <TableColumn fx:id="viewTotalPriceColumn" minWidth="7.5" prefWidth="75.0" text="Total Price" />
+                     </columns>
+                  </TableView>
+                  <HBox prefHeight="22.0" prefWidth="958.0">
+                     <children>
+                        <Label prefHeight="25.0" prefWidth="110.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Order" />
+                        <Pane prefHeight="25.0" prefWidth="269.0" />
+                        <Label prefHeight="25.0" prefWidth="127.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles in Order" />
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="210.0" prefWidth="753.0">
+                     <children>
+                        <TableView fx:id="viewOrderItemsTableView" prefHeight="210.0" prefWidth="374.0">
                            <columns>
-                              <TableColumn fx:id="viewParentEmailColumn" prefWidth="175.0" text="Parent Email" />
-                              <TableColumn fx:id="viewStudentNameColumn" minWidth="7.5" prefWidth="175.0" text="Student Name" />
-                              <TableColumn fx:id="viewStatusColumn" minWidth="7.5" prefWidth="75.0" text="Status" />
-                              <TableColumn fx:id="viewNumberColumn" minWidth="7.5" prefWidth="75.0" text="Number" />
-                              <TableColumn fx:id="viewDateColumn" minWidth="7.5" prefWidth="90.0" text="Date" />
-                              <TableColumn fx:id="viewLevelColumn" minWidth="7.5" prefWidth="90.0" text="Level" />
-                              <TableColumn fx:id="viewAuthCodeColumn" minWidth="7.5" prefWidth="100.0" text="Auth Code" />
-                              <TableColumn fx:id="viewPenaltyCodeColumn" minWidth="7.5" prefWidth="100.0" text="Penalty Code" />
-                              <TableColumn fx:id="viewTotalPriceColumn" minWidth="7.5" prefWidth="75.0" text="Total Price" />
+                              <TableColumn fx:id="itemQuantityColumn" prefWidth="60.0" text="Quantity" />
+                              <TableColumn fx:id="orderItemColumn" prefWidth="96.0" text="Item" />
+                              <TableColumn fx:id="orderGradeBundleColumn" prefWidth="95.5" text="Grade Bundle" />
+                              <TableColumn fx:id="itemPriceColumn" prefWidth="60.0" text="Price" />
+                              <TableColumn fx:id="itemDiscountColumn" prefWidth="60.0" text="Discount" />
                            </columns>
                         </TableView>
-                        <HBox prefHeight="22.0" prefWidth="958.0">
-                           <children>
-                              <Label prefHeight="25.0" prefWidth="110.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Order" />
-                              <Pane prefHeight="25.0" prefWidth="369.0" />
-                              <Label prefHeight="25.0" prefWidth="127.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles in Order" />
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="151.0" prefWidth="958.0">
-                           <children>
-                              <TableView fx:id="viewOrderItemsTableView" prefHeight="151.0" prefWidth="475.0">
-                                 <columns>
-                                    <TableColumn fx:id="itemQuantityColumn" prefWidth="60.0" text="Quantity" />
-                                    <TableColumn fx:id="orderItemColumn" prefWidth="113.0" text="Item" />
-                                    <TableColumn fx:id="orderGradeBundleColumn" prefWidth="100.0" text="Grade Bundle" />
-                                    <TableColumn fx:id="itemPriceColumn" prefWidth="100.0" text="Price" />
-                                    <TableColumn fx:id="itemDiscountColumn" prefWidth="100.0" text="Discount" />
-                                 </columns>
-                              </TableView>
-                              <Pane prefHeight="151.0" prefWidth="8.0" />
-                              <TableView fx:id="viewOrderBundlesTableView" prefHeight="151.0" prefWidth="475.0">
-                                 <columns>
-                                    <TableColumn fx:id="bundleQuantityColumn" prefWidth="60.0" text="Quantity" />
-                                    <TableColumn fx:id="bundleNameColumn" prefWidth="138.0" text="Bundle Name" />
-                                    <TableColumn fx:id="bundleGradeLevelColumn" prefWidth="137.0" text="Grade Level" />
-                                    <TableColumn fx:id="bundleDiscountColumn" prefWidth="137.0" text="Discount" />
-                                 </columns>
-                              </TableView>
-                           </children>
-                        </HBox>
+                        <Pane prefHeight="151.0" prefWidth="6.5" />
+                        <TableView fx:id="viewOrderBundlesTableView" prefHeight="151.0" prefWidth="374.0">
+                           <columns>
+                              <TableColumn fx:id="bundleQuantityColumn" prefWidth="60.0" text="Quantity" />
+                              <TableColumn fx:id="bundleNameColumn" prefWidth="112.0" text="Bundle Name" />
+                              <TableColumn fx:id="bundleGradeLevelColumn" prefWidth="100.0" text="Grade Level" />
+                              <TableColumn fx:id="bundleDiscountColumn" prefWidth="100.0" text="Discount" />
+                           </columns>
+                        </TableView>
                      </children>
-                  </VBox>
+                  </HBox>
                   <HBox prefHeight="39.0" prefWidth="753.0">
                      <children>
                         <!-- Cancel Order Button -->
@@ -261,7 +257,7 @@
                         </Button>
                         <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
 
-                        <!-- Pay for Order Button -->
+                           <!-- Pay for Order Button -->
                         <Button fx:id="payForOrderButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#payForOrderClicked" text="Pay for Order">
                            <HBox.margin>
                               <Insets top="20.0" />
@@ -276,7 +272,7 @@
                         </Button>
                         <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
 
-                        <!-- Pick Up Order Button -->
+                           <!-- Pick Up Order Button -->
                         <Button fx:id="pickUpOrderButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#pickUpOrderClicked" text="Pick Up Order">
                            <HBox.margin>
                               <Insets top="20.0" />
@@ -284,7 +280,7 @@
                         </Button>
                         <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
 
-                        <!-- Update Purchase Level Button -->
+                           <!-- Update Purchase Level Button -->
                         <Button fx:id="updateStudentAndPurchaseLevelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateStudentAndPurchaseLevelClicked" text="Update Order">
                            <HBox.margin>
                               <Insets top="20.0" />
@@ -292,7 +288,7 @@
                         </Button>
                         <Pane minHeight="1.0" minWidth="10.0" prefHeight="100.0" prefWidth="101.0" />
 
-                        <!-- Edit Order Items Button -->
+                           <!-- Edit Order Items Button -->
                         <Button fx:id="editOrderItemsButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editOrderItemsClicked" text="Edit Order Items">
                            <HBox.margin>
                               <Insets top="20.0" />
