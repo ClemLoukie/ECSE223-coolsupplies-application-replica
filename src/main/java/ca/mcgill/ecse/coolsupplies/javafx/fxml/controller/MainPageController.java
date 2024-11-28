@@ -305,7 +305,12 @@ public class MainPageController {
         if (updatedBundle != null) {
             gradeLabel.setText(updatedBundle.getGradeLevel());
 
-            discountLabel.setText(String.format("%d%%", updatedBundle.getDiscount()));
+            if (CoolSuppliesFeatureSet4Controller.getNumberItemsInBundle(bundleName) < 2){
+                discountLabel.setText(String.format("%d%%", 0));
+            } else{
+                discountLabel.setText(String.format("%d%%", updatedBundle.getDiscount()));
+            }
+
         }
     }
 
@@ -1230,6 +1235,7 @@ void selectBundlesTab(Event event) {
           selectedBundle = ((ToggleButton) newValue).getText();  // Assuming the button text is the bundle name
           // Perform any additional actions for the selected bundle
           updateItemsTable(selectedBundle);  // Update the items table based on the selected bundle
+            refreshBundleData(selectedBundle);
         }
 
         if (newValue == null) {

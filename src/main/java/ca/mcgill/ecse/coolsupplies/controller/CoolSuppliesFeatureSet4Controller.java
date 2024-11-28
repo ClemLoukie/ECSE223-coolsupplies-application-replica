@@ -154,6 +154,15 @@ public class CoolSuppliesFeatureSet4Controller {
     return bundleList;
   }
 
+  public static int getNumberItemsInBundle(String name){
+    GradeBundle bundle = findBundleByName(name);
+    if (bundle == null) {
+      return 0;
+    }
+
+    return bundle.getBundleItems().size();
+  }
+
 // ____________________________________Helper Functions____________________________________
 
   private static Grade findGradeByLevel(String gradeLevel) {
