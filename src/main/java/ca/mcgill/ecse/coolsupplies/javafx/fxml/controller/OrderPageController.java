@@ -18,10 +18,14 @@ import javafx.stage.Stage;
 import javafx.util.Pair;
 import javafx.scene.Node;
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.Optional;
 
 import java.sql.Date;
 import java.time.LocalDate;
+import java.text.SimpleDateFormat;
+
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -55,6 +59,8 @@ public class OrderPageController {
   private VBox newOrderVBox;
   @FXML
   private TextField newOrderNumberField;
+  @FXML
+  private TextField newOrderDateField;
   @FXML
   private ChoiceBox<String> studentBox;
   @FXML
@@ -417,13 +423,17 @@ public class OrderPageController {
   void saveNewOrderClicked(ActionEvent event) {
     String result;
     try {
+      SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+      java.util.Date utilDate = dateFormat.parse(newOrderDateField.getText());
       result = CoolSuppliesFeatureSet6Controller.startOrder(Integer.parseInt(newOrderNumberField.getText()),
-          Date.valueOf(LocalDate.now()), purchaseLevelBox.getSelectionModel().getSelectedItem(),
+              new Date(utilDate.getTime()), purchaseLevelBox.getSelectionModel().getSelectedItem(),
           parentSelected.getEmail(), studentBox.getSelectionModel().getSelectedItem());
     } catch (NumberFormatException e) {
       result = "Invalid order number";
+    } catch (ParseException e) {
+      result = "Invalid Date";
     }
-    if (result.isEmpty()) {
+      if (result.isEmpty()) {
       updateOrderButtons();
       switchView(orderManagementMenuVBox);
       orderSelected = null;
