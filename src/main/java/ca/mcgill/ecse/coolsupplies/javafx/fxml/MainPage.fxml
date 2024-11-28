@@ -179,7 +179,7 @@
                     </HBox>
                 </content>
             </Tab>
-<Tab fx:id="BundlesTab" text="              Bundles">
+<Tab fx:id="BundlesTab" onSelectionChanged="#selectBundlesTab" text="              Bundles">
     <content>
         <!-- Main Content -->
         <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
@@ -247,7 +247,7 @@
                     </HBox>
                     <TableView fx:id="itemsTableView" prefHeight="404.0" prefWidth="699.0">
                         <columns>
-                              <TableColumn fx:id="itemSelectColumn" prefWidth="60.0" text="Select" />
+                              <TableColumn fx:id="bundleNameColumn" prefWidth="60.0" text="Bundle" />
                             <!-- Name Column -->
                             <TableColumn fx:id="itemNameColumn" prefWidth="229.0" text="Name" />
                             <!-- Quantity Column -->

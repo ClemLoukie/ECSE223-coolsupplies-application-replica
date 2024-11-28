@@ -3,6 +3,8 @@ package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.controller.*;
 import ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController.OrderItemsTableRow;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -77,7 +79,7 @@ public class MainPageController {
 
     // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ might want to remove the two next lines
     @FXML private TableView<ItemTableRow> itemsTableView;
-    @FXML private TableColumn<ItemTableRow, CheckBox> itemSelectColumn;
+    @FXML private TableColumn<ItemTableRow, String> bundleNameColumn;
     @FXML private TableColumn<ItemTableRow, String> itemNameColumn;
     @FXML
     private TableColumn<ItemTableRow, Integer> itemQuantityColumn;
@@ -291,7 +293,7 @@ public class MainPageController {
     }
 
     private void initializeBundlesTable() {
-        itemSelectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
+        bundleNameColumn.setCellValueFactory(new PropertyValueFactory<>("bundleName"));
         itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName")); // Bind to "itemName"
         itemQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity")); // Bind to "quantity"
         itemImportanceColumn.setCellValueFactory(new PropertyValueFactory<>("importance")); // Bind to "importance"
@@ -320,11 +322,26 @@ public class MainPageController {
     List<TOBundleItem> items = CoolSuppliesFeatureSet5Controller.getBundleItems(bundleName);
 
     List<ItemTableRow> rows = items.stream()
-        .map(item -> new ItemTableRow(new CheckBox(), item.getItemName(), item.getQuantity(), item.getLevel()))
+        .map(item -> new ItemTableRow(item.getGradeBundleName(), item.getItemName(), item.getQuantity(), item.getLevel()))
         .toList();
 
     itemsTableView.setItems(FXCollections.observableArrayList(rows));
-}
+  }
+
+  private void updateItemsTable() {
+      List<String> allBundles = CoolSuppliesFeatureSet4Controller.getBundles().stream().map(b -> b.getName()).toList();
+      List<TOBundleItem> allBundleItems = new ArrayList<>();
+
+      for (String bundleName : allBundles) {
+        allBundleItems.addAll(CoolSuppliesFeatureSet5Controller.getBundleItems(bundleName));
+      }
+
+    List<ItemTableRow> rows = allBundleItems.stream()
+            .map(item -> new ItemTableRow(item.getGradeBundleName(), item.getItemName(), item.getQuantity(), item.getLevel()))
+            .toList();
+
+    itemsTableView.setItems(FXCollections.observableArrayList(rows));
+  }
 
 
 
@@ -480,7 +497,7 @@ public class MainPageController {
         }
     }
     private List<ToggleButton> bundleButtons = new ArrayList<>();  // List to track the bundle buttons
-
+    private ToggleGroup bundleToggleGroup = new ToggleGroup();
 
     public void updateBundleButtons() {
         bundlesVBox.getChildren().clear();  // Clear existing bundle buttons
@@ -492,7 +509,7 @@ public class MainPageController {
         // Dynamically create and add a ToggleButton for each bundle
         for (TOGradeBundle bundle : bundles) {
             ToggleButton bundleButton = new ToggleButton(bundle.getName());
-            bundleButton.setOnAction(this::handleBundleButtonClick);  // Handle button click
+            bundleButton.setToggleGroup(bundleToggleGroup);
 
             // Optionally add an image to the button (uncomment if needed)
             // Image image = new Image(getClass().getResource("../pictures/bundle.png").toExternalForm());
@@ -511,25 +528,6 @@ public class MainPageController {
 
     private String selectedGradeLevel = null; // Variable to track selected grade
     private String selectedBundle = null; // Variable to track selected bundle
-
-    private void handleBundleButtonClick(ActionEvent event) {
-        ToggleButton clickedButton = (ToggleButton) event.getSource();
-
-        // Unselect all other buttons
-        for (ToggleButton button : bundleButtons) {
-            button.setSelected(false);  // Unselect each button
-        }
-
-        // Select the clicked button
-        clickedButton.setSelected(true);  // Only the clicked button will remain selected
-
-        // Update the selected bundle
-        selectedBundle = clickedButton.getText();  // Assuming the button text is the bundle name
-
-        // Perform any additional actions for the selected bundle
-        updateItemsTable(selectedBundle);  // Update the items table based on the selected bundle
-    }
-
 
     private void handleGradeButtonClick(ActionEvent event) {
         ToggleButton clickedButton = (ToggleButton) event.getSource();
@@ -593,30 +591,24 @@ public class MainPageController {
 
 
     public static class ItemTableRow {
-        private CheckBox selectCheckBox;
+        private String bundleName;
         private String itemName;
         private int quantity;
         private String importance;
         private boolean isSelected;
 
-        public ItemTableRow(CheckBox selectCheckBox, String itemName, int quantity, String importance) {
-            this.selectCheckBox = selectCheckBox;
+        public ItemTableRow(String bundleName, String itemName, int quantity, String importance) {
+            this.bundleName = bundleName;
             this.itemName = itemName;
             this.quantity = quantity;
             this.importance = importance;
 
             // Add listener to checkbox to update selection when the checkbox is checked or
             // unchecked
-            selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
-              setSelected(newValue); // Update the row's selection state
-            });
-
-            // Initialize selection state
-            setSelected(selectCheckBox.isSelected());
         }
 
-        public CheckBox getSelectCheckBox() {
-            return selectCheckBox;
+        public String getBundleName() {
+          return bundleName;
         }
 
         public String getItemName() {
@@ -1098,6 +1090,24 @@ public class MainPageController {
     @FXML
 void selectBundlesTab(Event event) {
     refreshBundleButtons();
+    updateItemsTable();
+    bundleToggleGroup.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
+      @Override
+      public void changed(ObservableValue<? extends Toggle> observable, Toggle oldValue, Toggle newValue) {
+        if (oldValue == newValue || newValue == null) {
+          updateItemsTable();
+        } else {
+          // Update the selected bundle
+          selectedBundle = ((ToggleButton) newValue).getText();  // Assuming the button text is the bundle name
+          // Perform any additional actions for the selected bundle
+          updateItemsTable(selectedBundle);  // Update the items table based on the selected bundle
+        }
+
+        if (newValue == null) {
+          selectedBundle = null;
+        }
+      }
+    });
 }
 
 private void refreshBundleButtons() {
@@ -1107,8 +1117,7 @@ private void refreshBundleButtons() {
 
     for (TOGradeBundle bundle : bundles) {
         ToggleButton bundleButton = new ToggleButton(bundle.getName());
-        bundleButton.setOnAction(this::handleBundleButtonClick); // Link button to handler
-
+        bundleButton.setToggleGroup(bundleToggleGroup);
         bundlesVBox.getChildren().add(bundleButton); // Add to UI
     }
 }
