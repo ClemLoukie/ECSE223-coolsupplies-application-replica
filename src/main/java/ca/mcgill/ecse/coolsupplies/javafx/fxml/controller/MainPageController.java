@@ -1582,7 +1582,7 @@ private void refreshBundleButtons() {
         nameField.setPromptText("Enter item name");
 
         TextField priceField = new TextField();
-        nameField.setPromptText("Enter item price");
+        priceField.setPromptText("Enter item price");
 
         // Create labels with bold text
         Label nameLabel = new Label("Name:");
