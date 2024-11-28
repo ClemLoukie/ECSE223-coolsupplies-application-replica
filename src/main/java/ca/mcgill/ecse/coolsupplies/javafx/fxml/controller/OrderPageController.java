@@ -568,6 +568,11 @@ public class OrderPageController {
 
   @FXML
   void cancelOrderClicked(ActionEvent event) {
+    if (orderSelected == null) {
+      showError("No order is selected. Please select an order to cancel.");
+      return;
+    }
+    
     String resultMessage = CoolSuppliesFeatureOrderController.cancelOrder(orderSelected.getOrderNumber());
 
     if (resultMessage.isEmpty()) {
@@ -583,6 +588,11 @@ public class OrderPageController {
 
   @FXML
   public void pickUpOrderClicked(ActionEvent event) {
+    if (orderSelected == null) {
+      showError("No order is selected. Please select an order to pick up.");
+      return;
+    }
+    
     String resultMessage = CoolSuppliesFeatureOrderController.pickupOrder(orderSelected.getOrderNumber());
 
     if (resultMessage.isEmpty()) {
@@ -593,26 +603,20 @@ public class OrderPageController {
     }
   }
 
-
-
-
   @FXML
   public void payForOrderClicked(ActionEvent event) {
-    // Get the order from the currently selected order in the table
-    TOOrder order = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
-    System.out.println("Pay for Order button clicked.");
+    if (orderSelected == null) {
+      showError("No order is selected. Please select an order to pay.");
+      return;
+    }
 
-    Dialog<Pair<String, String>> dialog = new Dialog<>();
+    Dialog<String> dialog = new Dialog<>();
     dialog.setTitle("Pay for Order");
-    dialog.setHeaderText("Enter the details to pay for an order.");
+    dialog.setHeaderText("Enter the authorization code to pay for the selected order.");
 
     ButtonType payButtonType = new ButtonType("Pay", ButtonBar.ButtonData.OK_DONE);
     dialog.getDialogPane().getButtonTypes().addAll(payButtonType, ButtonType.CANCEL);
 
-    TextField orderNumberField = new TextField();
-    orderNumberField.setPromptText("Order Number");
-    orderNumberField.setText(String.valueOf(order.getOrderNumber())); // Set the order number in the field
-    orderNumberField.setDisable(true);
     TextField authorizationCodeField = new TextField();
     authorizationCodeField.setPromptText("Authorization Code");
 
@@ -621,15 +625,67 @@ public class OrderPageController {
     grid.setVgap(10);
     grid.setPadding(new Insets(20, 150, 10, 10));
 
-    grid.add(new Label("Order Number:"), 0, 0);
-    grid.add(orderNumberField, 1, 0);
+    grid.add(new Label("Authorization Code:"), 0, 0);
+    grid.add(authorizationCodeField, 1, 0);
+
+    dialog.getDialogPane().setContent(grid);
+
+    dialog.setResultConverter(dialogButton -> {
+      if (dialogButton == payButtonType) {
+        return authorizationCodeField.getText();
+      }
+      return null;
+    });
+
+    Optional<String> result = dialog.showAndWait();
+
+    result.ifPresent(authorizationCode -> {
+      String resultMessage = CoolSuppliesFeatureOrderController.payForOrder(orderSelected.getOrderNumber(),
+          authorizationCode);
+      if (resultMessage.isEmpty()) {
+        showMessage("Order paid successfully!");
+      } else {
+        showError(resultMessage);
+      }
+    });
+    updateOrderTable();
+  }
+  
+  @FXML
+  public void payPenaltyForOrderClicked(ActionEvent event) {
+    if (orderSelected == null) {
+      showError("No order is selected. Please select an order to pay the penalty for.");
+      return;
+    }
+
+    Dialog<Pair<String, String>> dialog = new Dialog<>();
+    dialog.setTitle("Pay Penalty for Order");
+    dialog.setHeaderText("Enter the penalty code and authorization code to pay the penalty for the selected order.");
+
+    ButtonType payButtonType = new ButtonType("Pay Penalty", ButtonBar.ButtonData.OK_DONE);
+    dialog.getDialogPane().getButtonTypes().addAll(payButtonType, ButtonType.CANCEL);
+
+    TextField penaltyCodeField = new TextField();
+    penaltyCodeField.setPromptText("Penalty Code");
+
+    TextField authorizationCodeField = new TextField();
+    authorizationCodeField.setPromptText("Authorization Code");
+
+    GridPane grid = new GridPane();
+    grid.setHgap(10);
+    grid.setVgap(10);
+    grid.setPadding(new Insets(20, 150, 10, 10));
+
+    grid.add(new Label("Penalty Code:"), 0, 0);
+    grid.add(penaltyCodeField, 1, 0);
     grid.add(new Label("Authorization Code:"), 0, 1);
     grid.add(authorizationCodeField, 1, 1);
 
     dialog.getDialogPane().setContent(grid);
+
     dialog.setResultConverter(dialogButton -> {
       if (dialogButton == payButtonType) {
-        return new Pair<>(orderNumberField.getText(), authorizationCodeField.getText());
+        return new Pair<>(penaltyCodeField.getText(), authorizationCodeField.getText());
       }
       return null;
     });
@@ -637,88 +693,19 @@ public class OrderPageController {
     Optional<Pair<String, String>> result = dialog.showAndWait();
 
     result.ifPresent(orderDetails -> {
-      System.out.println("Order details entered: " + orderDetails.getKey() + ", " + orderDetails.getValue());
-      try {
-        int orderNumber = Integer.parseInt(orderDetails.getKey());
-        String authorizationCode = orderDetails.getValue();
+      String penaltyCode = orderDetails.getKey();
+      String authorizationCode = orderDetails.getValue();
 
-        String resultMessage = CoolSuppliesFeatureOrderController.payForOrder(orderNumber, authorizationCode);
-        if (resultMessage.isEmpty()) {
-          showMessage("Order paid successfully!");
-        } else {
-          showError(resultMessage);
-        }
-      } catch (NumberFormatException e) {
-        showError("Invalid order number");
+      String resultMessage = CoolSuppliesFeatureOrderController.payPenaltyForOrder(orderSelected.getOrderNumber(),
+          penaltyCode, authorizationCode);
+
+      if (resultMessage.isEmpty()) {
+        showMessage("Penalty paid successfully!");
+      } else {
+        showError(resultMessage);
       }
     });
-    updateOrderTable();
-  }
 
-  @FXML
-  public void payPenaltyForOrderClicked(ActionEvent event) {
-    System.out.println("Pay Penalty for Order button clicked.");
-// Get the order from the currently selected order in the table
-    TOOrder order = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
-    Dialog<String[]> dialog = new Dialog<>();
-    dialog.setTitle("Pay Penalty for Order");
-    dialog.setHeaderText("Enter the details to pay the penalty for an order.");
-
-    ButtonType payButtonType = new ButtonType("Pay Penalty", ButtonBar.ButtonData.OK_DONE);
-    dialog.getDialogPane().getButtonTypes().addAll(payButtonType, ButtonType.CANCEL);
-
-    TextField orderNumberField = new TextField();
-    orderNumberField.setPromptText("Order Number");
-    orderNumberField.setText(String.valueOf(order.getOrderNumber())); // Set the order number in the field
-    orderNumberField.setDisable(true);
-    TextField penaltyCodeField = new TextField();
-    penaltyCodeField.setPromptText("Penalty Code");
-    TextField authorizationCodeField = new TextField();
-    authorizationCodeField.setPromptText("Authorization Code");
-
-    GridPane grid = new GridPane();
-    grid.setHgap(10);
-    grid.setVgap(10);
-    grid.setPadding(new Insets(20, 150, 10, 10));
-
-    grid.add(new Label("Order Number:"), 0, 0);
-    grid.add(orderNumberField, 1, 0);
-    grid.add(new Label("Penalty Code:"), 0, 1);
-    grid.add(penaltyCodeField, 1, 1);
-    grid.add(new Label("Authorization Code:"), 0, 2);
-    grid.add(authorizationCodeField, 1, 2);
-
-    dialog.getDialogPane().setContent(grid);
-
-    dialog.setResultConverter(dialogButton -> {
-      if (dialogButton == payButtonType) {
-        return new String[] { orderNumberField.getText(), penaltyCodeField.getText(),
-            authorizationCodeField.getText() };
-      }
-      return null;
-    });
-
-    Optional<String[]> result = dialog.showAndWait();
-
-    result.ifPresent(orderDetails -> {
-      System.out.println("Order details entered: " + orderDetails[0] + ", " + orderDetails[1] + ", " + orderDetails[2]);
-      try {
-        int orderNumber = Integer.parseInt(orderDetails[0]);
-        String penaltyCode = orderDetails[1];
-        String authorizationCode = orderDetails[2];
-
-        String resultMessage = CoolSuppliesFeatureOrderController.payPenaltyForOrder(orderNumber, penaltyCode,
-            authorizationCode);
-
-        if (resultMessage.isEmpty()) {
-          showMessage("Penalty paid successfully!");
-        } else {
-          showError(resultMessage);
-        }
-      } catch (NumberFormatException e) {
-        showError("Invalid order number");
-      }
-    });
     updateOrderTable();
   }
 
