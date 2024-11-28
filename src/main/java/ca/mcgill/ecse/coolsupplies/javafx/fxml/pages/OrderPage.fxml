@@ -237,7 +237,7 @@
                            </columns>
                         </TableView>
                         <Pane prefHeight="151.0" prefWidth="6.5" />
-                        <TableView fx:id="viewOrderBundlesTableView" prefHeight="151.0" prefWidth="374.0">
+                        <TableView fx:id="viewOrderBundlesTableView" prefHeight="210.0" prefWidth="374.0">
                            <columns>
                               <TableColumn fx:id="bundleQuantityColumn" prefWidth="60.0" text="Quantity" />
                               <TableColumn fx:id="bundleNameColumn" prefWidth="112.0" text="Bundle Name" />
