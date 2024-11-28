@@ -70,9 +70,17 @@ class Order {
       }
       -> Started;
       
+      // Adds a bundle to the order if the number of items in the bundle is greater than zero; rejects otherwise
+      addItemToOrder(InventoryItem item, int quantity) [
+        isEmptyBundle(item)
+      ] / {
+        rejectAddBundle();
+      }
+      -> Started;
+      
       // Successfully adds an item to the order
       addItemToOrder(InventoryItem item, int quantity) [
-        isGreaterThanZero(quantity)
+        isGreaterThanZero(quantity) && !isEmptyBundle(item)
       ] / {
         doAddItemToOrder(item, quantity);
       }
@@ -390,6 +398,16 @@ private Boolean isGreaterThanZero(int quantity) {
   return quantity > 0;
 }
 
+// Checks if the specified InventoryItem is a bundle and is empty
+private Boolean isEmptyBundle(InventoryItem item) {
+  if (item instanceof GradeBundle) {
+  	GradeBundle gradeBundle = (GradeBundle) item;
+  	return gradeBundle.numberOfBundleItems() == 0;
+  } else {
+  	return false;
+  }
+}
+
 // Reject methods
 
 // Throws an exception if the authorization code is invalid
@@ -430,6 +448,11 @@ private void rejectStudent(String studentName, String parentEmail) {
 private void rejectQuantity(int quantity) {
   throw new RuntimeException("Quantity must be greater than 0.");
 }
+
+// Throws an exception if adding bundle with no items to order
+private void rejectAddBundle() {
+  throw new RuntimeException("Cannot add empty bundle to order");
+} 
 
 // Throws an exception if a payment attempt is invalid for the order type
 private void rejectPay(String orderType) {
