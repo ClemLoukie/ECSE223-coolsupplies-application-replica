@@ -25,7 +25,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController">
 
 
     <!-- Header -->
@@ -98,7 +98,7 @@
       </VBox>
       <StackPane prefHeight="373.0" prefWidth="799.0">
          <children>
-            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+            <VBox fx:id="orderManagementMenuVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                <children>
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Order Management Menu" />
                   <VBox prefHeight="200.0" prefWidth="100.0">
@@ -136,11 +136,11 @@
       
       
                           <!-- Right Section: Students -->
-              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="New Order" />
-               <VBox prefHeight="200.0" prefWidth="100.0">
+               <VBox prefHeight="317.0" prefWidth="753.0">
                   <children>
-                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Enter the order number and select a student and purchase level to continue:">
+                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Enter the order number and select a student, date and purchase level to continue:" wrappingWidth="512.33984375">
                         <VBox.margin>
                            <Insets />
                         </VBox.margin>
@@ -154,6 +154,12 @@
                         </VBox.margin>
                      </Text>
                      <TextField fx:id="newOrderNumberField" maxWidth="150.0" promptText="Enter an order number..." />
+                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Date:">
+                        <VBox.margin>
+                           <Insets bottom="10.0" top="20.0" />
+                        </VBox.margin>
+                     </Text>
+                     <TextField fx:id="newOrderDateField" maxWidth="150.0" promptText="yyyy-MM-dd" />
                      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Student:">
                         <VBox.margin>
                            <Insets bottom="10.0" top="20.0" />
