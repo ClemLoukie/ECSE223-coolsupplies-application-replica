@@ -429,7 +429,7 @@ public class MainPageController {
     public void deleteStudentsClicked(ActionEvent event) {
         // Check if a grade is selected
         if (selectedGradeLevel == null) {
-            ViewUtils.showError("Please select a grade to view students.");
+            ViewUtils.showError("Please select a grade to delete students.");
             return;
         }
 
@@ -783,7 +783,11 @@ public class MainPageController {
 
             if (response.isEmpty()) {
                 ViewUtils.showSuccess("Student added successfully.");
-                updateStudentsTable(selectedGradeLevel);
+                if (gradeLevel.equals(selectedGradeLevel)) {
+                  updateStudentsTable(selectedGradeLevel);
+                } else if (selectedGradeLevel == null) {
+                  updateStudentsTable();
+                }
             } else {
                 ViewUtils.showError(response);
             }
@@ -1140,6 +1144,7 @@ public class MainPageController {
   @FXML
   void selectStudentsTab(Event event) {
       updateGradeButtons();
+      updateStudentsTable();
       gradeToggleGroup.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
         @Override
         public void changed(ObservableValue<? extends Toggle> observable, Toggle oldValue, Toggle newValue) {
@@ -1152,7 +1157,7 @@ public class MainPageController {
           }
 
           if (newValue == null) {
-            selectedBundle = null;
+            selectedGradeLevel = null;
           }
         }
       });
@@ -1258,6 +1263,7 @@ private void refreshBundleButtons() {
     dialog.showAndWait().ifPresent(newGradeName -> {
       if (!newGradeName.isEmpty() && CoolSuppliesFeatureSet7Controller.getGrade(gradeName) != null) {
         CoolSuppliesFeatureSet7Controller.updateGrade(gradeName, newGradeName);
+        updateStudentsTable(gradeName);
         refreshGradeButtons();
       } else {
         showAlert("Invalid Grade", "The grade name is either empty or already exists.");
@@ -1360,6 +1366,7 @@ private void refreshBundleButtons() {
 
     private void deleteBundle(String bundleName, List<TOGradeBundle> bundles) {
         CoolSuppliesFeatureSet4Controller.deleteBundle(bundleName);
+        updateItemsTable();
         refreshBundleButtons();
     }
 
@@ -1479,6 +1486,7 @@ private void refreshBundleButtons() {
             if (response.isEmpty()) {
                 ViewUtils.showSuccess("Bundle added successfully.");
                 refreshBundleButtons(); // Refresh the bundles list dynamically
+                updateItemsTable();
             } else {
                 ViewUtils.showError("Failed to add bundle: " + response);
             }
@@ -1499,6 +1507,7 @@ private void refreshBundleButtons() {
 
         if (response.isEmpty()) {
             ViewUtils.showSuccess("Bundle removed successfully.");
+            updateItemsTable();
             refreshBundleButtons(); // Ensure UI reflects the removal
         } else {
             ViewUtils.showError(response);
