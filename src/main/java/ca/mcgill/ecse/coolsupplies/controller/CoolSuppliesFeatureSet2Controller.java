@@ -119,6 +119,15 @@ public class CoolSuppliesFeatureSet2Controller {
     return parent.getEmail();
   }
 
+  public static List<TOStudent> getStudentsInGrade(String gradeName) {
+    Grade grade = findGradeByLevel(gradeName);
+    List<TOStudent> studentsInGrade = new ArrayList<>();
+    for (Student s : grade.getStudents()) {
+      studentsInGrade.add(new TOStudent(s.getName(), s.getGrade().getLevel()));
+    }
+    return studentsInGrade;
+  }
+
   // ____________________________________Helper Function____________________________________
 
   private static Student findStudentByName(String name) {

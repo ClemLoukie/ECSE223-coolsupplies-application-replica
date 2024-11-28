@@ -3,6 +3,7 @@ package ca.mcgill.ecse.coolsupplies.javafx.fxml.controller;
 import ca.mcgill.ecse.coolsupplies.ViewUtils;
 import ca.mcgill.ecse.coolsupplies.controller.*;
 import ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.OrderPageController.OrderItemsTableRow;
+import ca.mcgill.ecse.coolsupplies.model.Student;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -60,7 +61,7 @@ public class MainPageController {
   @FXML
   private TableView<StudentTableRow> studentsTableView;
   @FXML
-  private TableColumn<StudentTableRow, CheckBox> selectColumn;
+  private TableColumn<StudentTableRow, String> gradeNameColumn;
   @FXML
   private TableColumn<StudentTableRow, String> studentNameColumn;
     @FXML
@@ -316,7 +317,7 @@ public class MainPageController {
 
 
 
-
+        updateStudentsTable();
         updateParentsTable();
         updateItemTable();
         updateGradeButtons(); // Populate grade buttons when the page loads
@@ -327,7 +328,7 @@ public class MainPageController {
 
     private void initializeStudentsTable() {
         // Bind properties to the FXML-defined columns
-        selectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
+        gradeNameColumn.setCellValueFactory(new PropertyValueFactory<>("gradeName"));
         studentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
         studentParentColumn.setCellValueFactory(new PropertyValueFactory<>("studentParent"));
     }
@@ -347,10 +348,28 @@ public class MainPageController {
                                                                                                                  // getGradeLevel()
                                                                                                                  // here
         .map(student -> {
-          return new StudentTableRow(new CheckBox(), student.getName(),CoolSuppliesFeatureSet2Controller.getParentName(student.getName()));
+          return new StudentTableRow(student.getGradeLevel(), student.getName(),
+                  CoolSuppliesFeatureSet2Controller.getParentName(student.getName()));
         }).toList();
 
         studentsTableView.setItems(FXCollections.observableArrayList(rows));
+    }
+
+    private void updateStudentsTable() {
+      List<String> allGrades = CoolSuppliesFeatureSet7Controller.getGrades().stream().map(g -> g.getLevel()).toList();
+      List<TOStudent> allStudents = new ArrayList<>();
+
+      for (String gradeName : allGrades) {
+        allStudents.addAll(CoolSuppliesFeatureSet2Controller.getStudentsInGrade(gradeName));
+      }
+
+      List<StudentTableRow> rows = allStudents.stream()
+      .map(student -> {
+        return new StudentTableRow(student.getGradeLevel(), student.getName(),
+                CoolSuppliesFeatureSet2Controller.getParentName(student.getName()));
+      }).toList();
+
+      studentsTableView.setItems(FXCollections.observableArrayList(rows));
     }
 
   private void updateItemsTable(String bundleName) {
@@ -543,7 +562,7 @@ public class MainPageController {
     }
 
     private List<ToggleButton> gradeButtons = new ArrayList<>();  // List to track the grade buttons
-
+    private ToggleGroup gradeToggleGroup = new ToggleGroup();
 
     public void updateGradeButtons() {
         gradesVBox.getChildren().clear();  // Clear existing grade buttons
@@ -555,7 +574,8 @@ public class MainPageController {
         // Dynamically create and add a ToggleButton for each grade
         for (TOGrade grade : grades) {
             ToggleButton gradeButton = new ToggleButton(grade.getLevel());
-            gradeButton.setOnAction(this::handleGradeButtonClick); // Handle button click
+//            gradeButton.setOnAction(this::handleGradeButtonClick); // Handle button click
+            gradeButton.setToggleGroup(gradeToggleGroup);
 
             // Optionally add an image to the button
             Image image = new Image(getClass().getResource("../pictures/apple.png").toExternalForm());
@@ -604,46 +624,38 @@ public class MainPageController {
     private String selectedGradeLevel = null; // Variable to track selected grade
     private String selectedBundle = null; // Variable to track selected bundle
 
-    private void handleGradeButtonClick(ActionEvent event) {
-        ToggleButton clickedButton = (ToggleButton) event.getSource();
-
-        // Unselect all other buttons
-        for (ToggleButton button : gradeButtons) {
-            button.setSelected(false);  // Unselect each button
-        }
-
-        // Select the clicked button
-        clickedButton.setSelected(true);  // Only the clicked button will remain selected
-
-        // Store the selected grade level and update the student table
-        selectedGradeLevel = clickedButton.getText();
-        updateStudentsTable(selectedGradeLevel);  // Update the student table based on the selected grade
-    }
+//    private void handleGradeButtonClick(ActionEvent event) {
+//        ToggleButton clickedButton = (ToggleButton) event.getSource();
+//
+//        // Unselect all other buttons
+//        for (ToggleButton button : gradeButtons) {
+//            button.setSelected(false);  // Unselect each button
+//        }
+//
+//        // Select the clicked button
+//        clickedButton.setSelected(true);  // Only the clicked button will remain selected
+//
+//        // Store the selected grade level and update the student table
+//        selectedGradeLevel = clickedButton.getText();
+//        updateStudentsTable(selectedGradeLevel);  // Update the student table based on the selected grade
+//    }
 
 
     public static class StudentTableRow {
-        private CheckBox selectCheckBox;
+        private String gradeName;
         private String studentName;
         private String studentParent;
 
         private boolean isSelected;
 
-        public StudentTableRow(CheckBox selectCheckBox, String studentName, String studentParent) {
-            this.selectCheckBox = selectCheckBox;
+        public StudentTableRow(String gradeName, String studentName, String studentParent) {
+            this.gradeName = gradeName;
             this.studentName = studentName;
             this.studentParent = studentParent;
-
-            // Add listener to checkbox to update selection when the checkbox is checked or unchecked
-            selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
-                setSelected(newValue); // Update the row's selection state
-            });
-
-            // Initialize selection state
-            setSelected(selectCheckBox.isSelected());
         }
 
-        public CheckBox getSelectCheckBox() {
-            return selectCheckBox;
+        public String getGradeName() {
+            return gradeName;
         }
 
         public String getStudentName() {
@@ -1123,6 +1135,27 @@ public class MainPageController {
   }
 
   @FXML
+  void selectStudentsTab(Event event) {
+      updateGradeButtons();
+      gradeToggleGroup.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
+        @Override
+        public void changed(ObservableValue<? extends Toggle> observable, Toggle oldValue, Toggle newValue) {
+          if (oldValue == newValue || newValue == null) {
+            updateStudentsTable();
+          } else {
+            selectedGradeLevel = ((ToggleButton) newValue).getText();
+
+            updateStudentsTable(selectedGradeLevel);
+          }
+
+          if (newValue == null) {
+            selectedBundle = null;
+          }
+        }
+      });
+  }
+
+  @FXML
   void selectGradesTab(Event event) {
     refreshGradeButtons();
   }
@@ -1173,7 +1206,6 @@ public class MainPageController {
 
       gridPane.add(gradeButton, i % 3, i / 3); // Arrange buttons in a grid
     }
-    updateGradeButtons();
   }
 
     @FXML
@@ -1801,7 +1833,7 @@ private void refreshBundleButtons() {
 
     private void initializeParentsTable() {
         // Bind properties to the FXML-defined columns
-        selectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
+        selectColumnParent.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
         parentNameColumn.setCellValueFactory(new PropertyValueFactory<>("parentName"));
         parentNameOptionalColumn.setCellValueFactory(new PropertyValueFactory<>("parentNameOptional"));
         parentPhoneNumberColumn.setCellValueFactory(new PropertyValueFactory<>("parentPhoneNumber"));

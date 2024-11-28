@@ -18,7 +18,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
 
 
     <!-- Header -->
@@ -58,7 +58,7 @@
     <!-- Navigation -->
     <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="666.0" prefWidth="2000.0" style="-fx-tab-max-height: 20;" stylesheets="@pages/tab.css" tabClosingPolicy="UNAVAILABLE" tabMaxWidth="200.0">
         <tabs>
-            <Tab fx:id="StudentTab" text="              Students">
+            <Tab fx:id="StudentsTab" onSelectionChanged="#selectStudentsTab" text="              Students">
             <content>
             
                 <!-- Main Content -->
@@ -108,7 +108,7 @@
                         </HBox>
                         <TableView fx:id="studentsTableView">
                             <columns>
-                                <TableColumn fx:id="selectColumn" prefWidth="60.0" text="Select" />
+                                <TableColumn fx:id="gradeNameColumn" prefWidth="60.0" text="Grade" />
                                 <TableColumn fx:id="studentNameColumn" prefWidth="400.0" text="Name                                                                                                                                                                                             " />
                            <TableColumn fx:id="studentParentColumn" prefWidth="743.0" text="Parent                                                                                                                                                                                             " />
                             </columns>
@@ -136,7 +136,7 @@
                         <VBox prefHeight="436.0" prefWidth="996.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                             <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Parents" />
-                        <Pane prefHeight="25.0" prefWidth="527.0" />
+                        <Pane prefHeight="23.0" prefWidth="536.0" />
                                 <Button fx:id="addParentsButton" onAction="#addParentsClicked" text="+  Add" />
                                 <Button fx:id="editParentsButton" onAction="#editParentsClicked" text="Edit Info">
                                     <graphic>
@@ -174,13 +174,12 @@
                                     <TableColumn fx:id="parentPhoneNumberColumn" prefWidth="298.0" text="Phone Number" />
                                 </columns>
                             </TableView>
-                            <Label fx:id="parentDetailsText" prefWidth="980.0" style="-fx-font-size: 14px; -fx-font-style: italic;" wrapText="true" />
 
                         </VBox>
                     </HBox>
                 </content>
             </Tab>
-<Tab fx:id="BundlesTab" onSelectionChanged="#selectBundlesTab" text="              Bundles">
+<Tab fx:id="BundlesTab" text="              Bundles">
     <content>
         <!-- Main Content -->
         <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
@@ -224,33 +223,7 @@
                     <HBox alignment="TOP_RIGHT" spacing="5">
                         <children>
                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Current Bundle" />
-                              <Pane prefHeight="25.0" prefWidth="346.0">
-                                 <children>
-                                    <HBox layoutX="55.0" layoutY="-1.0" prefHeight="31.0" prefWidth="248.0" style="-fx-border-color: #D3D3D3;">
-                                        <children>
-                                            <Label style="-fx-font-weight: bold;" text="Grade:">
-                                                <HBox.margin>
-                                                    <Insets left="20.0" top="5.0" />
-                                                </HBox.margin>
-                                            </Label>
-                                            <Label style="-fx-font-weight: bold;" fx:id="gradeLabel"> <!-- Assign fx:id -->
-                                                <HBox.margin>
-                                                    <Insets left="3.0" top="5.0" />
-                                                </HBox.margin>
-                                            </Label>
-                                            <Label style="-fx-font-weight: bold;" text="Discount:">
-                                                <HBox.margin>
-                                                    <Insets left="70.0" top="5.0" />
-                                                </HBox.margin>
-                                            </Label>
-                                            <Label style="-fx-font-weight: bold;" fx:id="discountLabel"> <!-- Assign fx:id -->
-                                                <HBox.margin>
-                                                    <Insets left="2.0" top="5.0" />
-                                                </HBox.margin>
-                                            </Label>
-                                        </children>
-                                    </HBox>
-                                 </children></Pane>
+                              <Pane prefHeight="25.0" prefWidth="346.0" />
                             <Button fx:id="addItemsButton" onAction="#addItemsClicked" text="Add +" />
                             <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Edit">
                                 <graphic>
