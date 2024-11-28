@@ -653,7 +653,7 @@ public class OrderStepDefinitions {
 
     } else {
       if (o.getAuthorizationCode() == null) { // if no auth code, hardcode auth code to set status to paid
-        o.payForOrder("1", true);
+        o.payForOrder("9999", true);
       } else { // if auth code is provided
         o.payForOrder(o.getAuthorizationCode(), true);
       }

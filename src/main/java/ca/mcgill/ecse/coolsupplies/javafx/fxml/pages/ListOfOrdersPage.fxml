@@ -52,25 +52,15 @@
     </HBox>
 
                 <!-- Main Content -->
-    <HBox prefHeight="453.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
+    <HBox prefHeight="462.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
       <VBox fx:id="orderManagementMenuVBox" prefHeight="426.0" prefWidth="980.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
          <children>
             <HBox prefHeight="22.0" prefWidth="958.0">
                <children>
                   <Label prefHeight="25.0" prefWidth="80.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Orders" />
-                  <Pane prefHeight="25.0" prefWidth="821.0" />
-                  <Button fx:id="sortOrdersButton" onAction="#sortOrdersClicked" text="Sort">
-                     <graphic>
-                        <ImageView fitHeight="15" fitWidth="15">
-                           <image>
-                              <Image url="@../pictures/sort.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
                </children>
             </HBox>
-            <TableView fx:id="orderTableView" prefHeight="368.0" prefWidth="958.0">
+            <TableView fx:id="orderTableView" prefHeight="177.0" prefWidth="958.0">
               <columns>
                 <TableColumn fx:id="parentEmailColumn" prefWidth="175.0" text="Parent Email" />
                 <TableColumn fx:id="studentNameColumn" minWidth="7.5" prefWidth="175.0" text="Student Name" />
@@ -83,12 +73,41 @@
                   <TableColumn fx:id="totalPriceColumn" minWidth="7.5" prefWidth="75.0" text="Total Price" />
               </columns>
             </TableView>
+            <HBox prefHeight="22.0" prefWidth="958.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="110.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Order" />
+                  <Pane prefHeight="25.0" prefWidth="369.0" />
+                  <Label prefHeight="25.0" prefWidth="127.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles in Order" />
+               </children>
+            </HBox>
+            <HBox prefHeight="151.0" prefWidth="958.0">
+               <children>
+                  <TableView fx:id="orderItemsTableView" prefHeight="151.0" prefWidth="475.0">
+                     <columns>
+                        <TableColumn fx:id="itemQuantityColumn" prefWidth="60.0" text="Quantity" />
+                        <TableColumn fx:id="itemNameColumn" prefWidth="113.0" text="Item" />
+                        <TableColumn fx:id="itemGradeBundleColumn" prefWidth="100.0" text="Grade Bundle" />
+                        <TableColumn fx:id="itemPriceColumn" prefWidth="100.0" text="Price" />
+                        <TableColumn fx:id="itemDiscountColumn" prefWidth="100.0" text="Discount" />
+                     </columns>
+                  </TableView>
+                  <Pane prefHeight="151.0" prefWidth="8.0" />
+                  <TableView fx:id="orderBundlesTableView" prefHeight="151.0" prefWidth="475.0">
+                     <columns>
+                        <TableColumn fx:id="bundleQuantityColumn" prefWidth="60.0" text="Quantity" />
+                        <TableColumn fx:id="bundleNameColumn" prefWidth="138.0" text="Bundle Name" />
+                        <TableColumn fx:id="bundleGradeLevelColumn" prefWidth="137.0" text="Grade Level" />
+                        <TableColumn fx:id="bundleDiscountColumn" prefWidth="137.0" text="Discount" />
+                     </columns>
+                  </TableView>
+               </children>
+            </HBox>
          </children>
       </VBox>
     </HBox>
-   <HBox prefHeight="64.0" prefWidth="1000.0">
+   <HBox prefHeight="53.0" prefWidth="1000.0">
       <children>
-         <Pane minHeight="1.0" minWidth="10.0" prefHeight="62.0" prefWidth="950.0">
+         <Pane minHeight="1.0" minWidth="10.0" prefHeight="15.0" prefWidth="950.0">
             <children>
                <Button fx:id="returnHomeButton" contentDisplay="RIGHT" layoutY="2.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#returnHomeClicked" text="Return home">
                   <graphic>

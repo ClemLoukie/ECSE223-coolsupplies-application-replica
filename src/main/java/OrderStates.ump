@@ -374,14 +374,14 @@ private void doPickupOrder() {
 
 // Helper methods for guards
 
-// Validates if the penalty code is non-null and non-empty
+// Validates if the penalty code is non-null, non-empty, and at least 4 characters
 private Boolean isValidPenaltyCode(String code) {
-  return code != null && !code.equals("");
+  return code != null && !code.equals("") && code.length() >= 4;
 }
 
-// Validates if the authorization code is non-null and non-empty
+// Validates if the authorization code is non-null, non-empty, and at least 4 characters
 private Boolean isValidAuthCode(String code) {
-  return code != null && !code.equals("");
+  return code != null && !code.equals("") && code.length() >= 4;
 }
 
 // Checks if the specified student is a child of the parent associated with the order

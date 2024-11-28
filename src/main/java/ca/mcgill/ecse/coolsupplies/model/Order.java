@@ -902,20 +902,20 @@ public class Order
 
   /**
    * Helper methods for guards
-   * Validates if the penalty code is non-null and non-empty
+   * Validates if the penalty code is non-null, non-empty, and at least 4 characters
    */
   // line 379 "../../../../../OrderStates.ump"
    private Boolean isValidPenaltyCode(String code){
-    return code != null && !code.equals("");
+    return code != null && !code.equals("") && code.length() >= 4;
   }
 
 
   /**
-   * Validates if the authorization code is non-null and non-empty
+   * Validates if the authorization code is non-null, non-empty, and at least 4 characters
    */
   // line 384 "../../../../../OrderStates.ump"
    private Boolean isValidAuthCode(String code){
-    return code != null && !code.equals("");
+    return code != null && !code.equals("") && code.length() >= 4;
   }
 
 
