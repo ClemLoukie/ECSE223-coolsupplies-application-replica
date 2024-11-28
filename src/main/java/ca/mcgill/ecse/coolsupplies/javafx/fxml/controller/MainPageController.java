@@ -1799,16 +1799,34 @@ private void refreshBundleButtons() {
 
         // Proceed only if a valid parent email is provided
         if (parentEmailToDelete != null && !parentEmailToDelete.trim().isEmpty()) {
-            // Delete the parent by email
-            String result = CoolSuppliesFeatureSet1Controller.deleteParent(parentEmailToDelete.trim());
 
-            if (result.isEmpty()) {
-                ViewUtils.showSuccess("Parent(s) deleted successfully.");
-                // Refresh the parent table
-                updateParentsTable();
-            } else {
-                ViewUtils.showError(result);
+            // Delete the parent by email
+            if (!parentEmailToDelete.contains(",")) {
+                String result = CoolSuppliesFeatureSet1Controller.deleteParent(parentEmailToDelete.trim());
+                if (result.isEmpty()) {
+                    ViewUtils.showSuccess("Parent deleted successfully.");
+                    // Refresh the parent table
+                    updateParentsTable();
+                } else {
+                    ViewUtils.showError(result);
+                }
+            } else{
+                String[] emailsArray = parentEmailToDelete.split(",");
+                for (String email : emailsArray) {
+                    String trimmedEmail = email.trim();
+                    if (!trimmedEmail.isEmpty()) {
+                        String result = CoolSuppliesFeatureSet1Controller.deleteParent(trimmedEmail);
+
+                        if (result.isEmpty()) {
+                            ViewUtils.showSuccess("Parent " + trimmedEmail + " deleted successfully.");
+                            updateParentsTable();
+                        } else {
+                            ViewUtils.showError("Error deleting " + trimmedEmail + ": " + result);
+                        }
+                    }
+                }
             }
+
         } else {
             ViewUtils.showError("No parent email was provided or selected.");
         }
