@@ -6,6 +6,7 @@ import java.util.List;
 import ca.mcgill.ecse.coolsupplies.application.CoolSuppliesApplication;
 import ca.mcgill.ecse.coolsupplies.model.CoolSupplies;
 import ca.mcgill.ecse.coolsupplies.model.Grade;
+import ca.mcgill.ecse.coolsupplies.model.Parent;
 
 import ca.mcgill.ecse.coolsupplies.model.Student;
 import ca.mcgill.ecse.coolsupplies.persistence.CoolSuppliesPersistence;
@@ -108,6 +109,14 @@ public class CoolSuppliesFeatureSet2Controller {
       studentList.add(new TOStudent(student.getName(), student.getGrade().getLevel()));
     }
     return studentList;
+  }
+
+  public static String getParentName(String name){
+    Parent parent = findStudentByName(name).getParent();
+    if (parent == null)
+      return null;
+
+    return parent.getEmail();
   }
 
   // ____________________________________Helper Function____________________________________

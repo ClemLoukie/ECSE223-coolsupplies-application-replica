@@ -61,6 +61,8 @@ public class MainPageController {
   private TableColumn<StudentTableRow, CheckBox> selectColumn;
   @FXML
   private TableColumn<StudentTableRow, String> studentNameColumn;
+    @FXML
+    private TableColumn<StudentTableRow, String> studentParentColumn;
 
     @FXML
     private TableView<ParentTableRow> parentsTableView;
@@ -285,6 +287,7 @@ public class MainPageController {
         // Bind properties to the FXML-defined columns
         selectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
         studentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
+        studentParentColumn.setCellValueFactory(new PropertyValueFactory<>("studentParent"));
     }
 
     private void initializeBundlesTable() {
@@ -302,7 +305,7 @@ public class MainPageController {
                                                                                                                  // getGradeLevel()
                                                                                                                  // here
         .map(student -> {
-          return new StudentTableRow(new CheckBox(), student.getName());
+          return new StudentTableRow(new CheckBox(), student.getName(),CoolSuppliesFeatureSet2Controller.getParentName(student.getName()));
         }).toList();
 
         studentsTableView.setItems(FXCollections.observableArrayList(rows));
@@ -548,11 +551,14 @@ public class MainPageController {
     public static class StudentTableRow {
         private CheckBox selectCheckBox;
         private String studentName;
+        private String studentParent;
+
         private boolean isSelected;
 
-        public StudentTableRow(CheckBox selectCheckBox, String studentName) {
+        public StudentTableRow(CheckBox selectCheckBox, String studentName, String studentParent) {
             this.selectCheckBox = selectCheckBox;
             this.studentName = studentName;
+            this.studentParent = studentParent;
 
             // Add listener to checkbox to update selection when the checkbox is checked or unchecked
             selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
@@ -569,6 +575,9 @@ public class MainPageController {
 
         public String getStudentName() {
             return studentName;
+        }
+        public String getStudentParent() {
+            return studentParent;
         }
 
         public boolean isSelected() {
@@ -1922,7 +1931,16 @@ private void refreshBundleButtons() {
 
       dialog.setResultConverter(dialogButton -> {
         if (dialogButton == editButtonType) {
-          return new String[]{parentBox.getValue(), operationBox.getValue(), studentBox.getValue()};
+            String parent = parentBox.getValue();
+            String operation = operationBox.getValue();
+            String studentName = studentBox.getValue();
+
+            if (CoolSuppliesFeatureSet2Controller.getParentName(studentName) != null){
+                ViewUtils.showError("Student already has a parent");
+                return null;
+
+            }
+            return new String[]{parent,operation ,studentName};
         }
         return null;
       });
