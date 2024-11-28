@@ -516,6 +516,32 @@ public class CoolSuppliesFeatureOrderController {
     return "";
   }
 
+
+  public static List<TOOrderItems> viewOrderBundles(int orderNumber){
+    // Retrieve the specific order by number
+    Order order = Order.getWithNumber(orderNumber);
+    if (order == null) {
+      return null;
+    }
+
+    List<TOOrderItems> itemListFinal = new ArrayList<>();
+
+    // Process each item in the order
+    for (OrderItem orderItem : order.getOrderItems()) {
+      int quantityInitial = orderItem.getQuantity();
+      InventoryItem itemInv = orderItem.getItem();
+      String itemName = itemInv.getName();
+
+      if (itemInv instanceof GradeBundle) {
+        // Handle bundles by filtering items based on the order's PurchaseLeveL
+        TOOrderItems item = new TOOrderItems(Integer.toString(quantityInitial), itemName,((GradeBundle) itemInv).getGrade().getLevel(), "0", Integer.toString(((GradeBundle) itemInv).getDiscount()) );
+        itemListFinal.add(item);
+          }
+        }
+    return itemListFinal;
+
+  }
+
 //____________________________________Helper Functions____________________________________
 
   /**

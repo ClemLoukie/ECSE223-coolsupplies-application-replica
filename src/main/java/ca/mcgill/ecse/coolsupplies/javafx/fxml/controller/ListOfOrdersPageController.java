@@ -189,6 +189,13 @@ public class ListOfOrdersPageController {
   // Method to update the list of order bundles table
   private void updateListOfOrderBundles(int orderNumber) {
     // NOT IMPLEMENTED YET
+    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrderBundles(orderNumber);
+    List<OrderBundlesTableRow> rows = orderItems.stream().map(orderItem -> {
+      return new OrderBundlesTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
+              orderItem.getGradeBundleName(), orderItem.getDiscount());
+    }).toList();
+
+    orderBundlesTableView.setItems(FXCollections.observableArrayList(rows));
   }
 
   @FXML
