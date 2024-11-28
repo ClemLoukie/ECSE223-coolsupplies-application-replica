@@ -654,6 +654,8 @@ public class OrderPageController {
 
   @FXML
   public void payForOrderClicked(ActionEvent event) {
+    // Get the order from the currently selected order in the table
+    TOOrder order = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
     System.out.println("Pay for Order button clicked.");
 
     Dialog<Pair<String, String>> dialog = new Dialog<>();
@@ -665,6 +667,8 @@ public class OrderPageController {
 
     TextField orderNumberField = new TextField();
     orderNumberField.setPromptText("Order Number");
+    orderNumberField.setText(String.valueOf(order.getOrderNumber())); // Set the order number in the field
+    orderNumberField.setDisable(true);
     TextField authorizationCodeField = new TextField();
     authorizationCodeField.setPromptText("Authorization Code");
 
@@ -710,7 +714,8 @@ public class OrderPageController {
   @FXML
   public void payPenaltyForOrderClicked(ActionEvent event) {
     System.out.println("Pay Penalty for Order button clicked.");
-
+// Get the order from the currently selected order in the table
+    TOOrder order = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
     Dialog<String[]> dialog = new Dialog<>();
     dialog.setTitle("Pay Penalty for Order");
     dialog.setHeaderText("Enter the details to pay the penalty for an order.");
@@ -720,6 +725,8 @@ public class OrderPageController {
 
     TextField orderNumberField = new TextField();
     orderNumberField.setPromptText("Order Number");
+    orderNumberField.setText(String.valueOf(order.getOrderNumber())); // Set the order number in the field
+    orderNumberField.setDisable(true);
     TextField penaltyCodeField = new TextField();
     penaltyCodeField.setPromptText("Penalty Code");
     TextField authorizationCodeField = new TextField();
