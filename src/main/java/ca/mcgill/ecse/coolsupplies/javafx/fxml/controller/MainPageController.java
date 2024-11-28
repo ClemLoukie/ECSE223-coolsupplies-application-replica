@@ -1130,13 +1130,27 @@ public class MainPageController {
   private void refreshGradeButtons() {
     gridPane.getChildren().clear();
     List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
-
+        // Predefined colors for buttons
+      List<String> colors = List.of(
+              "#FFD700", // Gold
+              "#FF69B4", // HotPink
+              "#40E0D0", // Turquoise
+              "#6CBD78", // Green
+              "#FF4500", // OrangeRed
+              "#9370DB", // MediumPurple
+              "#FFA500", // Orange
+              "#1E90FF", // DodgerBlue
+              "#FF9092"  // Beach
+      );
     for (int i = 0; i < grades.size(); i++) {
       String gradeName = grades.get(i).getLevel();
+        // Assign a color from the list, cycling if there are more grades than colors
+        String color = colors.get(i % colors.size());
 
       Button gradeButton = new Button(gradeName);
-      gradeButton
-          .setStyle("-fx-background-color: #FFD700; -fx-text-fill: #000; -fx-font-size: 14px; -fx-font-weight: bold;");
+        gradeButton.setStyle(
+                String.format("-fx-background-color: %s; -fx-text-fill: #000; -fx-font-size: 14px; -fx-font-weight: bold;", color)
+        );
       gradeButton.setMinWidth(120);
       gradeButton.setMinHeight(50);
 
