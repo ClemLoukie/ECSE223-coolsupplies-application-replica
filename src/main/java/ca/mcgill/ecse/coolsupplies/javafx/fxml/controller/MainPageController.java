@@ -76,6 +76,8 @@ public class MainPageController {
     private TableColumn<ParentTableRow, Integer> parentPhoneNumberColumn;
     @FXML
     private TableColumn<ParentTableRow, String> parentNameOptionalColumn;
+    @FXML
+    private Label parentDetailsText;
 
     // @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ might want to remove the two next lines
     @FXML private TableView<ItemTableRow> itemsTableView;
@@ -1727,7 +1729,36 @@ private void refreshBundleButtons() {
                 }
             }
         });
+
+
+        parentsTableView.setRowFactory(tv -> {
+            TableRow<ParentTableRow> row = new TableRow<>();
+            row.setOnMouseEntered(event -> {
+                ParentTableRow parent = row.getItem();
+                if (parent != null) {
+                    List<TOStudent> studentsOfParent = CoolSuppliesFeatureSet6Controller.getStudentsOfParent(parent.getParentName());
+                    String studentNames = studentsOfParent.stream()
+                            .map(TOStudent::getName)
+                            .collect(Collectors.joining(", ")); // Join student names into a single string
+
+
+                    // Determine the details text
+                    String detailsText;
+                    if (studentNames.isEmpty()) {
+                        detailsText = String.format("No students associated with %s", parent.getParentName());
+                    } else {
+                        detailsText = String.format("Students associated with %s are: %s", parent.getParentName(), studentNames);
+                    }
+
+                    // Set the details text
+                    parentDetailsText.setText(detailsText);
+                }
+            });
+            row.setOnMouseExited(event -> parentDetailsText.setText("")); // Clear text when the mouse exits
+            return row;
+        });
     }
+
 
     public void updateParentsTable() {
         List<TOParent> parents = CoolSuppliesFeatureSet1Controller.getParents();
