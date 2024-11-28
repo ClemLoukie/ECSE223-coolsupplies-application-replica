@@ -534,6 +534,11 @@ public class OrderPageController {
     } else {
       cancelOrderButton.setDisable(true); // Disable button if order is not in a valid state
     }
+    if (order.getStatus().equals("Started")){
+      updateStudentAndPurchaseLevelButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
+    } else {
+      updateStudentAndPurchaseLevelButton.setDisable(true); // Disable button if order is not in a valid state
+    }
 
     // Disable horizontal scroll bar in table
     ScrollBar horizontalScrollBar = (ScrollBar) viewOrderTableView.lookup(".scroll-bar:horizontal");
