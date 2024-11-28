@@ -224,7 +224,33 @@
                     <HBox alignment="TOP_RIGHT" spacing="5">
                         <children>
                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Current Bundle" />
-                              <Pane prefHeight="25.0" prefWidth="346.0" />
+                              <Pane prefHeight="25.0" prefWidth="346.0">
+                                 <children>
+                                    <HBox layoutX="55.0" layoutY="-1.0" prefHeight="31.0" prefWidth="248.0" style="-fx-border-color: #D3D3D3;">
+                                        <children>
+                                            <Label style="-fx-font-weight: bold;" text="Grade:">
+                                                <HBox.margin>
+                                                    <Insets left="20.0" top="5.0" />
+                                                </HBox.margin>
+                                            </Label>
+                                            <Label style="-fx-font-weight: bold;" fx:id="gradeLabel"> <!-- Assign fx:id -->
+                                                <HBox.margin>
+                                                    <Insets left="3.0" top="5.0" />
+                                                </HBox.margin>
+                                            </Label>
+                                            <Label style="-fx-font-weight: bold;" text="Discount:">
+                                                <HBox.margin>
+                                                    <Insets left="70.0" top="5.0" />
+                                                </HBox.margin>
+                                            </Label>
+                                            <Label style="-fx-font-weight: bold;" fx:id="discountLabel"> <!-- Assign fx:id -->
+                                                <HBox.margin>
+                                                    <Insets left="2.0" top="5.0" />
+                                                </HBox.margin>
+                                            </Label>
+                                        </children>
+                                    </HBox>
+                                 </children></Pane>
                             <Button fx:id="addItemsButton" onAction="#addItemsClicked" text="Add +" />
                             <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Edit">
                                 <graphic>

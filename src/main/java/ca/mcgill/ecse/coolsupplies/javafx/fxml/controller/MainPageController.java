@@ -106,8 +106,15 @@ public class MainPageController {
   @FXML
   private ToggleButton grade8StudentsButton;
 
+    @FXML
+    private Label gradeLabel;
 
-  @FXML // fx:id="GridPane"
+    @FXML
+    private Label discountLabel;
+
+
+
+    @FXML // fx:id="GridPane"
   private GridPane gridPane; // Value injected by FXMLLoader
 
   @FXML // fx:id="AllItemsTab"
@@ -264,11 +271,42 @@ public class MainPageController {
           if (response.isEmpty()) {
               ViewUtils.showSuccess("Bundle updated successfully.");
               refreshBundleButtons(); // Refresh the bundles list dynamically
+              // Update `selectedBundle` reference and labels explicitly
+              selectedBundle = newName; // Update the `selectedBundle` name to the new name
+              gradeLabel.setText(newGradeLevel);
+              discountLabel.setText(String.format("%d%%", newDiscount)); // Format as percentage
+
+              // Explicitly refresh the bundle data
+              refreshBundleData(newName); // Updates data tied to the new bundle
+
           } else {
               ViewUtils.showError("Failed to update bundle: " + response);
           }
       });
-  }
+
+
+
+    }
+    private void refreshBundleData(String bundleName) {
+        if (bundleName == null || bundleName.isEmpty()) {
+            gradeLabel.setText("");
+            discountLabel.setText("");
+            return;
+        }
+
+        // Retrieve the updated bundle details using the bundle name
+        TOGradeBundle updatedBundle = CoolSuppliesFeatureSet4Controller.getBundles().stream()
+                .filter(bundle -> bundle.getName().equals(bundleName))
+                .findFirst()
+                .orElse(null);
+
+        // Update grade and discount labels if the bundle is found
+        if (updatedBundle != null) {
+            gradeLabel.setText(updatedBundle.getGradeLevel());
+            discountLabel.setText(String.format("%d%%", updatedBundle.getDiscount()));
+        }
+    }
+
     @FXML
     public void initialize() {
         initializeStudentsTable();
@@ -328,9 +366,28 @@ public class MainPageController {
         .toList();
 
     itemsTableView.setItems(FXCollections.observableArrayList(rows));
+      // Retrieve the selected bundle details
+      List<TOGradeBundle> bundles = CoolSuppliesFeatureSet4Controller.getBundles();
+      TOGradeBundle selectedBundle = bundles.stream()
+              .filter(bundle -> bundle.getName().equals(bundleName))
+              .findFirst()
+              .orElse(null);
+
+      if (selectedBundle != null) {
+          // Update the labels for grade and discount
+          gradeLabel.setText(selectedBundle.getGradeLevel());
+          discountLabel.setText(String.format("%d%%", selectedBundle.getDiscount())); // Format as percentage
+      } else {
+          // Clear labels if the bundle is not found
+          gradeLabel.setText("");
+          discountLabel.setText("");
+      }
   }
 
   private void updateItemsTable() {
+      // Clear grade and discount labels as this method shows all bundles
+      gradeLabel.setText("");
+      discountLabel.setText("");
       List<String> allBundles = CoolSuppliesFeatureSet4Controller.getBundles().stream().map(b -> b.getName()).toList();
       List<TOBundleItem> allBundleItems = new ArrayList<>();
 
@@ -343,6 +400,7 @@ public class MainPageController {
             .toList();
 
     itemsTableView.setItems(FXCollections.observableArrayList(rows));
+
   }
 
 
@@ -1137,6 +1195,7 @@ private void refreshBundleButtons() {
         bundleButton.setToggleGroup(bundleToggleGroup);
         bundlesVBox.getChildren().add(bundleButton); // Add to UI
     }
+
 }
 
 
@@ -1237,6 +1296,7 @@ private void refreshBundleButtons() {
             if (response.isEmpty()) {
                 ViewUtils.showSuccess("Bundle updated successfully.");
                 refreshBundleButtons(); // Refresh the bundle UI
+
             } else {
                 ViewUtils.showError(response);
             }
