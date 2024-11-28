@@ -182,13 +182,13 @@
         <!-- Main Content -->
         <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
             <!-- Left Section: Bundles -->
-            <VBox prefHeight="436.0" prefWidth="370.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray;">
+            <VBox prefHeight="436.0" prefWidth="333.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray;">
                 <children>
                       <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles" />
-                    <HBox spacing="10">
+                    <HBox prefHeight="25.0" prefWidth="199.0" spacing="10">
                         <children>
                             <Button fx:id="addBundlesButton" mnemonicParsing="false" onAction="#addNewBundle" text="Add +" />
-                              <Button fx:id="editBundleButton" onAction="#editBundles" text="Update">
+                              <Button fx:id="editBundleButton" onAction="#editBundles" text="Edit">
                                  <graphic>
                                     <ImageView fitHeight="15" fitWidth="15">
                                        <image>
@@ -221,9 +221,9 @@
                     <HBox alignment="TOP_RIGHT" spacing="5">
                         <children>
                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Current Bundle" />
-                              <Pane prefHeight="25.0" prefWidth="305.0" />
+                              <Pane prefHeight="25.0" prefWidth="346.0" />
                             <Button fx:id="addItemsButton" onAction="#addItemsClicked" text="Add +" />
-                            <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Update">
+                            <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Edit">
                                 <graphic>
                                     <ImageView fitHeight="15" fitWidth="15">
                                         <image>
@@ -247,11 +247,11 @@
                         <columns>
                               <TableColumn fx:id="itemSelectColumn" prefWidth="60.0" text="Select" />
                             <!-- Name Column -->
-                            <TableColumn fx:id="itemNameColumn" prefWidth="230.0" text="Name" />
+                            <TableColumn fx:id="itemNameColumn" prefWidth="229.0" text="Name" />
                             <!-- Quantity Column -->
-                            <TableColumn fx:id="itemQuantityColumn" prefWidth="204.0" text="Quantity" />
+                            <TableColumn fx:id="itemQuantityColumn" prefWidth="214.0" text="Quantity" />
                             <!-- Importance Column -->
-                            <TableColumn fx:id="itemImportanceColumn" prefWidth="204.0" text="Importance" />
+                            <TableColumn fx:id="itemImportanceColumn" prefWidth="214.0" text="Importance" />
                         </columns>
                     </TableView>
                 </children>
