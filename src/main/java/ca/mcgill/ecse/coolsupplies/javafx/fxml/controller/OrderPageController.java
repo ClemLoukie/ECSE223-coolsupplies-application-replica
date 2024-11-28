@@ -133,6 +133,22 @@ public class OrderPageController {
   @FXML
   private TableView<viewOrderItemsTableRow> viewOrderItemsTableView;
 
+
+  @FXML // fx:id="bundleDiscountColumn"
+  private TableColumn<OrderBundlesTableRow, String> bundleDiscountColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="bundleGradeLevelColumn"
+  private TableColumn<OrderBundlesTableRow, String> bundleGradeLevelColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="bundleNameColumn"
+  private TableColumn<OrderBundlesTableRow, String> bundleNameColumn; // Value injected by FXMLLoader
+
+  @FXML // fx:id="bundleQuantityColumn"
+  private TableColumn<OrderBundlesTableRow, Integer> bundleQuantityColumn; // Value injected by FXMLLoader
+  @FXML // fx:id="orderBundlesTableView"
+  private TableView<OrderBundlesTableRow> viewOrderBundlesTableView; // Value injected by FXMLLoader
+
+
   // Update student and purchase level view
   @FXML
   private VBox updateStudentAndPurchaseLevelVBox;
@@ -210,6 +226,7 @@ public class OrderPageController {
     initializeOrderTable();
     initializeViewOrderItemsTable();
     initializeOrderItemsTable();
+    initializeListOfOrderBundles();
   }
 
   // Shared between views
@@ -339,6 +356,7 @@ public class OrderPageController {
 
     updateOrderTable();
     updateListOfOrderItemsView();
+    updateListOfOrderBundles(orderSelected.getOrderNumber());
 
     switchView(viewOrderVBox);
   }
@@ -798,6 +816,7 @@ public class OrderPageController {
     updateOrderButtons();
     updateOrderTable();
     updateListOfOrderItemsView();
+    updateListOfOrderBundles(orderSelected.getOrderNumber());
   }
 
   // Edit order items view
@@ -890,6 +909,7 @@ public class OrderPageController {
         ViewUtils.showSuccess(
             "Item or Bundle " + name + " added successfully to order " + orderSelected.getOrderNumber() + ".");
         updateListOfOrderItems();
+        updateListOfOrderBundles(orderSelected.getOrderNumber());
       } else {
         ViewUtils.showError(response);
       }
@@ -1053,12 +1073,14 @@ public class OrderPageController {
     switchView(viewOrderVBox);
     updateOrderTable();
     updateListOfOrderItemsView();
+    updateListOfOrderBundles(orderSelected.getOrderNumber());
   }
 
   private void handleSaveOrderItems() {
     switchView(viewOrderVBox);
     updateOrderTable();
     updateListOfOrderItemsView();
+    updateListOfOrderBundles(orderSelected.getOrderNumber());
   }
 
   private void switchToItemEditor() {
@@ -1169,6 +1191,55 @@ public class OrderPageController {
       return discount;
     }
 
+  }
+
+  public static class OrderBundlesTableRow {
+    private int quantity;
+    private String bundleName;
+    private String gradeLevel;
+    private String discount;
+
+    public OrderBundlesTableRow(int quantity, String bundleName, String gradeLevel, String discount) {
+      this.quantity = quantity;
+      this.bundleName = bundleName;
+      this.gradeLevel = gradeLevel;
+      this.discount = discount;
+    }
+
+    public int getQuantity() {
+      return quantity;
+    }
+
+    public String getBundleName() {
+      return bundleName;
+    }
+
+    public String getGradeLevel() {
+      return gradeLevel;
+    }
+
+    public String getDiscount() {
+      return discount;
+    }
+  }
+
+  private void initializeListOfOrderBundles() {
+    // Bind properties to the FXML-defined columns
+    bundleQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+    bundleNameColumn.setCellValueFactory(new PropertyValueFactory<>("bundleName"));
+    bundleGradeLevelColumn.setCellValueFactory(new PropertyValueFactory<>("gradeLevel"));
+    bundleDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
+  }
+
+  private void updateListOfOrderBundles(int orderNumber) {
+    // NOT IMPLEMENTED YET
+    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrderBundles(orderNumber);
+    List<OrderBundlesTableRow> rows = orderItems.stream().map(orderItem -> {
+      return new OrderBundlesTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
+              orderItem.getGradeBundleName(), orderItem.getDiscount());
+    }).toList();
+
+    viewOrderBundlesTableView.setItems(FXCollections.observableArrayList(rows));
   }
 
 }

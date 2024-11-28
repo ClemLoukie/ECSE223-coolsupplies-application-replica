@@ -136,7 +136,7 @@
       
       
                           <!-- Right Section: Students -->
-              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
+              <VBox fx:id="newOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
                   <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="New Order" />
                <VBox prefHeight="317.0" prefWidth="753.0">
                   <children>
@@ -198,67 +198,57 @@
                </HBox>
       
               </VBox>
-            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;" visible="false">
+            <VBox fx:id="viewOrderVBox" prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                <children>
-                  <Label prefHeight="25.0" prefWidth="106.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="View Order" />
-                  <VBox prefHeight="250.0" prefWidth="753.0">
-                     <padding>
-                        <Insets top="15.0" />
-                     </padding>
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
+                  <VBox prefHeight="426.0" prefWidth="980.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                      <children>
-                        <TableView fx:id="viewOrderTableView" editable="true" fixedCellSize="0.0" prefHeight="50.0" prefWidth="753.0" scaleZ="0.0" snapToPixel="false">
+                        <HBox prefHeight="22.0" prefWidth="958.0">
+                           <children>
+                              <Label prefHeight="20.0" prefWidth="130.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="View Order" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="viewOrderTableView" prefHeight="177.0" prefWidth="958.0">
                            <columns>
-               				  <TableColumn fx:id="viewParentEmailColumn" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" resizable="false" text="Parent Email" />
-                              <TableColumn fx:id="viewStudentNameColumn" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" resizable="false" text="Student Name" />
-                              <TableColumn fx:id="viewStatusColumn" maxWidth="75.0" minWidth="75.0" prefWidth="75.0" resizable="false" text="Status" />
-                              <TableColumn fx:id="viewNumberColumn" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" resizable="false" text="Number" />
-                              <TableColumn fx:id="viewDateColumn" maxWidth="75.0" minWidth="75.0" prefWidth="75.0" resizable="false" text="Date" />
-                              <TableColumn fx:id="viewLevelColumn" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" resizable="false" text="Level" />
-                              <TableColumn fx:id="viewAuthCodeColumn" maxWidth="75.0" minWidth="75.0" prefWidth="75.0" resizable="false" text="Auth Code" />
-                              <TableColumn fx:id="viewPenaltyCodeColumn" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" resizable="false" text="Penalty Code" />
-                              <TableColumn fx:id="viewTotalPriceColumn" minWidth="7.5" prefWidth="75.0" resizable="false" text="Total Price" />
+                              <TableColumn fx:id="viewParentEmailColumn" prefWidth="175.0" text="Parent Email" />
+                              <TableColumn fx:id="viewStudentNameColumn" minWidth="7.5" prefWidth="175.0" text="Student Name" />
+                              <TableColumn fx:id="viewStatusColumn" minWidth="7.5" prefWidth="75.0" text="Status" />
+                              <TableColumn fx:id="viewNumberColumn" minWidth="7.5" prefWidth="75.0" text="Number" />
+                              <TableColumn fx:id="viewDateColumn" minWidth="7.5" prefWidth="90.0" text="Date" />
+                              <TableColumn fx:id="viewLevelColumn" minWidth="7.5" prefWidth="90.0" text="Level" />
+                              <TableColumn fx:id="viewAuthCodeColumn" minWidth="7.5" prefWidth="100.0" text="Auth Code" />
+                              <TableColumn fx:id="viewPenaltyCodeColumn" minWidth="7.5" prefWidth="100.0" text="Penalty Code" />
+                              <TableColumn fx:id="viewTotalPriceColumn" minWidth="7.5" prefWidth="75.0" text="Total Price" />
                            </columns>
-                           <rotationAxis>
-                              <Point3D />
-                           </rotationAxis>
-                           <opaqueInsets>
-                              <Insets />
-                           </opaqueInsets>
-                           <cursor>
-                              <Cursor fx:constant="DEFAULT" />
-                           </cursor>
-                           <VBox.margin>
-                              <Insets />
-                           </VBox.margin>
-                           <columnResizePolicy>
-                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                           </columnResizePolicy>
                         </TableView>
-                        <TableView fx:id="viewOrderItemsTableView" editable="true" fixedCellSize="0.0" prefHeight="175.0" prefWidth="753.0" snapToPixel="false">
-                           <columns>
-                              <TableColumn fx:id="itemQuantityColumn" maxWidth="500.0" prefWidth="175.0" resizable="false" text="Quantity" />
-                              <TableColumn fx:id="orderItemColumn" maxWidth="100.0" minWidth="7.5" prefWidth="175.0" resizable="false" text="Item" />
-                              <TableColumn fx:id="orderGradeBundleColumn" minWidth="7.5" prefWidth="150.0" resizable="false" text="Grade Bundle" />
-                              <TableColumn fx:id="itemPriceColumn" maxWidth="195.0" minWidth="100.0" prefWidth="195.0" resizable="false" text="Price" />
-                              <TableColumn fx:id="itemDiscountColumn" maxWidth="130.0" minWidth="100.0" prefWidth="130.0" resizable="false" text="Discount" />
-
-                           </columns>
-                           <opaqueInsets>
-                              <Insets />
-                           </opaqueInsets>
-                           <cursor>
-                              <Cursor fx:constant="DEFAULT" />
-                           </cursor>
-                           <columnResizePolicy>
-                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                           </columnResizePolicy>
-                           <VBox.margin>
-                              <Insets top="10.0" />
-                           </VBox.margin>
-                        </TableView>
+                        <HBox prefHeight="22.0" prefWidth="958.0">
+                           <children>
+                              <Label prefHeight="25.0" prefWidth="110.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Order" />
+                              <Pane prefHeight="25.0" prefWidth="369.0" />
+                              <Label prefHeight="25.0" prefWidth="127.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles in Order" />
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="151.0" prefWidth="958.0">
+                           <children>
+                              <TableView fx:id="viewOrderItemsTableView" prefHeight="151.0" prefWidth="475.0">
+                                 <columns>
+                                    <TableColumn fx:id="itemQuantityColumn" prefWidth="60.0" text="Quantity" />
+                                    <TableColumn fx:id="orderItemColumn" prefWidth="113.0" text="Item" />
+                                    <TableColumn fx:id="orderGradeBundleColumn" prefWidth="100.0" text="Grade Bundle" />
+                                    <TableColumn fx:id="itemPriceColumn" prefWidth="100.0" text="Price" />
+                                    <TableColumn fx:id="itemDiscountColumn" prefWidth="100.0" text="Discount" />
+                                 </columns>
+                              </TableView>
+                              <Pane prefHeight="151.0" prefWidth="8.0" />
+                              <TableView fx:id="viewOrderBundlesTableView" prefHeight="151.0" prefWidth="475.0">
+                                 <columns>
+                                    <TableColumn fx:id="bundleQuantityColumn" prefWidth="60.0" text="Quantity" />
+                                    <TableColumn fx:id="bundleNameColumn" prefWidth="138.0" text="Bundle Name" />
+                                    <TableColumn fx:id="bundleGradeLevelColumn" prefWidth="137.0" text="Grade Level" />
+                                    <TableColumn fx:id="bundleDiscountColumn" prefWidth="137.0" text="Discount" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </HBox>
                      </children>
                   </VBox>
                   <HBox prefHeight="39.0" prefWidth="753.0">
