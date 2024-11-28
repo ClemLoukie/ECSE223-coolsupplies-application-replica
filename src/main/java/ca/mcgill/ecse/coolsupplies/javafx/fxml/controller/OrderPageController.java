@@ -362,7 +362,9 @@ public class OrderPageController {
   }
 
   private void validateStudentAndPurchaseLevelInput() {
-    boolean inputInvalid = purchaseLevelBox.getSelectionModel().getSelectedItem().isBlank()
+    boolean inputInvalid = purchaseLevelBox.getSelectionModel().getSelectedItem() == null
+        || purchaseLevelBox.getSelectionModel().getSelectedItem().isBlank()
+        || studentBox.getSelectionModel().getSelectedItem() == null
         || studentBox.getSelectionModel().getSelectedItem().isBlank();
     saveNewOrderButton.setDisable(inputInvalid);
   }
