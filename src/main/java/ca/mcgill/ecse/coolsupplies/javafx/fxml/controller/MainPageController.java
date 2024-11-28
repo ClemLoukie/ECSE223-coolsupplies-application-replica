@@ -374,6 +374,22 @@ public class MainPageController {
 
             dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
             studentNameToDelete = dialog.showAndWait().orElse(null);
+
+            if (studentNameToDelete != null && !studentNameToDelete.trim().isEmpty()) {
+                // Delete the students by name
+                String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete.trim());
+
+                if (result.isEmpty()) {
+                    ViewUtils.showSuccess("Student(s) deleted successfully.");
+                    // Refresh the table for the specific grade level
+                    updateStudentsTable(selectedGradeLevel);
+                } else {
+                    ViewUtils.showError(result);
+                }
+            } else {
+                ViewUtils.showError("No student name was provided or selected.");
+            }
+
         } else {
             // Otherwise, gather student names from the selected rows
             StringBuilder names = new StringBuilder();
@@ -381,22 +397,21 @@ public class MainPageController {
                 names.append(selectedRow.getStudentName()).append(", ");
             }
             studentNameToDelete = names.length() > 0 ? names.substring(0, names.length() - 2) : null;
-        }
 
-        // Proceed only if a valid student name(s) is provided
-        if (studentNameToDelete != null && !studentNameToDelete.trim().isEmpty()) {
-            // Delete the students by name
-            String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete.trim());
+            String[] emailsArray = studentNameToDelete.split(",");
+            for (String email : emailsArray) {
+                String trimmedEmail = email.trim();
+                if (!trimmedEmail.isEmpty()) {
+                    String result = CoolSuppliesFeatureSet2Controller.deleteStudent(trimmedEmail);
 
-            if (result.isEmpty()) {
-                ViewUtils.showSuccess("Student(s) deleted successfully.");
-                // Refresh the table for the specific grade level
-                updateStudentsTable(selectedGradeLevel);
-            } else {
-                ViewUtils.showError(result);
+                    if (result.isEmpty()) {
+                        ViewUtils.showSuccess("Student " + trimmedEmail + " deleted successfully.");
+                        updateStudentsTable(selectedGradeLevel);
+                    } else {
+                        ViewUtils.showError("Error deleting " + trimmedEmail + ": " + result);
+                    }
+                }
             }
-        } else {
-            ViewUtils.showError("No student name was provided or selected.");
         }
     }
 
