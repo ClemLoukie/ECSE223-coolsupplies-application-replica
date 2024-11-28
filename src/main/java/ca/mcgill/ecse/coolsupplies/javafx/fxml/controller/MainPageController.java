@@ -282,6 +282,7 @@ public class MainPageController {
           } else {
               ViewUtils.showError("Failed to update bundle: " + response);
           }
+          updateItemsTable(selectedBundle);
       });
 
 
@@ -552,7 +553,7 @@ public class MainPageController {
 
         // Refresh the table after deletion
         updateItemsTable(selectedBundle);
-        
+
 
       }
     }
@@ -1502,6 +1503,8 @@ private void refreshBundleButtons() {
         } else {
             ViewUtils.showError(response);
         }
+        updateItemsTable();
+
     }
 
     //------------ AllItems tab methods --------
