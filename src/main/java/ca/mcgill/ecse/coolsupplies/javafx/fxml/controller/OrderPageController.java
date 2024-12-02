@@ -25,7 +25,6 @@ import java.sql.Date;
 import java.time.LocalDate;
 import java.text.SimpleDateFormat;
 
-
 import java.util.List;
 import java.util.ArrayList;
 
@@ -38,6 +37,7 @@ public class OrderPageController {
   private Button ordersButton;
   @FXML
   private Button returnHomeButton;
+
   // Persistent sidebar
   @FXML
   private ChoiceBox<String> parentBox;
@@ -79,75 +79,55 @@ public class OrderPageController {
   private Button payForOrderButton;
   @FXML
   private Button payPenaltyForOrderButton;
-
-
   @FXML
   private Button updateStudentAndPurchaseLevelButton;
   @FXML
   private Button editOrderItemsButton;
-  @FXML // fx:id="viewAuthCodeColumn"
-  private TableColumn<OrderTableRow, String> viewAuthCodeColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewDateColumn"
-  private TableColumn<OrderTableRow, String> viewDateColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewLevelColumn"
-  private TableColumn<OrderTableRow, String> viewLevelColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewNumberColumn"
-  private TableColumn<OrderTableRow, Integer> viewNumberColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewOrderTableView"
-  private TableView<OrderTableRow> viewOrderTableView; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewParentEmailColumn"
-  private TableColumn<OrderTableRow, String> viewParentEmailColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewPenaltyCodeColumn"
-  private TableColumn<OrderTableRow, String> viewPenaltyCodeColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewStatusColumn"
-  private TableColumn<OrderTableRow, String> viewStatusColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewStudentNameColumn"
-  private TableColumn<OrderTableRow, String> viewStudentNameColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="viewTotalPriceColumn"
-  private TableColumn<OrderTableRow, Double> viewTotalPriceColumn; // Value injected by FXMLLoader
 
   @FXML
-  private TableColumn<viewOrderItemsTableRow, String> orderGradeBundleColumn;
+  private TableView<OrderTableRow> viewOrderTableView;
+  @FXML
+  private TableColumn<OrderTableRow, String> viewParentEmailColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> viewStudentNameColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> viewStatusColumn;
+  @FXML
+  private TableColumn<OrderTableRow, Integer> viewNumberColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> viewDateColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> viewLevelColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> viewAuthCodeColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> viewPenaltyCodeColumn;
+  @FXML
+  private TableColumn<OrderTableRow, Double> viewTotalPriceColumn;
 
+  @FXML
+  private TableView<viewOrderItemsTableRow> viewOrderItemsTableView;
+  @FXML
+  private TableColumn<viewOrderItemsTableRow, Integer> itemQuantityColumn;
   @FXML
   private TableColumn<viewOrderItemsTableRow, String> orderItemColumn;
-
+  @FXML
+  private TableColumn<viewOrderItemsTableRow, String> orderGradeBundleColumn;
+  @FXML
+  private TableColumn<viewOrderItemsTableRow, Double> itemPriceColumn;
   @FXML
   private TableColumn<viewOrderItemsTableRow, Double> itemDiscountColumn;
 
   @FXML
-  private TableColumn<viewOrderItemsTableRow, Double> itemPriceColumn;
-
+  private TableView<OrderBundlesTableRow> viewOrderBundlesTableView;
   @FXML
-  private TableColumn<viewOrderItemsTableRow, Integer> itemQuantityColumn;
-
+  private TableColumn<OrderBundlesTableRow, Integer> bundleQuantityColumn;
   @FXML
-  private TableView<viewOrderItemsTableRow> viewOrderItemsTableView;
-
-
-  @FXML // fx:id="bundleDiscountColumn"
-  private TableColumn<OrderBundlesTableRow, String> bundleDiscountColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="bundleGradeLevelColumn"
-  private TableColumn<OrderBundlesTableRow, String> bundleGradeLevelColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="bundleNameColumn"
-  private TableColumn<OrderBundlesTableRow, String> bundleNameColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="bundleQuantityColumn"
-  private TableColumn<OrderBundlesTableRow, Integer> bundleQuantityColumn; // Value injected by FXMLLoader
-  @FXML // fx:id="orderBundlesTableView"
-  private TableView<OrderBundlesTableRow> viewOrderBundlesTableView; // Value injected by FXMLLoader
-
+  private TableColumn<OrderBundlesTableRow, String> bundleNameColumn;
+  @FXML
+  private TableColumn<OrderBundlesTableRow, String> bundleGradeLevelColumn;
+  @FXML
+  private TableColumn<OrderBundlesTableRow, String> bundleDiscountColumn;
 
   // Update student and purchase level view
   @FXML
@@ -172,37 +152,28 @@ public class OrderPageController {
   private VBox editOrderItemsVBox;
 
   @FXML
+  private Button addItemToOrderButton;
+  @FXML
+  private Button editItemInOrderButton;
+  @FXML
+  private Button deleteItemFromOrderButton;
+  @FXML
   private Button saveOrderItemsButton;
 
-  @FXML // fx:id="addItemToOrderButton"
-  private Button addItemToOrderButton; // Value injected by FXMLLoader
-
-  @FXML // fx:id="editItemInOrderButton"
-  private Button editItemInOrderButton; // Value injected by FXMLLoader
-
-  @FXML // fx:id="deleteItemFromOrderButton"
-  private Button deleteItemFromOrderButton; // Value injected by FXMLLoader
-
-  @FXML // fx:id="orderItemsTableView"
-  private TableView<OrderItemsTableRow> orderItemsTableView; // Value injected by FXMLLoader
-
-  @FXML // fx:id="selectColumn"
-  private TableColumn<OrderItemsTableRow, CheckBox> selectColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="quantityColumn"
-  private TableColumn<OrderItemsTableRow, Integer> quantityColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="itemColumn"
-  private TableColumn<OrderItemsTableRow, String> itemColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="gradeBundleColumn"
-  private TableColumn<OrderItemsTableRow, String> gradeBundleColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="priceColumn"
-  private TableColumn<OrderItemsTableRow, Double> priceColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="discountColumn"
-  private TableColumn<OrderItemsTableRow, Double> discountColumn; // Value injected by FXMLLoader
+  @FXML
+  private TableView<OrderItemsTableRow> orderItemsTableView;
+  @FXML
+  private TableColumn<OrderItemsTableRow, CheckBox> selectColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, Integer> quantityColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, String> itemColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, String> gradeBundleColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, Double> priceColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, Double> discountColumn;
 
   private VBox currentView;
   private TOParent parentSelected;
@@ -444,14 +415,14 @@ public class OrderPageController {
       SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
       java.util.Date utilDate = dateFormat.parse(newOrderDateField.getText());
       result = CoolSuppliesFeatureSet6Controller.startOrder(Integer.parseInt(newOrderNumberField.getText()),
-              new Date(utilDate.getTime()), purchaseLevelBox.getSelectionModel().getSelectedItem(),
+          new Date(utilDate.getTime()), purchaseLevelBox.getSelectionModel().getSelectedItem(),
           parentSelected.getEmail(), studentBox.getSelectionModel().getSelectedItem());
     } catch (NumberFormatException e) {
       result = "Invalid order number";
     } catch (ParseException e) {
       result = "Invalid Date";
     }
-      if (result.isEmpty()) {
+    if (result.isEmpty()) {
       updateOrderButtons();
       switchView(orderManagementMenuVBox);
       orderSelected = null;
@@ -484,15 +455,12 @@ public class OrderPageController {
     itemDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
   }
 
-  private void updateListOfOrderItemsView() {
-    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber())
-        .getOrderItems();
-    List<viewOrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
-      return new viewOrderItemsTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
-          orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()), orderItem.getDiscount());
-    }).toList();
-
-    viewOrderItemsTableView.setItems(FXCollections.observableArrayList(rows));
+  private void initializeListOfOrderBundles() {
+    // Bind properties to the FXML-defined columns
+    bundleQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+    bundleNameColumn.setCellValueFactory(new PropertyValueFactory<>("bundleName"));
+    bundleGradeLevelColumn.setCellValueFactory(new PropertyValueFactory<>("gradeLevel"));
+    bundleDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
   }
 
   private void updateOrderTable() {
@@ -509,22 +477,22 @@ public class OrderPageController {
     // Add the new order to the table
     viewOrderTableView.setItems(FXCollections.observableArrayList(orderRow));
 
-    if (order.getStatus().equals("Prepared")){
+    if (order.getStatus().equals("Prepared")) {
       pickUpOrderButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
     } else {
       pickUpOrderButton.setDisable(true); // Disable button if order is not in a valid state
     }
-    if (order.getStatus().equals("Penalized")){
+    if (order.getStatus().equals("Penalized")) {
       payPenaltyForOrderButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
     } else {
       payPenaltyForOrderButton.setDisable(true); // Disable button if order is not in a valid state
     }
-    if (order.getStatus().equals("Started")){
+    if (order.getStatus().equals("Started")) {
       payForOrderButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
     } else {
       payForOrderButton.setDisable(true); // Disable button if order is not in a valid state
     }
-    if (order.getStatus().equals("Started")){
+    if (order.getStatus().equals("Started")) {
       editOrderItemsButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
     } else {
       editOrderItemsButton.setDisable(true); // Disable button if order is not in a valid state
@@ -534,7 +502,7 @@ public class OrderPageController {
     } else {
       cancelOrderButton.setDisable(true); // Disable button if order is not in a valid state
     }
-    if (order.getStatus().equals("Started")){
+    if (order.getStatus().equals("Started")) {
       updateStudentAndPurchaseLevelButton.setDisable(false); // Enable button if Paid and No Penalty or Penalty Paid
     } else {
       updateStudentAndPurchaseLevelButton.setDisable(true); // Disable button if order is not in a valid state
@@ -545,6 +513,27 @@ public class OrderPageController {
     horizontalScrollBar.setMinWidth(0);
     horizontalScrollBar.setPrefWidth(0);
     horizontalScrollBar.setMaxWidth(0);
+  }
+
+  private void updateListOfOrderItemsView() {
+    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber())
+        .getOrderItems();
+    List<viewOrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
+      return new viewOrderItemsTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
+          orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()), orderItem.getDiscount());
+    }).toList();
+
+    viewOrderItemsTableView.setItems(FXCollections.observableArrayList(rows));
+  }
+
+  private void updateListOfOrderBundles(int orderNumber) {
+    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrderBundles(orderNumber);
+    List<OrderBundlesTableRow> rows = orderItems.stream().map(orderItem -> {
+      return new OrderBundlesTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
+          orderItem.getGradeBundleName(), orderItem.getDiscount());
+    }).toList();
+
+    viewOrderBundlesTableView.setItems(FXCollections.observableArrayList(rows));
   }
 
   // Inner class representing a row in the orders table
@@ -609,13 +598,80 @@ public class OrderPageController {
     }
   }
 
+  public static class viewOrderItemsTableRow {
+    private int quantity;
+    private String item;
+    private String gradeBundle;
+    private double price;
+    private String discount;
+
+    public viewOrderItemsTableRow(int quantity, String item, String gradeBundle, double price, String discount) {
+      this.quantity = quantity;
+      this.item = item;
+      this.gradeBundle = gradeBundle;
+      this.price = price;
+      this.discount = discount;
+    };
+
+    public int getQuantity() {
+      return quantity;
+    }
+
+    public String getItem() {
+      return item;
+    }
+
+    public String getGradeBundle() {
+      return gradeBundle;
+    }
+
+    public double getPrice() {
+      return price;
+    }
+
+    public String getDiscount() {
+      return discount;
+    }
+
+  }
+
+  public static class OrderBundlesTableRow {
+    private int quantity;
+    private String bundleName;
+    private String gradeLevel;
+    private String discount;
+
+    public OrderBundlesTableRow(int quantity, String bundleName, String gradeLevel, String discount) {
+      this.quantity = quantity;
+      this.bundleName = bundleName;
+      this.gradeLevel = gradeLevel;
+      this.discount = discount;
+    }
+
+    public int getQuantity() {
+      return quantity;
+    }
+
+    public String getBundleName() {
+      return bundleName;
+    }
+
+    public String getGradeLevel() {
+      return gradeLevel;
+    }
+
+    public String getDiscount() {
+      return discount;
+    }
+  }
+
   @FXML
   void cancelOrderClicked(ActionEvent event) {
     if (orderSelected == null) {
       showError("No order is selected. Please select an order to cancel.");
       return;
     }
-    
+
     String resultMessage = CoolSuppliesFeatureOrderController.cancelOrder(orderSelected.getOrderNumber());
 
     if (resultMessage.isEmpty()) {
@@ -623,24 +679,6 @@ public class OrderPageController {
       toggleGroup1.selectToggle(null);
       updateOrderButtons();
       switchView(orderManagementMenuVBox);
-    } else {
-      showError(resultMessage);
-    }
-  }
-
-
-  @FXML
-  public void pickUpOrderClicked(ActionEvent event) {
-    if (orderSelected == null) {
-      showError("No order is selected. Please select an order to pick up.");
-      return;
-    }
-    
-    String resultMessage = CoolSuppliesFeatureOrderController.pickupOrder(orderSelected.getOrderNumber());
-
-    if (resultMessage.isEmpty()) {
-      showMessage("Order picked up successfully!");
-      updateOrderTable();
     } else {
       showError(resultMessage);
     }
@@ -693,7 +731,7 @@ public class OrderPageController {
     });
     updateOrderTable();
   }
-  
+
   @FXML
   public void payPenaltyForOrderClicked(ActionEvent event) {
     if (orderSelected == null) {
@@ -752,20 +790,21 @@ public class OrderPageController {
     updateOrderTable();
   }
 
-  private void showMessage(String message) {
-    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-    alert.setTitle("Success");
-    alert.setHeaderText(null);
-    alert.setContentText(message);
-    alert.showAndWait();
-  }
+  @FXML
+  public void pickUpOrderClicked(ActionEvent event) {
+    if (orderSelected == null) {
+      showError("No order is selected. Please select an order to pick up.");
+      return;
+    }
 
-  private void showError(String message) {
-    Alert alert = new Alert(Alert.AlertType.ERROR);
-    alert.setTitle("Error");
-    alert.setHeaderText(null);
-    alert.setContentText(message);
-    alert.showAndWait();
+    String resultMessage = CoolSuppliesFeatureOrderController.pickupOrder(orderSelected.getOrderNumber());
+
+    if (resultMessage.isEmpty()) {
+      showMessage("Order picked up successfully!");
+      updateOrderTable();
+    } else {
+      showError(resultMessage);
+    }
   }
 
   @FXML
@@ -818,14 +857,14 @@ public class OrderPageController {
     } else {
       purchaseLevel = "Optional";
     }
-    
+
     String resultMessage = CoolSuppliesFeatureOrderController.updateOrder(orderSelected.getOrderNumber(), purchaseLevel,
         studentBox1.getValue());
 
     if (!resultMessage.isEmpty()) {
       showError(resultMessage);
-    } 
-    
+    }
+
     orderSelected = CoolSuppliesFeatureOrderController.viewOrder(orderSelected.getOrderNumber());
     switchView(viewOrderVBox);
     updateOrderButtons();
@@ -1171,91 +1210,21 @@ public class OrderPageController {
     }
   }
 
-  public static class viewOrderItemsTableRow {
-    private int quantity;
-    private String item;
-    private String gradeBundle;
-    private double price;
-    private String discount;
+  // Show message/error methods
 
-    public viewOrderItemsTableRow(int quantity, String item, String gradeBundle, double price, String discount) {
-      this.quantity = quantity;
-      this.item = item;
-      this.gradeBundle = gradeBundle;
-      this.price = price;
-      this.discount = discount;
-    };
-
-    public int getQuantity() {
-      return quantity;
-    }
-
-    public String getItem() {
-      return item;
-    }
-
-    public String getGradeBundle() {
-      return gradeBundle;
-    }
-
-    public double getPrice() {
-      return price;
-    }
-
-    public String getDiscount() {
-      return discount;
-    }
-
+  private void showMessage(String message) {
+    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+    alert.setTitle("Success");
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
   }
 
-  public static class OrderBundlesTableRow {
-    private int quantity;
-    private String bundleName;
-    private String gradeLevel;
-    private String discount;
-
-    public OrderBundlesTableRow(int quantity, String bundleName, String gradeLevel, String discount) {
-      this.quantity = quantity;
-      this.bundleName = bundleName;
-      this.gradeLevel = gradeLevel;
-      this.discount = discount;
-    }
-
-    public int getQuantity() {
-      return quantity;
-    }
-
-    public String getBundleName() {
-      return bundleName;
-    }
-
-    public String getGradeLevel() {
-      return gradeLevel;
-    }
-
-    public String getDiscount() {
-      return discount;
-    }
+  private void showError(String message) {
+    Alert alert = new Alert(Alert.AlertType.ERROR);
+    alert.setTitle("Error");
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
   }
-
-  private void initializeListOfOrderBundles() {
-    // Bind properties to the FXML-defined columns
-    bundleQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
-    bundleNameColumn.setCellValueFactory(new PropertyValueFactory<>("bundleName"));
-    bundleGradeLevelColumn.setCellValueFactory(new PropertyValueFactory<>("gradeLevel"));
-    bundleDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
-  }
-
-  private void updateListOfOrderBundles(int orderNumber) {
-    // NOT IMPLEMENTED YET
-    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrderBundles(orderNumber);
-    List<OrderBundlesTableRow> rows = orderItems.stream().map(orderItem -> {
-      return new OrderBundlesTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
-              orderItem.getGradeBundleName(), orderItem.getDiscount());
-    }).toList();
-
-    viewOrderBundlesTableView.setItems(FXCollections.observableArrayList(rows));
-  }
-
 }
-
