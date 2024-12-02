@@ -35,83 +35,72 @@ import java.util.Map;
 
 public class ListOfOrdersPageController {
 
-  @FXML // fx:id="adminButton"
-  private Button adminButton; // Value injected by FXMLLoader
+  // NAVIGATION BUTTONS
 
-  @FXML // fx:id="authCodeColumn"
-  private TableColumn<OrderTableRow, String> authCodeColumn; // Value injected by FXMLLoader
+  @FXML
+  private Button adminButton;
 
-  @FXML // fx:id="bundleDiscountColumn"
-  private TableColumn<OrderBundlesTableRow, String> bundleDiscountColumn; // Value injected by FXMLLoader
+  @FXML
+  private Button ordersButton;
 
-  @FXML // fx:id="bundleGradeLevelColumn"
-  private TableColumn<OrderBundlesTableRow, String> bundleGradeLevelColumn; // Value injected by FXMLLoader
+  @FXML
+  private Button returnHomeButton;
 
-  @FXML // fx:id="bundleNameColumn"
-  private TableColumn<OrderBundlesTableRow, String> bundleNameColumn; // Value injected by FXMLLoader
+  @FXML
+  private Button manageOrdersButton;
 
-  @FXML // fx:id="bundleQuantityColumn"
-  private TableColumn<OrderBundlesTableRow, Integer> bundleQuantityColumn; // Value injected by FXMLLoader
+  // ORDER INFO TABLE
 
-  @FXML // fx:id="dateColumn"
-  private TableColumn<OrderTableRow, String> dateColumn; // Value injected by FXMLLoader
+  @FXML
+  private TableColumn<OrderTableRow, String> parentEmailColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> studentNameColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> statusColumn;
+  @FXML
+  private TableView<OrderTableRow> orderTableView;
+  @FXML
+  private TableColumn<OrderTableRow, Integer> numberColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> dateColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> levelColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> authCodeColumn;
+  @FXML
+  private TableColumn<OrderTableRow, String> penaltyCodeColumn;
+  @FXML
+  private TableColumn<OrderTableRow, Double> totalPriceColumn;
 
-  @FXML // fx:id="itemDiscountColumn"
-  private TableColumn<OrderItemsTableRow, String> itemDiscountColumn; // Value injected by FXMLLoader
+  // ORDER ITEMS TABLE
 
-  @FXML // fx:id="itemGradeBundleColumn"
-  private TableColumn<OrderItemsTableRow, String> itemGradeBundleColumn; // Value injected by FXMLLoader
+  @FXML
+  private TableView<OrderItemsTableRow> orderItemsTableView;
+  @FXML
+  private TableColumn<OrderItemsTableRow, Integer> itemQuantityColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, String> itemNameColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, String> itemGradeBundleColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, Double> itemPriceColumn;
+  @FXML
+  private TableColumn<OrderItemsTableRow, String> itemDiscountColumn;
 
-  @FXML // fx:id="itemNameColumn"
-  private TableColumn<OrderItemsTableRow, String> itemNameColumn; // Value injected by FXMLLoader
+  // ORDER BUNDLES TABLE
 
-  @FXML // fx:id="itemPriceColumn"
-  private TableColumn<OrderItemsTableRow, Double> itemPriceColumn; // Value injected by FXMLLoader
+  @FXML
+  private TableView<OrderBundlesTableRow> orderBundlesTableView;
+  @FXML
+  private TableColumn<OrderBundlesTableRow, Integer> bundleQuantityColumn;
+  @FXML
+  private TableColumn<OrderBundlesTableRow, String> bundleNameColumn;
+  @FXML
+  private TableColumn<OrderBundlesTableRow, String> bundleGradeLevelColumn;
+  @FXML
+  private TableColumn<OrderBundlesTableRow, String> bundleDiscountColumn;
 
-  @FXML // fx:id="itemQuantityColumn"
-  private TableColumn<OrderItemsTableRow, Integer> itemQuantityColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="levelColumn"
-  private TableColumn<OrderTableRow, String> levelColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="manageOrdersButton"
-  private Button manageOrdersButton; // Value injected by FXMLLoader
-
-  @FXML // fx:id="numberColumn"
-  private TableColumn<OrderTableRow, Integer> numberColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="orderBundlesTableView"
-  private TableView<OrderBundlesTableRow> orderBundlesTableView; // Value injected by FXMLLoader
-
-  @FXML // fx:id="orderItemsTableView"
-  private TableView<OrderItemsTableRow> orderItemsTableView; // Value injected by FXMLLoader
-
-  @FXML // fx:id="orderManagementMenuVBox"
-  private VBox orderManagementMenuVBox; // Value injected by FXMLLoader
-
-  @FXML // fx:id="orderTableView"
-  private TableView<OrderTableRow> orderTableView; // Value injected by FXMLLoader
-
-  @FXML // fx:id="ordersButton"
-  private Button ordersButton; // Value injected by FXMLLoader
-
-  @FXML // fx:id="parentEmailColumn"
-  private TableColumn<OrderTableRow, String> parentEmailColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="penaltyCodeColumn"
-  private TableColumn<OrderTableRow, String> penaltyCodeColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="returnHomeButton"
-  private Button returnHomeButton; // Value injected by FXMLLoader
-
-  @FXML // fx:id="statusColumn"
-  private TableColumn<OrderTableRow, String> statusColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="studentNameColumn"
-  private TableColumn<OrderTableRow, String> studentNameColumn; // Value injected by FXMLLoader
-
-  @FXML // fx:id="totalPriceColumn"
-  private TableColumn<OrderTableRow, Double> totalPriceColumn; // Value injected by FXMLLoader
+  // INITIALIZE
 
   @FXML
   public void initialize() {
@@ -130,73 +119,7 @@ public class ListOfOrdersPageController {
     });
   }
 
-  // Method to initialize the list of orders table
-  private void initializeListOfOrders() {
-    // Bind properties to the FXML-defined columns
-    parentEmailColumn.setCellValueFactory(new PropertyValueFactory<>("parentEmail"));
-    studentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
-    statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-    numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
-    dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
-    levelColumn.setCellValueFactory(new PropertyValueFactory<>("level"));
-    authCodeColumn.setCellValueFactory(new PropertyValueFactory<>("authCode"));
-    penaltyCodeColumn.setCellValueFactory(new PropertyValueFactory<>("penaltyCode"));
-    totalPriceColumn.setCellValueFactory(new PropertyValueFactory<>("totalPrice"));
-  }
-
-  // Method to initialize the list of order items table
-  private void initializeListOfOrderItems() {
-    // Bind properties to the FXML-defined columns
-    itemQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
-    itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("item"));
-    itemGradeBundleColumn.setCellValueFactory(new PropertyValueFactory<>("gradeBundle"));
-    itemPriceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
-    itemDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
-  }
-
-  // Method to initialize the list of order bundles table
-  private void initializeListOfOrderBundles() {
-    // Bind properties to the FXML-defined columns
-    bundleQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
-    bundleNameColumn.setCellValueFactory(new PropertyValueFactory<>("bundleName"));
-    bundleGradeLevelColumn.setCellValueFactory(new PropertyValueFactory<>("gradeLevel"));
-    bundleDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
-  }
-
-  // Method to update the list of orders table
-  private void updateListOfOrders() {
-    List<TOOrder> orders = CoolSuppliesFeatureOrderController.viewOrders();
-    List<OrderTableRow> rows = orders.stream().map(order -> {
-      return new OrderTableRow(order.getParentName(), order.getStudentName(), order.getStatus(), order.getOrderNumber(),
-          order.getDate(), order.getLevel(), order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(),
-          order.getTotalPrice());
-    }).toList();
-
-    orderTableView.setItems(FXCollections.observableArrayList(rows));
-  }
-
-  // Method to update the list of order items table
-  private void updateListOfOrderItems(int orderNumber) {
-    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderNumber).getOrderItems();
-    List<OrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
-      return new OrderItemsTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
-          orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()), orderItem.getDiscount());
-    }).toList();
-
-    orderItemsTableView.setItems(FXCollections.observableArrayList(rows));
-  }
-
-  // Method to update the list of order bundles table
-  private void updateListOfOrderBundles(int orderNumber) {
-    // NOT IMPLEMENTED YET
-    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrderBundles(orderNumber);
-    List<OrderBundlesTableRow> rows = orderItems.stream().map(orderItem -> {
-      return new OrderBundlesTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
-              orderItem.getGradeBundleName(), orderItem.getDiscount());
-    }).toList();
-
-    orderBundlesTableView.setItems(FXCollections.observableArrayList(rows));
-  }
+  // PAGE NAVIGATION BUTTONS
 
   @FXML
   void adminClicked(ActionEvent event) {
@@ -217,28 +140,6 @@ public class ListOfOrdersPageController {
       // Handle the exception
       e.printStackTrace();
       ViewUtils.showError("Unable to load the Admin Password Change page.");
-    }
-  }
-
-  @FXML
-  void manageOrdersClicked(ActionEvent event) {
-    try {
-      // Load the OrderPage.fxml
-      FXMLLoader loader = new FXMLLoader(
-          getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/OrderPage.fxml"));
-      Parent orderPage = loader.load();
-
-      // Get the current stage
-      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-      // Set the new scene
-      stage.setScene(new Scene(orderPage));
-      stage.show();
-
-    } catch (IOException e) {
-      // Handle the exception
-      e.printStackTrace();
-      ViewUtils.showError("Unable to load the Order Management page.");
     }
   }
 
@@ -267,6 +168,56 @@ public class ListOfOrdersPageController {
       e.printStackTrace();
       ViewUtils.showError("Unable to load the List of Orders page.");
     }
+  }
+
+  @FXML
+  void manageOrdersClicked(ActionEvent event) {
+    try {
+      // Load the OrderPage.fxml
+      FXMLLoader loader = new FXMLLoader(
+          getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/pages/OrderPage.fxml"));
+      Parent orderPage = loader.load();
+
+      // Get the current stage
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Set the new scene
+      stage.setScene(new Scene(orderPage));
+      stage.show();
+
+    } catch (IOException e) {
+      // Handle the exception
+      e.printStackTrace();
+      ViewUtils.showError("Unable to load the Order Management page.");
+    }
+  }
+
+  // ORDER INFO TABLE
+
+  // Method to initialize the list of orders table
+  private void initializeListOfOrders() {
+    // Bind properties to the FXML-defined columns
+    parentEmailColumn.setCellValueFactory(new PropertyValueFactory<>("parentEmail"));
+    studentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
+    statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+    numberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
+    dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+    levelColumn.setCellValueFactory(new PropertyValueFactory<>("level"));
+    authCodeColumn.setCellValueFactory(new PropertyValueFactory<>("authCode"));
+    penaltyCodeColumn.setCellValueFactory(new PropertyValueFactory<>("penaltyCode"));
+    totalPriceColumn.setCellValueFactory(new PropertyValueFactory<>("totalPrice"));
+  }
+
+  // Method to update the list of orders table
+  private void updateListOfOrders() {
+    List<TOOrder> orders = CoolSuppliesFeatureOrderController.viewOrders();
+    List<OrderTableRow> rows = orders.stream().map(order -> {
+      return new OrderTableRow(order.getParentName(), order.getStudentName(), order.getStatus(), order.getOrderNumber(),
+          order.getDate(), order.getLevel(), order.getAuthorizationCode(), order.getPenaltyAuthorizationCode(),
+          order.getTotalPrice());
+    }).toList();
+
+    orderTableView.setItems(FXCollections.observableArrayList(rows));
   }
 
   // Inner class representing a row in the orders table
@@ -331,6 +282,29 @@ public class ListOfOrdersPageController {
     }
   }
 
+  // ORDER ITEMS TABLE
+
+  // Method to initialize the list of order items table
+  private void initializeListOfOrderItems() {
+    // Bind properties to the FXML-defined columns
+    itemQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+    itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("item"));
+    itemGradeBundleColumn.setCellValueFactory(new PropertyValueFactory<>("gradeBundle"));
+    itemPriceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
+    itemDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
+  }
+
+  // Method to update the list of order items table
+  private void updateListOfOrderItems(int orderNumber) {
+    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrder(orderNumber).getOrderItems();
+    List<OrderItemsTableRow> rows = orderItems.stream().map(orderItem -> {
+      return new OrderItemsTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
+          orderItem.getGradeBundleName(), Double.parseDouble(orderItem.getPrice()), orderItem.getDiscount());
+    }).toList();
+
+    orderItemsTableView.setItems(FXCollections.observableArrayList(rows));
+  }
+
   // Inner class representing a row in the order items table
   public static class OrderItemsTableRow {
     private int quantity;
@@ -366,6 +340,28 @@ public class ListOfOrdersPageController {
     public String getDiscount() {
       return discount;
     }
+  }
+
+  // ORDER BUNDLES TABLE
+
+  // Method to initialize the list of order bundles table
+  private void initializeListOfOrderBundles() {
+    // Bind properties to the FXML-defined columns
+    bundleQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+    bundleNameColumn.setCellValueFactory(new PropertyValueFactory<>("bundleName"));
+    bundleGradeLevelColumn.setCellValueFactory(new PropertyValueFactory<>("gradeLevel"));
+    bundleDiscountColumn.setCellValueFactory(new PropertyValueFactory<>("discount"));
+  }
+
+  // Method to update the list of order bundles table
+  private void updateListOfOrderBundles(int orderNumber) {
+    List<TOOrderItems> orderItems = CoolSuppliesFeatureOrderController.viewOrderBundles(orderNumber);
+    List<OrderBundlesTableRow> rows = orderItems.stream().map(orderItem -> {
+      return new OrderBundlesTableRow(Integer.parseInt(orderItem.getQuantity()), orderItem.getItemName(),
+          orderItem.getGradeBundleName(), orderItem.getDiscount());
+    }).toList();
+
+    orderBundlesTableView.setItems(FXCollections.observableArrayList(rows));
   }
 
   // Inner class representing a row in the order bundles table

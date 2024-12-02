@@ -162,7 +162,7 @@ public class MainPageController {
     updateBundleButtons(); // Populate bundle buttons when the page loads
   }
 
-  // ADMIN AND ORDER BUTTONS
+  // PAGE NAVIGATION BUTTONS
 
   @FXML
   public void adminClicked(ActionEvent event) {
