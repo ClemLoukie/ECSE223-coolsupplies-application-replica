@@ -109,7 +109,7 @@
                         <TableView fx:id="studentsTableView">
                             <columns>
                            <TableColumn fx:id="studentSelectColumn" prefWidth="60.0" text="Select" />
-                                <TableColumn fx:id="gradeNameColumn" prefWidth="79.0" text="Grade" />
+                           <TableColumn fx:id="gradeNameColumn" prefWidth="79.0" text="Grade" />
                            <TableColumn fx:id="studentNameColumn" prefWidth="332.0" text="Name" />
                            <TableColumn fx:id="studentParentColumn" prefWidth="331.0" text="Parent" />
                             </columns>
