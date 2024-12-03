@@ -25,6 +25,7 @@ import javafx.stage.Stage;
 import javafx.scene.Node;
 import org.checkerframework.checker.units.qual.C;
 
+import javafx.scene.control.Label;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -96,6 +97,9 @@ public class MainPageController {
   @FXML
   private Label discountLabel;
 
+  @FXML
+  private Label bundleItemsLabel;
+  
   @FXML
   private TableView<ItemTableRow> itemsTableView;
   @FXML
@@ -1084,11 +1088,13 @@ public class MainPageController {
     if (selectedBundle != null) {
       // Update the labels for grade and discount
       gradeAndDiscountHBox.setVisible(true);
+      bundleItemsLabel.setText("Items in Bundle " + bundleName);
       gradeLabel.setText(selectedBundle.getGradeLevel());
       discountLabel.setText(String.format("%d%%", selectedBundle.getDiscount())); // Format as percentage
     } else {
       // Clear labels if the bundle is not found
       gradeAndDiscountHBox.setVisible(false);
+      bundleItemsLabel.setText("All Bundle Items");
       gradeLabel.setText("");
       discountLabel.setText("");
     }
@@ -1097,6 +1103,7 @@ public class MainPageController {
   private void updateItemsTable() {
     // Clear grade and discount labels as this method shows all bundles
     gradeAndDiscountHBox.setVisible(false);
+    bundleItemsLabel.setText("All Bundle Items");
     gradeLabel.setText("");
     discountLabel.setText("");
     List<String> allBundles = CoolSuppliesFeatureSet4Controller.getBundles().stream().map(b -> b.getName()).toList();

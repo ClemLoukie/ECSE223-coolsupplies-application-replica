@@ -75,28 +75,38 @@
             
                     <!-- Right Section: Students -->
                     <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
-                        <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
-                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Students" />
-                        <Pane prefHeight="25.0" prefWidth="545.0" />
-                        <Button fx:id="addStudentsButton" layoutX="10.0" layoutY="10.0" onAction="#addStudentsClicked" text="+  Add" />
-                            <Button fx:id="editStudentsButton" onAction="#editStudentsClicked" text="Edit">
-                           <graphic>
-                              <ImageView fitHeight="15" fitWidth="15">
-                                 <image>
-                                    <Image url="@pictures/edit.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic></Button>
-                        <Button fx:id="deleteStudentsButton" onAction="#deleteStudentsClicked" text="Delete">
-                           <graphic>
-                              <ImageView fitHeight="15" fitWidth="15">
-                                 <image>
-                                    <Image url="@pictures/delete.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        </HBox>
+                     <HBox prefHeight="24.0" prefWidth="805.0">
+                        <children>
+                           <HBox prefHeight="25.0" prefWidth="649.0">
+                              <children>
+                                    <Label prefHeight="25.0" prefWidth="627.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Students" />
+                              </children>
+                           </HBox>
+                           <HBox prefHeight="0.0" prefWidth="200.0">
+                              <children>
+                                 <Button fx:id="addStudentsButton" onAction="#addStudentsClicked" text="+  Add" />
+                                     <Button fx:id="editStudentsButton" onAction="#editStudentsClicked" text="Edit">
+                                    <graphic>
+                                       <ImageView fitHeight="15" fitWidth="15">
+                                          <image>
+                                             <Image url="@pictures/edit.png" />
+                                          </image>
+                                       </ImageView>
+                                    </graphic>
+                                 </Button>
+                                 <Button fx:id="deleteStudentsButton" onAction="#deleteStudentsClicked" text="Delete">
+                                    <graphic>
+                                       <ImageView fitHeight="15" fitWidth="15">
+                                          <image>
+                                             <Image url="@pictures/delete.png" />
+                                          </image>
+                                       </ImageView>
+                                    </graphic>
+                                 </Button>
+                              </children>
+                           </HBox>
+                        </children>
+                     </HBox>
                         <TableView fx:id="studentsTableView">
                             <columns>
                            <TableColumn fx:id="studentSelectColumn" prefWidth="60.0" text="Select" />
@@ -126,29 +136,39 @@
 
                         <!-- Right Section: Students -->
                         <VBox prefHeight="436.0" prefWidth="996.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
-                            <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
-                               <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Parents" />
-                        <Pane prefHeight="25.0" prefWidth="587.0" />
-                                <Button fx:id="addParentsButton" onAction="#addParentsClicked" text="+  Add" />
-                                <Button fx:id="editParentsButton" onAction="#editParentsClicked" text="Edit Info">
-                                    <graphic>
-                                        <ImageView fitHeight="15" fitWidth="15">
-                                            <image>
-                                                <Image url="@pictures/edit.png" />
-                                            </image>
-                                        </ImageView>
-                                    </graphic></Button>
-                        <Button fx:id="editStudentsOfParentButton" mnemonicParsing="false" onAction="#editStudentsOfParentClicked" text="Edit Students" />
-                                <Button fx:id="deleteParentsButton" onAction="#deleteParentsClicked" text="Delete">
-                                    <graphic>
-                                        <ImageView fitHeight="15" fitWidth="15">
-                                            <image>
-                                                <Image url="@pictures/delete.png" />
-                                            </image>
-                                        </ImageView>
-                                    </graphic>
-                                </Button>
-                            </HBox>
+                     <HBox prefHeight="0.0" prefWidth="956.0">
+                        <children>
+                           <HBox prefHeight="100.0" prefWidth="668.0">
+                              <children>
+                                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Parents" />
+                              </children>
+                           </HBox>
+                           <HBox prefHeight="37.0" prefWidth="288.0">
+                              <children>
+                                         <Button fx:id="addParentsButton" onAction="#addParentsClicked" text="+  Add" />
+                                         <Button fx:id="editParentsButton" onAction="#editParentsClicked" text="Edit Info">
+                                             <graphic>
+                                                 <ImageView fitHeight="15" fitWidth="15">
+                                                     <image>
+                                                         <Image url="@pictures/edit.png" />
+                                                     </image>
+                                                 </ImageView>
+                                             </graphic>
+                                 </Button>
+                                 <Button fx:id="editStudentsOfParentButton" mnemonicParsing="false" onAction="#editStudentsOfParentClicked" text="Edit Students" />
+                                         <Button fx:id="deleteParentsButton" onAction="#deleteParentsClicked" text="Delete">
+                                             <graphic>
+                                                 <ImageView fitHeight="15" fitWidth="15">
+                                                     <image>
+                                                         <Image url="@pictures/delete.png" />
+                                                     </image>
+                                                 </ImageView>
+                                             </graphic>
+                                         </Button>
+                              </children>
+                           </HBox>
+                        </children>
+                     </HBox>
                             <TableView fx:id="parentsTableView">
                                 <columns>
                                     <TableColumn fx:id="selectColumnParent" prefWidth="60.0" text="Select" />
@@ -204,67 +224,73 @@
             <!-- Right Section: Items in Bundle -->
             <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                 <children>
-                    <HBox alignment="TOP_RIGHT" spacing="5">
-                        <children>
-                          <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Current Bundle" />
-                              <Pane prefHeight="25.0" prefWidth="346.0">
+                        <HBox prefHeight="0.0" prefWidth="720.0">
+                           <children>
+                              <HBox prefHeight="25.0" prefWidth="288.0">
                                  <children>
-                                    <HBox fx:id="gradeAndDiscountHBox" layoutX="55.0" layoutY="-1.0" prefHeight="31.0" prefWidth="248.0" style="-fx-border-color: #D3D3D3;">
-                                        <children>
-                                            <Label style="-fx-font-weight: bold;" text="Grade:">
-                                                <HBox.margin>
-                                                    <Insets left="20.0" top="5.0" />
-                                                </HBox.margin>
-                                            </Label>
-                                            <Label fx:id="gradeLabel" style="-fx-font-weight: bold;"> <!-- Assign fx:id -->
-                                                <HBox.margin>
-                                                    <Insets left="3.0" top="5.0" />
-                                                </HBox.margin>
-                                            </Label>
-                                            <Label style="-fx-font-weight: bold;" text="Discount:">
-                                                <HBox.margin>
-                                                    <Insets left="70.0" top="5.0" />
-                                                </HBox.margin>
-                                            </Label>
-                                            <Label fx:id="discountLabel" style="-fx-font-weight: bold;"> <!-- Assign fx:id -->
-                                                <HBox.margin>
-                                                    <Insets left="2.0" top="5.0" />
-                                                </HBox.margin>
-                                            </Label>
-                                        </children>
-                                    </HBox>
-                                 </children></Pane>
-                            <Button fx:id="addItemsButton" onAction="#addItemsClicked" text="Add +" />
-                            <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Edit">
-                                <graphic>
-                                    <ImageView fitHeight="15" fitWidth="15">
-                                        <image>
-                                            <Image url="@pictures/edit.png" />
-                                        </image>
-                                    </ImageView>
-                                </graphic>
-                            </Button>
-                            <Button fx:id="deleteItemsButton" onAction="#deleteItemsClicked" text="Delete">
-                                <graphic>
-                                    <ImageView fitHeight="15" fitWidth="15">
-                                        <image>
-                                            <Image url="@pictures/delete.png" />
-                                        </image>
-                                    </ImageView>
-                                </graphic>
-                            </Button>
-                        </children>
-                    </HBox>
+                                <Label fx:id="bundleItemsLabel" prefHeight="25.0" prefWidth="262.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Bundle Items" />
+                                 </children>
+                              </HBox>
+                              <HBox fx:id="gradeAndDiscountHBox" prefHeight="25.0" prefWidth="270.0" style="-fx-border-color: #D3D3D3;">
+                                  <children>
+                                      <Label style="-fx-font-weight: bold;" text="Grade:">
+                                          <HBox.margin>
+                                              <Insets left="20.0" top="5.0" />
+                                          </HBox.margin>
+                                      </Label>
+                                      <Label fx:id="gradeLabel" style="-fx-font-weight: bold;"> <!-- Assign fx:id -->
+                                          <HBox.margin>
+                                              <Insets left="3.0" top="5.0" />
+                                          </HBox.margin>
+                                      </Label>
+                                      <Label style="-fx-font-weight: bold;" text="Discount:">
+                                          <HBox.margin>
+                                              <Insets left="70.0" top="5.0" />
+                                          </HBox.margin>
+                                      </Label>
+                                      <Label fx:id="discountLabel" style="-fx-font-weight: bold;"> <!-- Assign fx:id -->
+                                          <HBox.margin>
+                                              <Insets left="2.0" top="5.0" />
+                                          </HBox.margin>
+                                      </Label>
+                                  </children>
+                              </HBox>
+                              <Pane prefHeight="25.0" prefWidth="65.0" />
+                              <HBox prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                  <Button fx:id="addItemsButton" onAction="#addItemsClicked" text="+ Add" />
+                                  <Button fx:id="editItemsButton" onAction="#editItemsClicked" text="Edit">
+                                      <graphic>
+                                          <ImageView fitHeight="15" fitWidth="15">
+                                              <image>
+                                                  <Image url="@pictures/edit.png" />
+                                              </image>
+                                          </ImageView>
+                                      </graphic>
+                                  </Button>
+                                  <Button fx:id="deleteItemsButton" onAction="#deleteItemsClicked" text="Delete">
+                                      <graphic>
+                                          <ImageView fitHeight="15" fitWidth="15">
+                                              <image>
+                                                  <Image url="@pictures/delete.png" />
+                                              </image>
+                                          </ImageView>
+                                      </graphic>
+                                  </Button>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </HBox>
                     <TableView fx:id="itemsTableView" prefHeight="404.0" prefWidth="699.0">
                         <columns>
-                              <TableColumn fx:id="itemSelectColumn" prefWidth="40.0" text="Select" />
+                              <TableColumn fx:id="itemSelectColumn" prefWidth="60.0" text="Select" />
                               <TableColumn fx:id="bundleNameColumn" text="Bundle" />
                             <!-- Name Column -->
                             <TableColumn fx:id="itemNameColumn" prefWidth="229.0" text="Name" />
                             <!-- Quantity Column -->
-                            <TableColumn fx:id="itemQuantityColumn" prefWidth="184.0" text="Quantity" />
+                            <TableColumn fx:id="itemQuantityColumn" prefWidth="174.0" text="Quantity" />
                             <!-- Importance Column -->
-                            <TableColumn fx:id="itemImportanceColumn" prefWidth="184.0" text="Importance" />
+                            <TableColumn fx:id="itemImportanceColumn" prefWidth="174.0" text="Importance" />
                         </columns>
                     </TableView>
                 </children>
@@ -278,11 +304,18 @@
                   <children>
                      <VBox prefHeight="436.0" prefWidth="1038.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                         <children>
-                           <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
+                           <HBox prefHeight="0.0" prefWidth="956.0">
                               <children>
-                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Grades" />
-                                 <Pane prefHeight="25.0" prefWidth="841.0" />
-                                 <Button fx:id="addGradeButton" layoutX="10.0" layoutY="10.0" onAction="#addNewGrade" text="+  Add" />
+                                 <HBox prefHeight="25.0" prefWidth="1050.0">
+                                    <children>
+                                       <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Grades" />
+                                    </children>
+                                 </HBox>
+                                 <HBox prefHeight="100.0" prefWidth="200.0">
+                                    <children>
+                                       <Button fx:id="addGradeButton" onAction="#addNewGrade" text="+  Add" />
+                                    </children>
+                                 </HBox>
                               </children>
                            </HBox>
                            <GridPane fx:id="gridPane" hgap="10.0" prefHeight="365.0" prefWidth="836.0" vgap="10.0">
@@ -311,29 +344,36 @@
                   <children>
                      <VBox prefHeight="436.0" prefWidth="996.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                         <children>
-                           <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
+                           <HBox prefHeight="0.0" prefWidth="956.0">
                               <children>
-                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items" />
-                                 <Pane prefHeight="25.0" prefWidth="720.0" />
-                                 <Button fx:id="addItemButton" onAction="#addItemClicked" text="+  Add" />
-                                 <Button fx:id="editItemButton" onAction="#editItemClicked" text="Edit">
-                                    <graphic>
-                                       <ImageView fitHeight="15" fitWidth="15">
-                                          <image>
-                                             <Image url="@pictures/edit.png" />
-                                          </image>
-                                       </ImageView>
-                                    </graphic>
-                                 </Button>
-                                 <Button fx:id="deleteItemButton" onAction="#deleteItemClicked" text="Delete">
-                                    <graphic>
-                                       <ImageView fitHeight="15" fitWidth="15">
-                                          <image>
-                                             <Image url="@pictures/delete.png" />
-                                          </image>
-                                       </ImageView>
-                                    </graphic>
-                                 </Button>
+                                 <HBox prefHeight="100.0" prefWidth="800.0">
+                                    <children>
+                                       <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items" />
+                                    </children>
+                                 </HBox>
+                                 <HBox prefHeight="100.0" prefWidth="200.0">
+                                    <children>
+                                       <Button fx:id="addItemButton" onAction="#addItemClicked" text="+  Add" />
+                                       <Button fx:id="editItemButton" onAction="#editItemClicked" text="Edit">
+                                          <graphic>
+                                             <ImageView fitHeight="15" fitWidth="15">
+                                                <image>
+                                                   <Image url="@pictures/edit.png" />
+                                                </image>
+                                             </ImageView>
+                                          </graphic>
+                                       </Button>
+                                       <Button fx:id="deleteItemButton" onAction="#deleteItemClicked" text="Delete">
+                                          <graphic>
+                                             <ImageView fitHeight="15" fitWidth="15">
+                                                <image>
+                                                   <Image url="@pictures/delete.png" />
+                                                </image>
+                                             </ImageView>
+                                          </graphic>
+                                       </Button>
+                                    </children>
+                                 </HBox>
                               </children>
                            </HBox>
                            <TableView fx:id="allItemsTableView">
