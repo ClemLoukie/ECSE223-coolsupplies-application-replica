@@ -20,14 +20,6 @@ public class CoolSuppliesApplication {
     if (coolSupplies == null) {
       coolSupplies = CoolSuppliesPersistence.load();
     }
-
-    if (coolSupplies.getAdmin() == null) {
-      System.out.println("Admin not found. Creating default admin...");
-      SchoolAdmin admin = new SchoolAdmin("admin@cool.ca", "CoolDudette!", coolSupplies);
-      coolSupplies.setAdmin(admin);
-      CoolSuppliesPersistence.save(coolSupplies); // Save updated data
-    }
-
     return coolSupplies;
   }
 }
