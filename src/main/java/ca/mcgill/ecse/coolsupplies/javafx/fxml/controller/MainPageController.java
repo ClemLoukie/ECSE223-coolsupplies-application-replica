@@ -100,6 +100,8 @@ public class MainPageController {
   @FXML
   private TableView<ItemTableRow> itemsTableView;
   @FXML
+  private TableColumn<ItemTableRow, CheckBox> itemSelectColumn;
+  @FXML
   private TableColumn<ItemTableRow, String> bundleNameColumn;
   @FXML
   private TableColumn<ItemTableRow, String> itemNameColumn;
@@ -1059,6 +1061,7 @@ public class MainPageController {
   }
 
   private void initializeBundlesTable() {
+    itemSelectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
     bundleNameColumn.setCellValueFactory(new PropertyValueFactory<>("bundleName"));
     itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName")); // Bind to "itemName"
     itemQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity")); // Bind to "quantity"
@@ -1074,7 +1077,8 @@ public class MainPageController {
     List<TOBundleItem> items = CoolSuppliesFeatureSet5Controller.getBundleItems(bundleName);
 
     List<ItemTableRow> rows = items.stream().map(
-        item -> new ItemTableRow(item.getGradeBundleName(), item.getItemName(), item.getQuantity(), item.getLevel()))
+        item -> new ItemTableRow(new CheckBox(), item.getGradeBundleName(), item.getItemName(), item.getQuantity(),
+                item.getLevel()))
         .toList();
 
     itemsTableView.setItems(FXCollections.observableArrayList(rows));
@@ -1106,7 +1110,8 @@ public class MainPageController {
     }
 
     List<ItemTableRow> rows = allBundleItems.stream().map(
-        item -> new ItemTableRow(item.getGradeBundleName(), item.getItemName(), item.getQuantity(), item.getLevel()))
+        item -> new ItemTableRow(new CheckBox(), item.getGradeBundleName(), item.getItemName(), item.getQuantity(),
+                item.getLevel()))
         .toList();
 
     itemsTableView.setItems(FXCollections.observableArrayList(rows));
@@ -1741,13 +1746,15 @@ public class MainPageController {
    */
 
   public static class ItemTableRow {
+    private CheckBox selectCheckBox;
     private String bundleName;
     private String itemName;
     private int quantity;
     private String importance;
     private boolean isSelected;
 
-    public ItemTableRow(String bundleName, String itemName, int quantity, String importance) {
+    public ItemTableRow(CheckBox selectCheckBox, String bundleName, String itemName, int quantity, String importance) {
+      this.selectCheckBox = selectCheckBox;
       this.bundleName = bundleName;
       this.itemName = itemName;
       this.quantity = quantity;
@@ -1755,6 +1762,15 @@ public class MainPageController {
 
       // Add listener to checkbox to update selection when the checkbox is checked or
       // unchecked
+      selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+        setSelected(newValue); // Update the row's selection state
+      });
+      // Initialize selection state
+      setSelected(selectCheckBox.isSelected());
+    }
+
+    public CheckBox getSelectCheckBox() {
+      return selectCheckBox;
     }
 
     public String getBundleName() {
