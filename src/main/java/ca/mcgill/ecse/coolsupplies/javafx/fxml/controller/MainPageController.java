@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
@@ -89,6 +90,8 @@ public class MainPageController {
   private Button editBundlesButton;
 
   @FXML
+  private HBox gradeAndDiscountHBox;
+  @FXML
   private Label gradeLabel;
   @FXML
   private Label discountLabel;
@@ -139,7 +142,7 @@ public class MainPageController {
   // OTHER
   @FXML
   private TabPane tabPane;
-  
+
   @FXML
   private TextField searchTextField;
 
@@ -539,7 +542,6 @@ public class MainPageController {
       }
     }
   }
-  
 
   public static class StudentTableRow {
     private CheckBox selectCheckBox;
@@ -1081,10 +1083,12 @@ public class MainPageController {
 
     if (selectedBundle != null) {
       // Update the labels for grade and discount
+      gradeAndDiscountHBox.setVisible(true);
       gradeLabel.setText(selectedBundle.getGradeLevel());
       discountLabel.setText(String.format("%d%%", selectedBundle.getDiscount())); // Format as percentage
     } else {
       // Clear labels if the bundle is not found
+      gradeAndDiscountHBox.setVisible(false);
       gradeLabel.setText("");
       discountLabel.setText("");
     }
@@ -1092,6 +1096,7 @@ public class MainPageController {
 
   private void updateItemsTable() {
     // Clear grade and discount labels as this method shows all bundles
+    gradeAndDiscountHBox.setVisible(false);
     gradeLabel.setText("");
     discountLabel.setText("");
     List<String> allBundles = CoolSuppliesFeatureSet4Controller.getBundles().stream().map(b -> b.getName()).toList();

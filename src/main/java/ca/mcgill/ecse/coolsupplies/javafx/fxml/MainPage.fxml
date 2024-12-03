@@ -209,7 +209,7 @@
                           <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items in Current Bundle" />
                               <Pane prefHeight="25.0" prefWidth="346.0">
                                  <children>
-                                    <HBox layoutX="55.0" layoutY="-1.0" prefHeight="31.0" prefWidth="248.0" style="-fx-border-color: #D3D3D3;">
+                                    <HBox fx:id="gradeAndDiscountHBox" layoutX="55.0" layoutY="-1.0" prefHeight="31.0" prefWidth="248.0" style="-fx-border-color: #D3D3D3;">
                                         <children>
                                             <Label style="-fx-font-weight: bold;" text="Grade:">
                                                 <HBox.margin>
