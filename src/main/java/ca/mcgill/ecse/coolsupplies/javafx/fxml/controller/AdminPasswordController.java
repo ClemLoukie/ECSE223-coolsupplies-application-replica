@@ -171,7 +171,10 @@ public class AdminPasswordController {
   private void backClicked(ActionEvent event) {
     try {
       // Load the main page FXML
-      passwordField.clear(); // Clear the field
+      passwordField.clear(); // Clear the fields
+      passwordFieldConfirmation.clear();
+      passwordVisibleField1.clear();
+      passwordVisibleField2.clear();
 
       FXMLLoader loader = new FXMLLoader(
           getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
@@ -208,8 +211,11 @@ public class AdminPasswordController {
     String response = CoolSuppliesFeatureSet1Controller.updateAdmin(newPassword);
 
     if (response.isEmpty()) {
-      passwordField.clear();
-      // ViewUtils.showSuccess("Admin password updated successfully.");
+      passwordField.clear(); // Clear the fields
+      passwordFieldConfirmation.clear();
+      passwordVisibleField1.clear();
+      passwordVisibleField2.clear();
+      ViewUtils.showSuccess("Admin password updated successfully.");
     } else {
       showError(response);
     }
