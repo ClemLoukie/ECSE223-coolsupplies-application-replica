@@ -411,6 +411,21 @@ public class MainPageController {
 
   @FXML
   public void editStudentsClicked(ActionEvent event) {
+    // Check if a grade is selected
+    if (selectedGradeLevel == null) {
+      ViewUtils.showError("Please select a grade to edit students.");
+      return;
+    }
+
+    // Try to get the list of selected rows (where checkboxes are ticked)
+    ObservableList<StudentTableRow> selectedRows = FXCollections.observableArrayList();
+
+    for (StudentTableRow row : studentsTableView.getItems()) {
+      if (row.isSelected()) {
+        selectedRows.add(row);
+      }
+    }
+
     // Create a custom dialog
     Dialog<String[]> dialog = new Dialog<>();
     dialog.setTitle("Edit Student");
@@ -419,32 +434,45 @@ public class MainPageController {
     // Apply yellow background to the entire dialog pane
     dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
 
-    // Create fields for input
-    TextField currentNameField = new TextField();
-    currentNameField.setPromptText("Enter current student name");
-    TextField newNameField = new TextField();
-    newNameField.setPromptText("Enter new name");
+    // Create a ComboBox for student selection
+    ComboBox<String> studentComboBox = new ComboBox<>();
+    studentComboBox.setPromptText("Select current student");
 
     // Create a ComboBox for grade selection
     ComboBox<String> gradeComboBox = new ComboBox<>();
     gradeComboBox.setPromptText("Select new grade level");
 
-    // Populate ComboBox with available grades
+    // Populate grade ComboBox with available grades
     List<TOGrade> grades = CoolSuppliesFeatureSet7Controller.getGrades();
     for (TOGrade grade : grades) {
       gradeComboBox.getItems().add(grade.getLevel());
     }
 
+    // Populate student ComboBox with names of students in the selected grade
+    List<TOStudent> studentsInGrade = CoolSuppliesFeatureSet2Controller.getStudentsInGrade(selectedGradeLevel);
+    for (TOStudent student : studentsInGrade) {
+      studentComboBox.getItems().add(student.getName());
+    }
+
+    // Pre-select the first student's name from selected rows, if any
+    if (!selectedRows.isEmpty()) {
+      studentComboBox.setValue(selectedRows.get(0).getStudentName());
+    }
+
+    // Create a TextField for the new name
+    TextField newNameField = new TextField();
+    newNameField.setPromptText("Enter new name");
+
     // Create labels
-    Label currentNameLabel = new Label("Current Name:");
-    currentNameLabel.setStyle("-fx-font-weight: bold;");
+    Label currentStudentLabel = new Label("Current Student:");
+    currentStudentLabel.setStyle("-fx-font-weight: bold;");
     Label newNameLabel = new Label("New Name:");
     newNameLabel.setStyle("-fx-font-weight: bold;");
     Label gradeLabel = new Label("New Grade Level:");
     gradeLabel.setStyle("-fx-font-weight: bold;");
 
     // Layout
-    VBox content = new VBox(currentNameLabel, currentNameField, newNameLabel, newNameField, gradeLabel, gradeComboBox);
+    VBox content = new VBox(currentStudentLabel, studentComboBox, newNameLabel, newNameField, gradeLabel, gradeComboBox);
     content.setSpacing(10);
     dialog.getDialogPane().setContent(content);
 
@@ -455,16 +483,17 @@ public class MainPageController {
     // Process input
     dialog.setResultConverter(dialogButton -> {
       if (dialogButton == editButtonType) {
-        String currentName = currentNameField.getText();
+        String currentStudentName = studentComboBox.getValue();
         String newName = newNameField.getText();
-        String newGradeLevel = gradeComboBox.getValue(); // Retrieve selected grade
+        String newGradeLevel = gradeComboBox.getValue();
 
-        if (currentName == null || currentName.isEmpty() || newName == null || newName.isEmpty()
-            || newGradeLevel == null || newGradeLevel.isEmpty()) {
+        if (currentStudentName == null || currentStudentName.isEmpty() ||
+                newName == null || newName.isEmpty() ||
+                newGradeLevel == null || newGradeLevel.isEmpty()) {
           ViewUtils.showError("All fields are required.");
           return null;
         }
-        return new String[] { currentName, newName, newGradeLevel };
+        return new String[]{currentStudentName, newName, newGradeLevel};
       }
       return null;
     });
