@@ -110,10 +110,6 @@ public class RegisterParentController {
       // If there is an error, show an alert
       showError("Registration Failed", result);
     } else {
-      // If successful, transition to the main page (or another view)
-      // showSuccess("Registration Successful", "Your account has been created
-      // successfully!");
-      // Load the main page (replace with your actual main page FXML)
       try {
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
@@ -123,6 +119,7 @@ public class RegisterParentController {
         MainPageController mainController = loader.getController();
         mainController.updateParentsTable(); // Refresh the parent table
         mainController.selectParentsTab(); // Select the Parents tab
+        mainController.goToParentsTab(); // Navigate to the Parents tab
 
         // Get the current stage
         Stage stage = (Stage) getStartedButton.getScene().getWindow();
