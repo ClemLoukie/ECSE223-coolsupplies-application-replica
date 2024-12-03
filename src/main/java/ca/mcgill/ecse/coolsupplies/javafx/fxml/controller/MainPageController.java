@@ -723,6 +723,15 @@ public class MainPageController {
 
   @FXML
   public void editParentsClicked(ActionEvent event) {
+    // Check if any rows in the table have been selected
+    ObservableList<ParentTableRow> selectedRows = FXCollections.observableArrayList();
+
+    for (ParentTableRow row : parentsTableView.getItems()) {
+      if (row.isSelected()) {
+        selectedRows.add(row);
+      }
+    }
+
     // Create a custom dialog
     Dialog<String[]> dialog = new Dialog<>();
     dialog.setTitle("Edit Parent");
@@ -731,9 +740,22 @@ public class MainPageController {
     // Apply yellow background to the entire dialog pane
     dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
 
+    // Create a ComboBox for parent email selection
+    ComboBox<String> emailComboBox = new ComboBox<>();
+    emailComboBox.setPromptText("Select parent's email");
+
+    // Populate the ComboBox with available parent emails
+    List<TOParent> parents = CoolSuppliesFeatureSet1Controller.getParents();
+    for (TOParent parent : parents) {
+      emailComboBox.getItems().add(parent.getEmail());
+    }
+
+    // Pre-select the email of the first selected parent, if any rows are selected
+    if (!selectedRows.isEmpty()) {
+      emailComboBox.setValue(selectedRows.get(0).getParentName());
+    }
+
     // Create fields for input
-    TextField emailField = new TextField();
-    emailField.setPromptText("Enter parent's email");
     TextField newPasswordField = new TextField();
     newPasswordField.setPromptText("Enter new password");
     TextField newNameField = new TextField();
@@ -752,8 +774,8 @@ public class MainPageController {
     newPhoneNumberLabel.setStyle("-fx-font-weight: bold;");
 
     // Layout
-    VBox content = new VBox(emailLabel, emailField, newPasswordLabel, newPasswordField, newNameLabel, newNameField,
-        newPhoneNumberLabel, newPhoneNumberField);
+    VBox content = new VBox(emailLabel, emailComboBox, newPasswordLabel, newPasswordField, newNameLabel, newNameField,
+            newPhoneNumberLabel, newPhoneNumberField);
     content.setSpacing(10);
     dialog.getDialogPane().setContent(content);
 
@@ -764,13 +786,13 @@ public class MainPageController {
     // Process input
     dialog.setResultConverter(dialogButton -> {
       if (dialogButton == editButtonType) {
-        String email = emailField.getText();
+        String email = emailComboBox.getValue();
         String newPassword = newPasswordField.getText();
         String newName = newNameField.getText();
         String newPhoneNumber = newPhoneNumberField.getText();
 
         // Validate input
-        if (newPassword.isEmpty() || newName.isEmpty() || newPhoneNumber.isEmpty()) {
+        if (email == null || email.isEmpty() || newPassword.isEmpty() || newName.isEmpty() || newPhoneNumber.isEmpty()) {
           ViewUtils.showError("All fields are required.");
           return null;
         }
@@ -782,7 +804,7 @@ public class MainPageController {
           return null;
         }
 
-        return new String[] { email, newPassword, newName, newPhoneNumber };
+        return new String[]{email, newPassword, newName, newPhoneNumber};
       }
       return null;
     });
@@ -805,8 +827,18 @@ public class MainPageController {
     });
   }
 
+
   @FXML
   public void editStudentsOfParentClicked(ActionEvent event) {
+    // Check for selected rows in the table
+    ObservableList<ParentTableRow> selectedRows = FXCollections.observableArrayList();
+    for (ParentTableRow row : parentsTableView.getItems()) {
+      if (row.isSelected()) {
+        selectedRows.add(row);
+      }
+    }
+
+    // Create a custom dialog
     Dialog<String[]> dialog = new Dialog<>();
     dialog.setTitle("Edit Students of Parent");
     dialog.setHeaderText("Edit Students of an Existing Parent");
@@ -823,10 +855,22 @@ public class MainPageController {
     studentLabel.setStyle("-fx-font-weight: bold;");
 
     // Initialize choice boxes
-    ChoiceBox<String> parentBox;
+    ChoiceBox<String> parentBox = new ChoiceBox<>();
     ChoiceBox<String> operationBox = new ChoiceBox<>(FXCollections.observableArrayList("Add", "Remove"));
     ChoiceBox<String> studentBox = new ChoiceBox<>();
 
+    // Populate parentBox with parent emails
+    List<TOParent> parents = CoolSuppliesFeatureSet1Controller.getParents();
+    for (TOParent parent : parents) {
+      parentBox.getItems().add(parent.getEmail());
+    }
+
+    // Pre-select the parent email from the selected row if available
+    if (!selectedRows.isEmpty()) {
+      parentBox.setValue(selectedRows.get(0).getParentName());
+    }
+
+    // Students description area
     Text studentsDescription = new Text("Students of parent:");
     studentsDescription.setStyle("-fx-font-weight: bold;");
     Text studentsText = new Text();
@@ -834,16 +878,9 @@ public class MainPageController {
     VBox studentListBox = new VBox(studentsDescription, scrollPane);
     studentListBox.setVisible(false);
 
-    // Get parent options
-    ObservableList<String> parentOptions = FXCollections.observableArrayList();
-    for (TOParent p : CoolSuppliesFeatureSet1Controller.getParents()) {
-      parentOptions.add(p.getEmail());
-    }
-    parentBox = new ChoiceBox<>(parentOptions);
-
-    // VBox
+    // Layout
     VBox content = new VBox(parentLabel, parentBox, operationLabel, operationBox, studentLabel, studentBox,
-        studentsDescription, scrollPane);
+            studentsDescription, scrollPane);
     content.setSpacing(10);
     dialog.getDialogPane().setContent(content);
 
@@ -851,41 +888,24 @@ public class MainPageController {
     ButtonType editButtonType = new ButtonType("Done", ButtonBar.ButtonData.OK_DONE);
     dialog.getDialogPane().getButtonTypes().add(editButtonType);
 
-    parentBox.setOnAction(action -> {
-      if (parentBox.getValue() != null) {
-        if (operationBox.getValue() != null) {
-          updateStudentBox(parentBox, operationBox, studentBox);
-        }
-        List<TOStudent> studentsOfParent = CoolSuppliesFeatureSet6Controller.getStudentsOfParent(parentBox.getValue());
-        studentsText.setText(String.join(", ", studentsOfParent.stream().map(s -> s.getName()).toList()));
-        studentListBox.setVisible(true);
-      }
-    });
+    // Populate studentBox based on parent and operation selection
+    parentBox.setOnAction(action -> updateStudentBoxAndDescription(parentBox, operationBox, studentBox, studentsText, studentListBox));
+    operationBox.setOnAction(action -> updateStudentBoxAndDescription(parentBox, operationBox, studentBox, studentsText, studentListBox));
 
-    operationBox.setOnAction(action -> {
-
-      if (parentBox.getValue() != null) {
-        if (operationBox.getValue() != null) {
-          updateStudentBox(parentBox, operationBox, studentBox);
-        }
-        List<TOStudent> studentsOfParent = CoolSuppliesFeatureSet6Controller.getStudentsOfParent(parentBox.getValue());
-        studentsText.setText(String.join(", ", studentsOfParent.stream().map(s -> s.getName()).toList()));
-        studentListBox.setVisible(true);
-      }
-    });
-
+    // Handle dialog result
     dialog.setResultConverter(dialogButton -> {
       if (dialogButton == editButtonType) {
         String parent = parentBox.getValue();
         String operation = operationBox.getValue();
         String studentName = studentBox.getValue();
 
-        if (CoolSuppliesFeatureSet2Controller.getParentName(studentName) != null && operation.equals("Add")) {
+        if (operation != null && operation.equals("Add") &&
+                CoolSuppliesFeatureSet2Controller.getParentName(studentName) != null) {
           ViewUtils.showError("Student already has a parent");
           return null;
-
         }
-        return new String[] { parent, operation, studentName };
+
+        return new String[]{parent, operation, studentName};
       }
       return null;
     });
@@ -908,19 +928,47 @@ public class MainPageController {
         if (!response.isEmpty()) {
           ViewUtils.showError(response);
         } else {
-          // After the student is added or removed, we need to update the grade level
-          // table
-
-          // Get the grade level of the student
+          // Update the table for the student's grade level
           TOStudent studentInfo = CoolSuppliesFeatureSet2Controller.getStudent(student);
           String studentGradeLevel = studentInfo != null ? studentInfo.getGradeLevel() : null;
 
-          // Now update the table for the student's grade
           updateStudentsTable(studentGradeLevel);
         }
       }
     });
+  }
 
+  // Helper method to update the student dropdown and description box
+  private void updateStudentBoxAndDescription(ChoiceBox<String> parentBox, ChoiceBox<String> operationBox,
+                                              ChoiceBox<String> studentBox, Text studentsText, VBox studentListBox) {
+    if (parentBox.getValue() != null) {
+      String parentEmail = parentBox.getValue();
+      List<TOStudent> studentsOfParent = CoolSuppliesFeatureSet6Controller.getStudentsOfParent(parentEmail);
+
+      // Update student list in the scroll pane
+      studentsText.setText(String.join(", ", studentsOfParent.stream().map(TOStudent::getName).toList()));
+      studentListBox.setVisible(true);
+
+      // Update student dropdown based on operation
+      if (operationBox.getValue() != null) {
+        List<TOStudent> allStudents = CoolSuppliesFeatureSet2Controller.getStudents();
+        studentBox.getItems().clear();
+
+        if (operationBox.getValue().equals("Add")) {
+          // Only show students not assigned to the selected parent
+          for (TOStudent student : allStudents) {
+            if (CoolSuppliesFeatureSet2Controller.getParentName(student.getName()) == null) {
+              studentBox.getItems().add(student.getName());
+            }
+          }
+        } else if (operationBox.getValue().equals("Remove")) {
+          // Only show students already assigned to the selected parent
+          for (TOStudent student : studentsOfParent) {
+            studentBox.getItems().add(student.getName());
+          }
+        }
+      }
+    }
   }
 
   @FXML
@@ -1621,10 +1669,20 @@ public class MainPageController {
 
   @FXML
   public void editItemsClicked(ActionEvent event) {
-    // Ensure a bundle is selected
+    // Check if a bundle is selected
     if (selectedBundle == null) {
       ViewUtils.showError("Please select a bundle to edit items.");
       return;
+    }
+
+    // Try to get the list of selected rows (where checkboxes are ticked)
+    ObservableList<ItemTableRow> selectedRows = FXCollections.observableArrayList();
+
+    // Loop through the items in the table view and add the selected rows to the ObservableList
+    for (ItemTableRow row : itemsTableView.getItems()) {
+      if (row.isSelected()) {
+        selectedRows.add(row);
+      }
     }
 
     // Create a custom dialog
@@ -1635,27 +1693,40 @@ public class MainPageController {
     // Apply yellow background to the entire dialog pane
     dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
 
-    // Create fields for input
-    TextField currentNameField = new TextField();
-    currentNameField.setPromptText("Enter current item name");
+    // Create a ComboBox for item name selection
+    ComboBox<String> itemNameComboBox = new ComboBox<>();
+    itemNameComboBox.setPromptText("Select current item");
+
+    // Populate ComboBox with item names from the table
+    for (ItemTableRow row : itemsTableView.getItems()) {
+      itemNameComboBox.getItems().add(row.getItemName());
+    }
+
+    // Create a ComboBox for new purchase level selection
+    ComboBox<String> levelComboBox = new ComboBox<>();
+    levelComboBox.setPromptText("Select new purchase level");
+    levelComboBox.getItems().addAll("Mandatory", "Recommended", "Optional");
+
+    // Create a TextField for the new quantity
     TextField newQuantityField = new TextField();
     newQuantityField.setPromptText("Enter new quantity");
 
-    ComboBox<String> newLevelComboBox = new ComboBox<>();
-    newLevelComboBox.setPromptText("Select new purchase level");
-    newLevelComboBox.getItems().addAll("Mandatory", "Recommended", "Optional");
-
-    // Create labels
-    Label currentNameLabel = new Label("Current Name:");
-    currentNameLabel.setStyle("-fx-font-weight: bold;");
+    // Create labels for input fields
+    Label itemNameLabel = new Label("Item Name:");
+    itemNameLabel.setStyle("-fx-font-weight: bold;");
     Label quantityLabel = new Label("New Quantity:");
     quantityLabel.setStyle("-fx-font-weight: bold;");
     Label levelLabel = new Label("New Purchase Level:");
     levelLabel.setStyle("-fx-font-weight: bold;");
 
+    // Pre-fill the ComboBox with the item name if a row is selected
+    if (!selectedRows.isEmpty()) {
+      ItemTableRow selectedRow = selectedRows.get(0); // Use the first selected row
+      itemNameComboBox.setValue(selectedRow.getItemName()); // Pre-fill ComboBox with selected item name
+    }
+
     // Layout
-    VBox content = new VBox(currentNameLabel, currentNameField, quantityLabel, newQuantityField, levelLabel,
-        newLevelComboBox);
+    VBox content = new VBox(itemNameLabel, itemNameComboBox, quantityLabel, newQuantityField, levelLabel, levelComboBox);
     content.setSpacing(10);
     dialog.getDialogPane().setContent(content);
 
@@ -1666,13 +1737,14 @@ public class MainPageController {
     // Process input
     dialog.setResultConverter(dialogButton -> {
       if (dialogButton == editButtonType) {
-        String currentName = currentNameField.getText();
+        String itemName = itemNameComboBox.getValue();
         String newQuantityText = newQuantityField.getText();
-        String newLevel = newLevelComboBox.getValue();
+        String newLevel = levelComboBox.getValue();
 
         // Validate input
-        if (currentName == null || currentName.isEmpty() || newQuantityText == null || newQuantityText.isEmpty()
-            || newLevel == null || newLevel.isEmpty()) {
+        if (itemName == null || itemName.isEmpty() ||
+                newQuantityText == null || newQuantityText.isEmpty() ||
+                newLevel == null || newLevel.isEmpty()) {
           ViewUtils.showError("All fields are required.");
           return null;
         }
@@ -1684,28 +1756,34 @@ public class MainPageController {
           return null;
         }
 
-        return new String[] { currentName, newQuantityText, newLevel };
+        return new String[]{itemName, newQuantityText, newLevel};
       }
       return null;
     });
 
     dialog.showAndWait().ifPresent(result -> {
-      String currentName = result[0];
-      int newQuantity = Integer.parseInt(result[1]);
-      String newLevel = result[2];
+      if (result != null) {
+        String itemName = result[0];
+        int newQuantity = Integer.parseInt(result[1]);
+        String newLevel = result[2];
 
-      // Call the controller's updateBundleItem method
-      String response = CoolSuppliesFeatureSet5Controller.updateBundleItem(currentName, selectedBundle, newQuantity,
-          newLevel);
+        // Call the controller's updateBundleItem method
+        String response = CoolSuppliesFeatureSet5Controller.updateBundleItem(itemName, selectedBundle, newQuantity, newLevel);
 
-      if (response.isEmpty()) {
-        // ViewUtils.showSuccess("Item updated successfully in the bundle.");
-        updateItemsTable(selectedBundle); // Refresh the items table for the selected bundle
-      } else {
-        ViewUtils.showError(response);
+        if (response.isEmpty()) {
+          // ViewUtils.showSuccess("Item updated successfully in the bundle.");
+          updateItemsTable(selectedBundle); // Refresh the items table for the selected bundle
+        } else {
+          ViewUtils.showError(response);
+        }
       }
     });
   }
+
+
+
+
+
 
   @FXML
   public void deleteItemsClicked(ActionEvent event) {
@@ -2038,10 +2116,12 @@ public class MainPageController {
     dialog.getDialogPane().setStyle("-fx-background-color: FEDC67;");
 
     // Create fields for input
-    TextField nameField = new TextField();
-    nameField.setPromptText("Enter item's name");
+    ComboBox<String> nameComboBox = new ComboBox<>();
+    nameComboBox.setPromptText("Select item's name");
+
     TextField newPriceField = new TextField();
     newPriceField.setPromptText("Enter new price");
+
     TextField newNameField = new TextField();
     newNameField.setPromptText("Enter new name");
 
@@ -2053,8 +2133,31 @@ public class MainPageController {
     Label newNameLabel = new Label("New Name:");
     newNameLabel.setStyle("-fx-font-weight: bold;");
 
+    // Populate the ComboBox with item names
+    ObservableList<AllItemsTableRow> items = allItemsTableView.getItems(); // Assuming itemsTableView is properly initialized
+    ObservableList<String> itemNames = FXCollections.observableArrayList();
+    for (AllItemsTableRow item : items) {
+      itemNames.add(item.getItemName());
+    }
+
+    // Set the items in the ComboBox
+    nameComboBox.setItems(itemNames);
+
+    // Pre-fill the selected item's name if a checkbox is selected
+    AllItemsTableRow selectedRow = null;
+    for (AllItemsTableRow row : items) {
+      if (row.isSelected()) {
+        selectedRow = row;
+        break; // Stop at the first selected row
+      }
+    }
+
+    if (selectedRow != null) {
+      nameComboBox.setValue(selectedRow.getItemName()); // Pre-fill the selected item's name
+    }
+
     // Layout
-    VBox content = new VBox(nameLabel, nameField, newPriceLabel, newPriceField, newNameLabel, newNameField);
+    VBox content = new VBox(nameLabel, nameComboBox, newPriceLabel, newPriceField, newNameLabel, newNameField);
     content.setSpacing(10);
     dialog.getDialogPane().setContent(content);
 
@@ -2065,24 +2168,25 @@ public class MainPageController {
     // Process input
     dialog.setResultConverter(dialogButton -> {
       if (dialogButton == editButtonType) {
-        String name = nameField.getText();
+        String name = nameComboBox.getValue();
         String newPrice = newPriceField.getText();
         String newName = newNameField.getText();
 
         // Validate input
-        if (newPrice.isEmpty() || newName.isEmpty()) {
+        if (name == null || name.isEmpty() || newPrice.isEmpty() || newName.isEmpty()) {
           ViewUtils.showError("All fields are required.");
           return null;
         }
 
         try {
-          Integer.parseInt(newPrice); // Validate that phone number is numeric
+          Integer.parseInt(newPrice); // Validate that the price is numeric
         } catch (NumberFormatException e) {
-          ViewUtils.showError("Price number must be a valid number.");
+          ViewUtils.showError("Price must be a valid number.");
           return null;
         }
+
         if (Integer.parseInt(newPrice) < 0) {
-          ViewUtils.showError("An item price must be positive.");
+          ViewUtils.showError("Price must be positive.");
           return null;
         }
 
@@ -2092,21 +2196,27 @@ public class MainPageController {
     });
 
     dialog.showAndWait().ifPresent(result -> {
-      String name = result[0];
-      int newPrice = Integer.parseInt(result[1]);
-      String newName = result[2];
+      if (result != null) {
+        String name = result[0];
+        int newPrice = Integer.parseInt(result[1]);
+        String newName = result[2];
 
-      // Call the controller method to update the parent
-      String response = CoolSuppliesFeatureSet3Controller.updateItem(name, newName, newPrice);
+        // Call the controller method to update the item
+        String response = CoolSuppliesFeatureSet3Controller.updateItem(name, newName, newPrice);
 
-      if (response.isEmpty()) {
-        // ViewUtils.showSuccess("Item details updated successfully.");
-        updateItemTable();
-      } else {
-        ViewUtils.showError(response);
+        if (response.isEmpty()) {
+          // ViewUtils.showSuccess("Item details updated successfully.");
+          updateItemTable();
+        } else {
+          ViewUtils.showError(response);
+        }
       }
     });
   }
+
+
+
+
 
   @FXML
   public void deleteItemClicked(ActionEvent event) {
