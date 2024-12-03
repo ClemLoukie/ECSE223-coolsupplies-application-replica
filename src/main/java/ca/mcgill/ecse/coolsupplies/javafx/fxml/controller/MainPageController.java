@@ -142,6 +142,9 @@ public class MainPageController {
 
   // OTHER
   @FXML
+  private TabPane tabPane;
+  
+  @FXML
   private TextField searchTextField;
 
   @FXML
@@ -603,6 +606,10 @@ public class MainPageController {
   }
 
   // PARENTS TAB
+
+  public void selectParentsTab() {
+    tabPane.getSelectionModel().select(ParentsTab);
+  }
 
   private void initializeParentsTable() {
     // Bind properties to the FXML-defined columns

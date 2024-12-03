@@ -209,25 +209,7 @@ public class AdminPasswordController {
 
     if (response.isEmpty()) {
       passwordField.clear();
-      try {
-        // Load the main page FXML
-        FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
-
-        // Set the new scene
-        Scene scene = new Scene(loader.load());
-        Stage stage = (Stage) confirmChange.getScene().getWindow(); // Get the current stage
-        stage.setScene(scene);
-        stage.show();
-      } catch (IOException e) {
-        // Show an alert if loading fails
-        Alert alert = new Alert(AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText("Could not load main page");
-        alert.setContentText("An error occurred while trying to load the main page: " + e.getMessage());
-        alert.showAndWait();
-      }
-      ViewUtils.showSuccess("Admin password updated successfully.");
+      // ViewUtils.showSuccess("Admin password updated successfully.");
     } else {
       showError(response);
     }

@@ -53,14 +53,20 @@ public class RegisterParentController {
   @FXML
   void backClicked(ActionEvent event) {
     try {
-      // Load the main page FXML
       FXMLLoader loader = new FXMLLoader(
           getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
+      javafx.scene.Parent mainPage = loader.load();
+
+      // Get the controller and update the view
+      MainPageController mainController = loader.getController();
+      mainController.updateParentsTable(); // Refresh the parent table
+      mainController.selectParentsTab(); // Select the Parents tab
+
+      // Get the current stage
+      Stage stage = (Stage) getStartedButton.getScene().getWindow();
 
       // Set the new scene
-      Scene scene = new Scene(loader.load());
-      Stage stage = (Stage) getStartedButton.getScene().getWindow(); // Get the current stage
-      stage.setScene(scene);
+      stage.setScene(new Scene(mainPage));
       stage.show();
     } catch (IOException e) {
       // Show an alert if loading fails
@@ -81,7 +87,7 @@ public class RegisterParentController {
     String phoneNumberText = phoneField.getText();
 
     // Ensure all fields are filled in
-    if (email.isEmpty() || password.isEmpty()  || name.isEmpty()) {
+    if (email.isEmpty() || password.isEmpty() || name.isEmpty()) {
       showError("Registration Failed", "Please fill in all required fields.");
       return;
     }
@@ -103,25 +109,25 @@ public class RegisterParentController {
       showError("Registration Failed", result);
     } else {
       // If successful, transition to the main page (or another view)
-      showSuccess("Registration Successful", "Your account has been created successfully!");
+      // showSuccess("Registration Successful", "Your account has been created
+      // successfully!");
       // Load the main page (replace with your actual main page FXML)
       try {
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/ca/mcgill/ecse/coolsupplies/javafx/fxml/MainPage.fxml"));
-        javafx.scene.Parent listOfParentsPage = loader.load();
+        javafx.scene.Parent mainPage = loader.load();
 
+        // Get the controller and update the view
         MainPageController mainController = loader.getController();
         mainController.updateParentsTable(); // Refresh the parent table
-
+        mainController.selectParentsTab(); // Select the Parents tab
 
         // Get the current stage
-        Stage stage = (Stage) getStartedButton.getScene().getWindow(); // (Stage) ((Node)
-                                                                       // event.getSource()).getScene().getWindow();
+        Stage stage = (Stage) getStartedButton.getScene().getWindow();
 
         // Set the new scene
-        stage.setScene(new Scene(listOfParentsPage));
+        stage.setScene(new Scene(mainPage));
         stage.show();
-
       } catch (IOException e) {
         e.printStackTrace();
         showError("Error", "Unable to load the main page.");
