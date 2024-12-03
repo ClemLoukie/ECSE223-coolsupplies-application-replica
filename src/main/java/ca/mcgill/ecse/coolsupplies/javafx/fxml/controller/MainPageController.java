@@ -41,6 +41,8 @@ public class MainPageController {
   @FXML
   private TableView<StudentTableRow> studentsTableView;
   @FXML
+  private TableColumn<StudentTableRow, CheckBox> studentSelectColumn;
+  @FXML
   private TableColumn<StudentTableRow, String> gradeNameColumn;
   @FXML
   private TableColumn<StudentTableRow, String> studentNameColumn;
@@ -236,6 +238,7 @@ public class MainPageController {
 
   private void initializeStudentsTable() {
     // Bind properties to the FXML-defined columns
+    studentSelectColumn.setCellValueFactory(new PropertyValueFactory<>("selectCheckBox"));
     gradeNameColumn.setCellValueFactory(new PropertyValueFactory<>("gradeName"));
     studentNameColumn.setCellValueFactory(new PropertyValueFactory<>("studentName"));
     studentParentColumn.setCellValueFactory(new PropertyValueFactory<>("studentParent"));
@@ -250,7 +253,7 @@ public class MainPageController {
     }
 
     List<StudentTableRow> rows = allStudents.stream().map(student -> {
-      return new StudentTableRow(student.getGradeLevel(), student.getName(),
+      return new StudentTableRow(new CheckBox(), student.getGradeLevel(), student.getName(),
           CoolSuppliesFeatureSet2Controller.getParentName(student.getName()));
     }).toList();
 
@@ -265,7 +268,7 @@ public class MainPageController {
                                                                                                                  // getGradeLevel()
                                                                                                                  // here
         .map(student -> {
-          return new StudentTableRow(student.getGradeLevel(), student.getName(),
+          return new StudentTableRow(new CheckBox(), student.getGradeLevel(), student.getName(),
               CoolSuppliesFeatureSet2Controller.getParentName(student.getName()));
         }).toList();
 
@@ -549,16 +552,29 @@ public class MainPageController {
   }
 
   public static class StudentTableRow {
+    private CheckBox selectCheckBox;
     private String gradeName;
     private String studentName;
     private String studentParent;
 
     private boolean isSelected;
 
-    public StudentTableRow(String gradeName, String studentName, String studentParent) {
+    public StudentTableRow(CheckBox selectCheckBox, String gradeName, String studentName, String studentParent) {
+      this.selectCheckBox = selectCheckBox;
       this.gradeName = gradeName;
       this.studentName = studentName;
       this.studentParent = studentParent;
+
+      // Add listener to checkbox to update selection when the checkbox is checked or unchecked
+      selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+        setSelected(newValue); // Update the row's selection state
+      });
+      // Initialize selection state
+      setSelected(selectCheckBox.isSelected());
+    }
+
+    public CheckBox getSelectCheckBox() {
+      return selectCheckBox;
     }
 
     public String getGradeName() {
