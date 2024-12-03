@@ -381,7 +381,7 @@ public class MainPageController {
       String response = CoolSuppliesFeatureSet2Controller.addStudent(name, gradeLevel);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Student added successfully.");
+        // ViewUtils.showSuccess("Student added successfully.");
         if (gradeLevel.equals(selectedGradeLevel)) {
           updateStudentsTable(selectedGradeLevel);
         } else if (selectedGradeLevel == null) {
@@ -460,7 +460,7 @@ public class MainPageController {
       String response = CoolSuppliesFeatureSet2Controller.updateStudent(currentName, newName, newGradeLevel);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Student updated successfully.");
+        // ViewUtils.showSuccess("Student updated successfully.");
         updateStudentsTable(selectedGradeLevel);
       } else {
         ViewUtils.showError(response);
@@ -501,7 +501,7 @@ public class MainPageController {
         String result = CoolSuppliesFeatureSet2Controller.deleteStudent(studentNameToDelete.trim());
 
         if (result.isEmpty()) {
-          ViewUtils.showSuccess("Student(s) deleted successfully.");
+          // ViewUtils.showSuccess("Student(s) deleted successfully.");
           // Refresh the table for the specific grade level
           updateStudentsTable(selectedGradeLevel);
         } else {
@@ -526,7 +526,7 @@ public class MainPageController {
           String result = CoolSuppliesFeatureSet2Controller.deleteStudent(trimmedEmail);
 
           if (result.isEmpty()) {
-            ViewUtils.showSuccess("Student " + trimmedEmail + " deleted successfully.");
+            // ViewUtils.showSuccess("Student " + trimmedEmail + " deleted successfully.");
             updateStudentsTable(selectedGradeLevel);
           } else {
             ViewUtils.showError("Error deleting " + trimmedEmail + ": " + result);
@@ -745,7 +745,7 @@ public class MainPageController {
       String response = CoolSuppliesFeatureSet1Controller.updateParent(email, newPassword, newName, newPhoneNumber);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Parent details updated successfully.");
+        // ViewUtils.showSuccess("Parent details updated successfully.");
         updateParentsTable();
       } else {
         ViewUtils.showError(response);
@@ -905,7 +905,7 @@ public class MainPageController {
       if (!parentEmailToDelete.contains(",")) {
         String result = CoolSuppliesFeatureSet1Controller.deleteParent(parentEmailToDelete.trim());
         if (result.isEmpty()) {
-          ViewUtils.showSuccess("Parent deleted successfully.");
+          // ViewUtils.showSuccess("Parent deleted successfully.");
           // Refresh the parent table
           updateParentsTable();
         } else {
@@ -919,7 +919,7 @@ public class MainPageController {
             String result = CoolSuppliesFeatureSet1Controller.deleteParent(trimmedEmail);
 
             if (result.isEmpty()) {
-              ViewUtils.showSuccess("Parent " + trimmedEmail + " deleted successfully.");
+              // ViewUtils.showSuccess("Parent " + trimmedEmail + " deleted successfully.");
               updateParentsTable();
             } else {
               ViewUtils.showError("Error deleting " + trimmedEmail + ": " + result);
@@ -1246,7 +1246,7 @@ public class MainPageController {
       String response = CoolSuppliesFeatureSet4Controller.addBundle(name, discount, gradeLevel);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Bundle added successfully.");
+        // ViewUtils.showSuccess("Bundle added successfully.");
         refreshBundleButtons(); // Refresh the bundles list dynamically
         updateItemsTable();
       } else {
@@ -1349,7 +1349,7 @@ public class MainPageController {
           newGradeLevel);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Bundle updated successfully.");
+        // ViewUtils.showSuccess("Bundle updated successfully.");
         refreshBundleButtons(); // Refresh the bundles list dynamically
         // Update `selectedBundle` reference and labels explicitly
         selectedBundle = newName; // Update the `selectedBundle` name to the new name
@@ -1441,7 +1441,7 @@ public class MainPageController {
       String response = CoolSuppliesFeatureSet4Controller.updateBundle(bundleName, newName, newDiscount, newGradeLevel);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Bundle updated successfully.");
+        // ViewUtils.showSuccess("Bundle updated successfully.");
         refreshBundleButtons(); // Refresh the bundle UI
 
       } else {
@@ -1460,7 +1460,7 @@ public class MainPageController {
     String response = CoolSuppliesFeatureSet4Controller.deleteBundle(selectedBundle);
 
     if (response.isEmpty()) {
-      ViewUtils.showSuccess("Bundle removed successfully.");
+      // ViewUtils.showSuccess("Bundle removed successfully.");
       updateItemsTable();
       refreshBundleButtons(); // Ensure UI reflects the removal
     } else {
@@ -1554,7 +1554,7 @@ public class MainPageController {
       String response = CoolSuppliesFeatureSet5Controller.addBundleItem(quantity, level, name, selectedBundle);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Item added successfully to the bundle.");
+        // ViewUtils.showSuccess("Item added successfully to the bundle.");
         updateItemsTable(selectedBundle); // Refresh the table for the selected bundle
       } else {
         ViewUtils.showError(response);
@@ -1642,7 +1642,7 @@ public class MainPageController {
           newLevel);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Item updated successfully in the bundle.");
+        // ViewUtils.showSuccess("Item updated successfully in the bundle.");
         updateItemsTable(selectedBundle); // Refresh the items table for the selected bundle
       } else {
         ViewUtils.showError(response);
@@ -1685,7 +1685,7 @@ public class MainPageController {
         // Proceed with deleting the item by name
         String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemToDelete, selectedBundle);
         if (result.isEmpty()) {
-          ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from the bundle.");
+          // ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from the bundle.");
           updateItemsTable(selectedBundle);
         } else {
           ViewUtils.showError(result);
@@ -1700,7 +1700,7 @@ public class MainPageController {
         String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemToDelete, selectedBundle);
 
         if (result.isEmpty()) {
-          ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from the bundle.");
+          // ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from the bundle.");
         } else {
           ViewUtils.showError("Error deleting " + itemToDelete + ": " + result);
         }
@@ -1961,7 +1961,7 @@ public class MainPageController {
       String response = CoolSuppliesFeatureSet3Controller.addItem(name, price);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Item added successfully.");
+        // ViewUtils.showSuccess("Item added successfully.");
         updateItemTable();
       } else {
         ViewUtils.showError(response);
@@ -2042,7 +2042,7 @@ public class MainPageController {
       String response = CoolSuppliesFeatureSet3Controller.updateItem(name, newName, newPrice);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess("Item details updated successfully.");
+        // ViewUtils.showSuccess("Item details updated successfully.");
         updateItemTable();
       } else {
         ViewUtils.showError(response);
@@ -2074,7 +2074,7 @@ public class MainPageController {
         // Proceed with deleting the parent by name
         String result = CoolSuppliesFeatureSet3Controller.deleteItem(itemNameToDelete.trim());
         if (result.isEmpty()) {
-          ViewUtils.showSuccess("Item deleted successfully.");
+          // ViewUtils.showSuccess("Item deleted successfully.");
           // Refresh the parent table
           updateItemTable();
         } else {
@@ -2090,7 +2090,7 @@ public class MainPageController {
         String result = CoolSuppliesFeatureSet3Controller.deleteItem(itemNameToDelete);
 
         if (result.isEmpty()) {
-          ViewUtils.showSuccess(itemNameToDelete + " deleted successfully.");
+          // ViewUtils.showSuccess(itemNameToDelete + " deleted successfully.");
         } else {
           ViewUtils.showError("Error deleting " + itemNameToDelete + ": " + result);
         }

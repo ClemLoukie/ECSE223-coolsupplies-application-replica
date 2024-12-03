@@ -724,7 +724,7 @@ public class OrderPageController {
       String resultMessage = CoolSuppliesFeatureOrderController.payForOrder(orderSelected.getOrderNumber(),
           authorizationCode);
       if (resultMessage.isEmpty()) {
-        showMessage("Order paid successfully!");
+        // showMessage("Order paid successfully!");
       } else {
         showError(resultMessage);
       }
@@ -781,7 +781,7 @@ public class OrderPageController {
           penaltyCode, authorizationCode);
 
       if (resultMessage.isEmpty()) {
-        showMessage("Penalty paid successfully!");
+        // showMessage("Penalty paid successfully!");
       } else {
         showError(resultMessage);
       }
@@ -800,7 +800,7 @@ public class OrderPageController {
     String resultMessage = CoolSuppliesFeatureOrderController.pickupOrder(orderSelected.getOrderNumber());
 
     if (resultMessage.isEmpty()) {
-      showMessage("Order picked up successfully!");
+      // showMessage("Order picked up successfully!");
       updateOrderTable();
     } else {
       showError(resultMessage);
@@ -960,8 +960,7 @@ public class OrderPageController {
           quantity);
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess(
-            "Item or Bundle " + name + " added successfully to order " + orderSelected.getOrderNumber() + ".");
+        // ViewUtils.showSuccess("Item or Bundle " + name + " added successfully to order " + orderSelected.getOrderNumber() + ".");
         updateListOfOrderItems();
         updateListOfOrderBundles(orderSelected.getOrderNumber());
       } else {
@@ -1033,8 +1032,7 @@ public class OrderPageController {
           orderSelected.getOrderNumber());
 
       if (response.isEmpty()) {
-        ViewUtils.showSuccess(
-            "Item or Bundle " + currentName + " updated successfully in order " + orderSelected.getOrderNumber() + ".");
+        // ViewUtils.showSuccess("Item or Bundle " + currentName + " updated successfully in order " + orderSelected.getOrderNumber() + ".");
         updateListOfOrderItems();
       } else {
         ViewUtils.showError(response);
@@ -1072,8 +1070,7 @@ public class OrderPageController {
         String result = CoolSuppliesFeatureOrderController.deleteItemFromOrder(itemToDelete.trim(),
             orderSelected.getOrderNumber());
         if (result.isEmpty()) {
-          ViewUtils.showSuccess("Item or Bundle " + itemToDelete + " deleted successfully from order "
-              + orderSelected.getOrderNumber() + ".");
+          // ViewUtils.showSuccess("Item or Bundle " + itemToDelete + " deleted successfully from order " + orderSelected.getOrderNumber() + ".");
           updateListOfOrderItems();
         } else {
           ViewUtils.showError(result);
@@ -1109,8 +1106,7 @@ public class OrderPageController {
             if (deletingBundle) {
               bundlesSelected.add(itemToDelete);
             }
-            ViewUtils.showSuccess("Item or Bundle " + itemToDelete + " deleted successfully from order "
-                + orderSelected.getOrderNumber() + ".");
+            // ViewUtils.showSuccess("Item or Bundle " + itemToDelete + " deleted successfully from order " + orderSelected.getOrderNumber() + ".");
           } else {
             ViewUtils.showError("Error deleting " + itemToDelete + ": " + result);
           }
