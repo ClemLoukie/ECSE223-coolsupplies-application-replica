@@ -77,7 +77,7 @@
                     <VBox prefHeight="453.0" prefWidth="858.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                         <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
                            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Students" />
-                        <Pane prefHeight="25.0" prefWidth="485.0" />
+                        <Pane prefHeight="25.0" prefWidth="545.0" />
                         <Button fx:id="addStudentsButton" layoutX="10.0" layoutY="10.0" onAction="#addStudentsClicked" text="+  Add" />
                             <Button fx:id="editStudentsButton" onAction="#editStudentsClicked" text="Edit">
                            <graphic>
@@ -92,15 +92,6 @@
                               <ImageView fitHeight="15" fitWidth="15">
                                  <image>
                                     <Image url="@pictures/delete.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                        <Button fx:id="sortStudentsButton" layoutX="747.0" layoutY="10.0" onAction="#sortStudentsClicked" text="Sort">
-                           <graphic>
-                              <ImageView fitHeight="15" fitWidth="15">
-                                 <image>
-                                    <Image url="@pictures/sort.png" />
                                  </image>
                               </ImageView>
                            </graphic>
@@ -137,7 +128,7 @@
                         <VBox prefHeight="436.0" prefWidth="996.0" spacing="10" style="-fx-padding: 10; -fx-background-color: FFFCF2; -fx-border-color: lightgray; -fx-border-radius: 5;">
                             <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Parents" />
-                        <Pane prefHeight="25.0" prefWidth="527.0" />
+                        <Pane prefHeight="25.0" prefWidth="587.0" />
                                 <Button fx:id="addParentsButton" onAction="#addParentsClicked" text="+  Add" />
                                 <Button fx:id="editParentsButton" onAction="#editParentsClicked" text="Edit Info">
                                     <graphic>
@@ -153,15 +144,6 @@
                                         <ImageView fitHeight="15" fitWidth="15">
                                             <image>
                                                 <Image url="@pictures/delete.png" />
-                                            </image>
-                                        </ImageView>
-                                    </graphic>
-                                </Button>
-                                <Button fx:id="sortParentsButton" layoutX="747.0" layoutY="10.0" onAction="#sortStudentsClicked" text="Sort">
-                                    <graphic>
-                                        <ImageView fitHeight="15" fitWidth="15">
-                                            <image>
-                                                <Image url="@pictures/sort.png" />
                                             </image>
                                         </ImageView>
                                     </graphic>
@@ -332,7 +314,7 @@
                            <HBox alignment="TOP_RIGHT" spacing="5" stylesheets="@pages/table-button.css">
                               <children>
                                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Items" />
-                                 <Pane prefHeight="25.0" prefWidth="661.0" />
+                                 <Pane prefHeight="25.0" prefWidth="720.0" />
                                  <Button fx:id="addItemButton" onAction="#addItemClicked" text="+  Add" />
                                  <Button fx:id="editItemButton" onAction="#editItemClicked" text="Edit">
                                     <graphic>
@@ -348,15 +330,6 @@
                                        <ImageView fitHeight="15" fitWidth="15">
                                           <image>
                                              <Image url="@pictures/delete.png" />
-                                          </image>
-                                       </ImageView>
-                                    </graphic>
-                                 </Button>
-                                 <Button fx:id="sortItemButton" layoutX="747.0" layoutY="10.0" onAction="#sortStudentsClicked" text="Sort">
-                                    <graphic>
-                                       <ImageView fitHeight="15" fitWidth="15">
-                                          <image>
-                                             <Image url="@pictures/sort.png" />
                                           </image>
                                        </ImageView>
                                     </graphic>

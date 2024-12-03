@@ -55,8 +55,6 @@ public class MainPageController {
   private Button editStudentsButton;
   @FXML
   private Button deleteStudentsButton;
-  @FXML
-  private Button sortStudentsButton;
 
   // PARENTS TAB
   @FXML
@@ -89,8 +87,6 @@ public class MainPageController {
   private Button addBundlesButton;
   @FXML
   private Button editBundlesButton;
-  @FXML
-  private Button sortBundlesButton;
 
   @FXML
   private Label gradeLabel;
@@ -543,18 +539,7 @@ public class MainPageController {
       }
     }
   }
-
-  @FXML
-  public void sortStudentsClicked(ActionEvent event) {
-    // Get the current items in the table
-    ObservableList<StudentTableRow> rows = studentsTableView.getItems();
-
-    // Sort the rows alphabetically by student name
-    rows.sort((row1, row2) -> row1.getStudentName().compareToIgnoreCase(row2.getStudentName()));
-
-    // Set the sorted list back to the table
-    studentsTableView.setItems(FXCollections.observableArrayList(rows));
-  }
+  
 
   public static class StudentTableRow {
     private CheckBox selectCheckBox;
@@ -1739,18 +1724,6 @@ public class MainPageController {
 
     }
   }
-
-  /*
-   * @FXML public void sortItemsClicked(ActionEvent event) { // Get the current
-   * items in the table ObservableList<ItemTableRow> rows =
-   * itemsTableView.getItems();
-   * 
-   * // Sort the rows alphabetically by item name rows.sort((row1, row2) ->
-   * row1.getItemName().compareToIgnoreCase(row2.getItemName()));
-   * 
-   * // Set the sorted list back to the table
-   * itemsTableView.setItems(FXCollections.observableArrayList(rows)); }
-   */
 
   public static class ItemTableRow {
     private CheckBox selectCheckBox;
