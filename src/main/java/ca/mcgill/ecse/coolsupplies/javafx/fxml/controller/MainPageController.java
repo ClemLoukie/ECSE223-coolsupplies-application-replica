@@ -69,7 +69,7 @@ public class MainPageController {
   @FXML
   private TableColumn<ParentTableRow, String> parentNameColumn;
   @FXML
-  private TableColumn<ParentTableRow, Integer> parentPhoneNumberColumn;
+  private TableColumn<ParentTableRow, String> parentPhoneNumberColumn;
   @FXML
   private TableColumn<ParentTableRow, String> parentNameOptionalColumn;
   @FXML
@@ -567,7 +567,8 @@ public class MainPageController {
       this.studentName = studentName;
       this.studentParent = studentParent;
 
-      // Add listener to checkbox to update selection when the checkbox is checked or unchecked
+      // Add listener to checkbox to update selection when the checkbox is checked or
+      // unchecked
       selectCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
         setSelected(newValue); // Update the row's selection state
       });
@@ -658,9 +659,10 @@ public class MainPageController {
   public void updateParentsTable() {
     List<TOParent> parents = CoolSuppliesFeatureSet1Controller.getParents();
 
-    List<ParentTableRow> rows = parents.stream()
-        .map(parent -> new ParentTableRow(new CheckBox(), parent.getEmail(), parent.getName(), parent.getPhoneNumber()))
-        .toList();
+    List<ParentTableRow> rows = parents.stream().map(parent -> {
+      String phoneNumber = parent.getPhoneNumber() == 0 ? "" : String.valueOf(parent.getPhoneNumber());
+      return new ParentTableRow(new CheckBox(), parent.getEmail(), parent.getName(), phoneNumber);
+    }).toList();
 
     parentsTableView.setItems(FXCollections.observableArrayList(rows));
   }
@@ -986,11 +988,11 @@ public class MainPageController {
     private CheckBox selectCheckBox;
     private String parentName;
     private String parentNameOptional;
-    private int parentPhoneNumber;
+    private String parentPhoneNumber;
     private boolean isSelected;
 
     public ParentTableRow(CheckBox selectCheckBox, String parentName, String parentNameOptional,
-        int parentPhoneNumber) {
+        String parentPhoneNumber) {
       this.selectCheckBox = selectCheckBox;
       this.parentName = parentName;
       this.parentNameOptional = parentNameOptional;
@@ -1014,7 +1016,7 @@ public class MainPageController {
       return parentNameOptional;
     }
 
-    public int getParentPhoneNumber() {
+    public String getParentPhoneNumber() {
       return parentPhoneNumber;
     }
 
@@ -1076,10 +1078,8 @@ public class MainPageController {
 
     List<TOBundleItem> items = CoolSuppliesFeatureSet5Controller.getBundleItems(bundleName);
 
-    List<ItemTableRow> rows = items.stream().map(
-        item -> new ItemTableRow(new CheckBox(), item.getGradeBundleName(), item.getItemName(), item.getQuantity(),
-                item.getLevel()))
-        .toList();
+    List<ItemTableRow> rows = items.stream().map(item -> new ItemTableRow(new CheckBox(), item.getGradeBundleName(),
+        item.getItemName(), item.getQuantity(), item.getLevel())).toList();
 
     itemsTableView.setItems(FXCollections.observableArrayList(rows));
     // Retrieve the selected bundle details
@@ -1109,10 +1109,8 @@ public class MainPageController {
       allBundleItems.addAll(CoolSuppliesFeatureSet5Controller.getBundleItems(bundleName));
     }
 
-    List<ItemTableRow> rows = allBundleItems.stream().map(
-        item -> new ItemTableRow(new CheckBox(), item.getGradeBundleName(), item.getItemName(), item.getQuantity(),
-                item.getLevel()))
-        .toList();
+    List<ItemTableRow> rows = allBundleItems.stream().map(item -> new ItemTableRow(new CheckBox(),
+        item.getGradeBundleName(), item.getItemName(), item.getQuantity(), item.getLevel())).toList();
 
     itemsTableView.setItems(FXCollections.observableArrayList(rows));
 
@@ -1706,7 +1704,8 @@ public class MainPageController {
         // Proceed with deleting the item by name
         String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemToDelete, selectedBundle);
         if (result.isEmpty()) {
-          // ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from the bundle.");
+          // ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from
+          // the bundle.");
           updateItemsTable(selectedBundle);
         } else {
           ViewUtils.showError(result);
@@ -1721,7 +1720,8 @@ public class MainPageController {
         String result = CoolSuppliesFeatureSet5Controller.deleteBundleItem(itemToDelete, selectedBundle);
 
         if (result.isEmpty()) {
-          // ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from the bundle.");
+          // ViewUtils.showSuccess("Item " + itemToDelete + " deleted successfully from
+          // the bundle.");
         } else {
           ViewUtils.showError("Error deleting " + itemToDelete + ": " + result);
         }

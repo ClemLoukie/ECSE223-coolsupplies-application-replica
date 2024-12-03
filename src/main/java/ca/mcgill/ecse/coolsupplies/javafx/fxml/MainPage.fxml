@@ -18,7 +18,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
+<VBox maxWidth="1.7976931348623157E308" prefHeight="600" prefWidth="1000.0" spacing="10" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.coolsupplies.javafx.fxml.controller.MainPageController">
 
 
     <!-- Header -->
@@ -108,10 +108,10 @@
                         </HBox>
                         <TableView fx:id="studentsTableView">
                             <columns>
-                           <TableColumn fx:id="studentSelectColumn" prefWidth="40.0" text="Select" />
+                           <TableColumn fx:id="studentSelectColumn" prefWidth="60.0" text="Select" />
                                 <TableColumn fx:id="gradeNameColumn" text="Grade" />
-                           <TableColumn fx:id="studentNameColumn" prefWidth="372.0" text="Name" />
-                           <TableColumn fx:id="studentParentColumn" prefWidth="371.0" text="Parent" />
+                           <TableColumn fx:id="studentNameColumn" prefWidth="332.0" text="Name" />
+                           <TableColumn fx:id="studentParentColumn" prefWidth="331.0" text="Parent" />
                             </columns>
                         </TableView>
 
@@ -280,9 +280,9 @@
                             <!-- Name Column -->
                             <TableColumn fx:id="itemNameColumn" prefWidth="229.0" text="Name" />
                             <!-- Quantity Column -->
-                            <TableColumn fx:id="itemQuantityColumn" prefWidth="214.0" text="Quantity" />
+                            <TableColumn fx:id="itemQuantityColumn" prefWidth="184.0" text="Quantity" />
                             <!-- Importance Column -->
-                            <TableColumn fx:id="itemImportanceColumn" prefWidth="214.0" text="Importance" />
+                            <TableColumn fx:id="itemImportanceColumn" prefWidth="184.0" text="Importance" />
                         </columns>
                     </TableView>
                 </children>
