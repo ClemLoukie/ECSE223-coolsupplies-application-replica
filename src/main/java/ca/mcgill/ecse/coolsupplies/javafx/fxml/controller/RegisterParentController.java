@@ -62,6 +62,8 @@ public class RegisterParentController {
       mainController.updateParentsTable(); // Refresh the parent table
       mainController.selectParentsTab(); // Select the Parents tab
 
+      mainController.goToParentsTab(); // Navigate to the Parents tab
+
       // Get the current stage
       Stage stage = (Stage) getStartedButton.getScene().getWindow();
 

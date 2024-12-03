@@ -29,6 +29,7 @@ import javafx.scene.control.Label;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Stack;
 import java.util.stream.Collectors;
 
 public class MainPageController {
@@ -147,6 +148,8 @@ public class MainPageController {
   private Button editItemButton;
 
   // OTHER
+
+
   @FXML
   private TabPane tabPane;
 
@@ -173,9 +176,21 @@ public class MainPageController {
     updateItemTable();
     updateGradeButtons(); // Populate grade buttons when the page loads
     updateBundleButtons(); // Populate bundle buttons when the page loads
+
   }
 
+
   // PAGE NAVIGATION BUTTONS
+
+  public void goToParentsTab() {
+    for (Tab tab : tabPane.getTabs()) {
+      if ("Parents".equals(tab.getText())) {
+        tabPane.getSelectionModel().select(tab);
+        return;
+      }
+    }
+    System.out.println("Parents tab not found!");
+  }
 
   @FXML
   public void adminClicked(ActionEvent event) {
