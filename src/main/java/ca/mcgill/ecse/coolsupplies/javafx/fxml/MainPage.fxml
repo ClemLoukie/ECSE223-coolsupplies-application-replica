@@ -79,7 +79,7 @@
                         <children>
                            <HBox prefHeight="25.0" prefWidth="649.0">
                               <children>
-                                    <Label prefHeight="25.0" prefWidth="627.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Students" />
+                                    <Label fx:id="studentsLabel" prefHeight="25.0" prefWidth="627.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="All Students" />
                               </children>
                            </HBox>
                            <HBox prefHeight="0.0" prefWidth="200.0">
@@ -188,10 +188,10 @@
         <!-- Main Content -->
         <HBox prefHeight="393.0" prefWidth="998.0" spacing="20" style="-fx-padding: 10; -fx-background-color: white;">
             <!-- Left Section: Bundles -->
-            <VBox prefHeight="436.0" prefWidth="333.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray;">
+            <VBox prefHeight="436.0" prefWidth="293.0" spacing="10" style="-fx-padding: 10; -fx-background-color: #FFFCF2; -fx-border-color: lightgray;">
                 <children>
                       <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Bundles" />
-                    <HBox prefHeight="25.0" prefWidth="199.0" spacing="10">
+                    <HBox prefHeight="25.0" prefWidth="170.0">
                         <children>
                             <Button fx:id="addBundlesButton" mnemonicParsing="false" onAction="#addNewBundle" text="Add +" />
                               <Button fx:id="editBundleButton" onAction="#editBundles" text="Edit">
@@ -235,27 +235,27 @@
                                   <children>
                                       <Label style="-fx-font-weight: bold;" text="Grade:">
                                           <HBox.margin>
-                                              <Insets left="20.0" top="5.0" />
+                                              <Insets left="20.0" top="3.0" />
                                           </HBox.margin>
                                       </Label>
                                       <Label fx:id="gradeLabel" style="-fx-font-weight: bold;"> <!-- Assign fx:id -->
                                           <HBox.margin>
-                                              <Insets left="3.0" top="5.0" />
+                                              <Insets left="3.0" top="3.0" />
                                           </HBox.margin>
                                       </Label>
                                       <Label style="-fx-font-weight: bold;" text="Discount:">
                                           <HBox.margin>
-                                              <Insets left="70.0" top="5.0" />
+                                              <Insets left="70.0" top="3.0" />
                                           </HBox.margin>
                                       </Label>
                                       <Label fx:id="discountLabel" style="-fx-font-weight: bold;"> <!-- Assign fx:id -->
                                           <HBox.margin>
-                                              <Insets left="2.0" top="5.0" />
+                                              <Insets left="2.0" top="3.0" />
                                           </HBox.margin>
                                       </Label>
                                   </children>
                               </HBox>
-                              <Pane prefHeight="25.0" prefWidth="65.0" />
+                              <Pane prefHeight="25.0" prefWidth="85.0" />
                               <HBox prefHeight="100.0" prefWidth="200.0">
                                  <children>
                                   <Button fx:id="addItemsButton" onAction="#addItemsClicked" text="+ Add" />
@@ -286,11 +286,11 @@
                               <TableColumn fx:id="itemSelectColumn" prefWidth="60.0" text="Select" />
                               <TableColumn fx:id="bundleNameColumn" text="Bundle" />
                             <!-- Name Column -->
-                            <TableColumn fx:id="itemNameColumn" prefWidth="229.0" text="Name" />
+                            <TableColumn fx:id="itemNameColumn" prefWidth="239.0" text="Name" />
                             <!-- Quantity Column -->
-                            <TableColumn fx:id="itemQuantityColumn" prefWidth="174.0" text="Quantity" />
+                            <TableColumn fx:id="itemQuantityColumn" prefWidth="179.0" text="Quantity" />
                             <!-- Importance Column -->
-                            <TableColumn fx:id="itemImportanceColumn" prefWidth="174.0" text="Importance" />
+                            <TableColumn fx:id="itemImportanceColumn" prefWidth="179.0" text="Importance" />
                         </columns>
                     </TableView>
                 </children>

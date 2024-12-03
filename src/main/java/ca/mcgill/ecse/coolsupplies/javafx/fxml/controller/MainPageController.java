@@ -39,6 +39,9 @@ public class MainPageController {
 
   @FXML
   private VBox gradesVBox;
+  
+  @FXML
+  private Label studentsLabel;
 
   @FXML
   private TableView<StudentTableRow> studentsTableView;
@@ -264,7 +267,8 @@ public class MainPageController {
       return new StudentTableRow(new CheckBox(), student.getGradeLevel(), student.getName(),
           CoolSuppliesFeatureSet2Controller.getParentName(student.getName()));
     }).toList();
-
+    
+    studentsLabel.setText("All Students");
     studentsTableView.setItems(FXCollections.observableArrayList(rows));
   }
 
@@ -279,7 +283,8 @@ public class MainPageController {
           return new StudentTableRow(new CheckBox(), student.getGradeLevel(), student.getName(),
               CoolSuppliesFeatureSet2Controller.getParentName(student.getName()));
         }).toList();
-
+    
+    studentsLabel.setText("Students in Grade " + gradeLevel);
     studentsTableView.setItems(FXCollections.observableArrayList(rows));
   }
 
